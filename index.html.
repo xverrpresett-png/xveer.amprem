@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XVEER STORE — Upgrade your digital game.</title>
+<meta name="description" content="XVEER STORE: apps premium, preset, dan jasa edit. Pilih, chat admin, beres.">
+<meta name="theme-color" content="#0A1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1230; --navy-2:#111C47; --blue:#2B6BFF; --blue-soft:#7FA2FF;
+  --bg:#F5F7FC; --white:#fff; --line:rgba(10,18,48,.12); --line-w:rgba(255,255,255,.14);
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo,.price,.btn{font-family:"Space Grotesk","DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+section[id]{scroll-margin-top:var(--nav-h)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* NAVBAR */
+.nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line-w)}
+.nav .wrap{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px;font-size:1.02rem}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-size:.9rem}
+.logo b{font-weight:500;color:var(--blue-soft)}
+.menu{display:flex;gap:30px}
+.menu a{position:relative;font-size:.95rem;padding:6px 0;color:rgba(255,255,255,.72);transition:color .25s}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu a:hover,.menu a.active{color:#fff}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:1px solid var(--line-w);width:42px;height:42px;border-radius:10px;cursor:pointer;color:#fff}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:14px 22px;font-weight:600;font-size:.95rem;cursor:pointer;background:var(--blue);color:#fff;transition:background .25s,border-color .25s,color .25s;will-change:transform}
+.btn:hover{background:#1f58e6}
+.btn-ghost{background:transparent;border-color:var(--line-w);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-sm{padding:10px 16px;font-size:.8rem;letter-spacing:.05em;border-radius:10px}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;padding:48px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-w) 1px,transparent 1px),linear-gradient(90deg,var(--line-w) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:linear-gradient(to bottom,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000 10%,transparent 85%)}
+.hero .wrap{position:relative;display:grid;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:22px}
+.eyebrow i{width:28px;height:2px;background:var(--blue)}
+.hero h1{font-size:clamp(2.7rem,11vw,5.4rem);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;will-change:transform}
+.w.accent>span{color:var(--blue)}
+.hero-copy p{margin:24px 0 32px;max-width:440px;color:rgba(255,255,255,.72);font-size:1.05rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative;width:min(360px,80%);aspect-ratio:1;margin-inline:auto}
+.hero-visual svg{width:100%;height:100%;display:block}
+.orbit{transform-origin:200px 200px;animation:spin 18s linear infinite}
+.chip{position:absolute;font-size:.75rem;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid var(--line-w);background:var(--navy-2);animation:float 6s ease-in-out infinite}
+.chip.c1{top:10%;left:-4%}
+.chip.c2{bottom:18%;right:-6%;animation-delay:-2s}
+.chip.c3{bottom:2%;left:12%;animation-delay:-4s;color:var(--blue-soft)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* SECTION HEAD */
+.sec{padding:84px 0}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:12px;display:block}
+.sec h2{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;letter-spacing:-.02em}
+.sub{color:rgba(10,18,48,.65);margin-top:12px;max-width:440px}
+
+/* CATALOG */
+.catalog{background:var(--bg)}
+.tools{display:grid;gap:16px;margin:32px 0 28px}
+.search{position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px 14px 44px;font:inherit;color:var(--navy);transition:border-color .25s}
+.search input:focus{outline:none;border-color:var(--blue)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.5}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--navy);transition:background .25s,color .25s,border-color .25s}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.card{height:100%;display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;will-change:transform}
+.item:first-child .card{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.idx{font-family:"Space Grotesk",sans-serif;opacity:.45;letter-spacing:.08em}
+.tag{padding:4px 11px;border-radius:999px;border:1px solid currentColor;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.item:first-child .tag{color:var(--blue-soft)}
+.card h3{font-size:1.4rem;letter-spacing:-.01em;line-height:1.2}
+.card p{font-size:.95rem;color:rgba(10,18,48,.65);flex:1}
+.item:first-child .card p{color:rgba(255,255,255,.7)}
+.card-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.item:first-child .card-bot{border-color:var(--line-w)}
+.price{font-size:1.2rem;font-weight:700}
+.card .btn{background:var(--navy)}
+.card .btn:hover{background:var(--blue)}
+.item:first-child .card .btn{background:var(--blue)}
+.empty{padding:40px 0;text-align:center;color:rgba(10,18,48,.6)}
+
+/* ABOUT */
+.about{background:var(--navy);color:#fff}
+.about .wrap{display:grid;gap:44px}
+.about h2{max-width:520px}
+.about h2 em{font-style:normal;color:var(--blue)}
+.about-lead{margin-top:20px;color:rgba(255,255,255,.7);max-width:460px}
+.points li{display:grid;grid-template-columns:48px 1fr;gap:6px;padding:22px 0;border-top:1px solid var(--line-w)}
+.points li:last-child{border-bottom:1px solid var(--line-w)}
+.points b{font-family:"Space Grotesk",sans-serif;color:var(--blue);font-size:.9rem;padding-top:4px}
+.points h3{font-size:1.2rem;margin-bottom:2px}
+.points p{color:rgba(255,255,255,.65);font-size:.95rem}
+
+/* CONTACT */
+.contact .wrap{display:grid;gap:36px}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--line);transition:color .25s}
+.rows li:last-child a{border-bottom:1px solid var(--line)}
+.rows a:hover{color:var(--blue)}
+.rows small{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.rows strong{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:600;letter-spacing:-.01em}
+.arr{font-size:1.6rem;display:inline-block;will-change:transform}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:30px 0;font-size:.9rem}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.footer nav{display:flex;gap:20px}
+.footer a:hover{color:#fff}
+.footer strong{font-family:"Space Grotesk",sans-serif;color:#fff;letter-spacing:.04em}
+
+/* RESPONSIVE */
+@media (max-width:759px){
+  .burger{display:block}
+  .menu{position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:6px 20px 18px;border-bottom:1px solid var(--line-w);display:none}
+  .menu.open{display:flex}
+  .menu a{padding:14px 0;font-size:1.05rem}
+  .menu a::after{display:none}
+  .chip.c1{left:0}.chip.c2{right:0}
+}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){
+  .hero{padding:80px 0 96px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr}
+  .about .wrap,.contact .wrap{grid-template-columns:1fr 1fr;gap:64px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .item:nth-child(3n+2){margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="XVEER STORE"><span class="mark">X</span>XVEER <b>STORE</b></a>
+    <nav aria-label="Navigasi utama">
+      <ul class="menu" id="menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>Digital store</span>
+        <h1 aria-label="Upgrade your digital game.">
+          <span class="w"><span>Upgrade</span></span>
+          <span class="w"><span>your</span></span>
+          <span class="w accent"><span>digital</span></span>
+          <span class="w"><span>game.</span></span>
+        </h1>
+        <p>Apps premium, preset, sampai jasa edit, semuanya ada di sini. Pilih yang kamu butuh, chat admin, langsung jalan.</p>
+        <div class="hero-cta">
+          <span><a class="btn" href="#catalog" data-motion="btn">Explore Catalog</a></span>
+          <span><a class="btn btn-ghost" href="#contact" data-motion="btn">Contact Admin</a></span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="170" stroke="rgba(255,255,255,.14)"/>
+          <circle cx="200" cy="200" r="120" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 9"/>
+          <rect x="110" y="110" width="180" height="180" rx="36" fill="#111C47" stroke="rgba(255,255,255,.18)"/>
+          <path d="M155 155 L245 245" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+          <path d="M245 155 L155 245" stroke="#2B6BFF" stroke-width="22" stroke-linecap="round"/>
+          <g class="orbit"><circle cx="200" cy="30" r="9" fill="#2B6BFF"/></g>
+        </svg>
+        <span class="chip c1">Apps</span>
+        <span class="chip c2">Preset</span>
+        <span class="chip c3">Editing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="sec catalog" id="catalog">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">Catalog</span>
+        <h2>Pick your stuff.</h2>
+        <p class="sub">Tinggal pilih, klik order, ngobrol sama admin. Gampang.</p>
+      </div>
+      <div class="tools" data-reveal>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="search" placeholder="Cari produk..." aria-label="Cari produk" autocomplete="off">
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="empty" hidden>Yah, nggak ketemu. Coba kata kunci lain.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">About</span>
+        <h2>Toko digital buat kamu yang suka <em>ngedit</em>.</h2>
+        <p class="about-lead">XVEER STORE nyediain kebutuhan editing dan tools digital yang kamu cari. Tanpa ribet, tanpa drama.</p>
+      </div>
+      <ul class="points" data-stagger>
+        <li><b>01</b><div><h3>Order lewat chat</h3><p>Langsung ke WhatsApp admin, nggak perlu daftar akun.</p></div></li>
+        <li><b>02</b><div><h3>Harga jelas</h3><p>Semua harga tertera di katalog, nggak ada tebak-tebakan.</p></div></li>
+        <li><b>03</b><div><h3>Tanya dulu boleh</h3><p>Masih ragu? Chat aja, admin bantu pilihin.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">Contact</span>
+        <h2>Ada yang mau<br>ditanyain?</h2>
+        <p class="sub">Chat aja, atau mampir ke sosmed kami.</p>
+      </div>
+      <ul class="rows" data-stagger>
+        <li><a href="#" data-link="whatsapp" target="_blank" rel="noopener" data-motion="row"><span><small>Chat</small><strong>WhatsApp</strong></span><span class="arr">↗</span></a></li>
+        <li><a href="#" data-link="tiktok" target="_blank" rel="noopener" data-motion="row"><span><small>Video</small><strong>TikTok</strong></span><span class="arr">↗</span></a></li>
+        <li><a href="#" data-link="instagram" target="_blank" rel="noopener" data-motion="row"><span><small>Update</small><strong>Instagram</strong></span><span class="arr">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <strong>XVEER STORE</strong>
+    <nav aria-label="Navigasi footer"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#contact">Contact</a></nav>
+    <span>© 2026 XVEER STORE</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ============ KONFIGURASI (EDIT DI SINI) ============ */
+  const CONFIG = {
+    // Nomor admin WhatsApp: format internasional tanpa + atau 0 di depan (contoh: 6281234567890)
+    whatsapp: "6281234567890",
+    // Link sosial media
+    tiktok: "https://www.tiktok.com/@xveerstore",
+    instagram: "https://www.instagram.com/xveerstore",
+    // Pesan pembuka saat klik tombol WhatsApp di Contact
+    contactMessage: "Halo admin XVEER STORE, aku mau tanya-tanya dulu."
+  };
+
+  /* ============ DATA PRODUK (EDIT DI SINI) ============
+     category: "Apps" | "Preset" | "Editing"
+     price: angka tanpa titik (otomatis jadi format Rupiah) */
+  const PRODUCTS = [
+    { name: "Alight Motion Premium", category: "Apps",    price: 15000, desc: "Semua fitur premium kebuka, bebas watermark." },
+    { name: "CapCut Pro",            category: "Apps",    price: 20000, desc: "Efek, template, dan export tanpa batasan Pro." },
+    { name: "Wink VIP",              category: "Apps",    price: 15000, desc: "Perhalus video dan foto dengan fitur VIP." },
+    { name: "Coloring Preset",       category: "Preset",  price: 10000, desc: "Preset warna siap pakai biar hasil edit lebih hidup." },
+    { name: "XML Pack",              category: "Preset",  price: 12000, desc: "Kumpulan file XML buat Alight Motion, tinggal import." },
+    { name: "Paid Edit",             category: "Editing", price: 25000, desc: "Mau dibantuin edit? Kirim bahan, kami yang garap." }
+  ];
+  const CATEGORIES = ["All", "Apps", "Preset", "Editing"];
+  /* ============ AKHIR KONFIGURASI ============ */
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
+  const hasGSAP = !!(window.gsap && window.ScrollTrigger);
+  const canAnimate = hasGSAP && !reduced;
+  const motionAnimate = window.Motion && window.Motion.animate;
+  const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+
+  /* ---------- Link kontak ---------- */
+  const links = { whatsapp: waLink(CONFIG.contactMessage), tiktok: CONFIG.tiktok, instagram: CONFIG.instagram };
+  $$("[data-link]").forEach(a => { a.href = links[a.dataset.link] || "#"; });
+
+  /* ---------- Lenis + GSAP sync ---------- */
+  let lenis = null;
+  if (window.Lenis && !reduced) {
+    try {
+      lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      if (hasGSAP) {
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(t => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    } catch (e) { lenis = null; }
+  } else if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  /* ---------- Navbar ---------- */
+  const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
+  const navH = () => nav.offsetHeight;
+  const closeMenu = () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 8), { passive: true });
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href");
+    if (id.length < 2) return;
+    const target = $(id);
+    if (!target) return;
+    e.preventDefault();
+    closeMenu();
+    if (lenis) lenis.scrollTo(id === "#home" ? 0 : target, { offset: id === "#home" ? 0 : -navH(), duration: 1.2 });
+    else if (id === "#home") window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    history.replaceState(null, "", id);
+  });
+
+  // Highlight menu aktif
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach(s => io.observe(s));
+  }
+
+  /* ---------- Micro-interactions (Motion) ----------
+     Motion hanya dipakai pada elemen yang TIDAK dianimasikan GSAP (card dalam, tombol, arrow). */
+  function bindMotion(root) {
+    if (!motionAnimate || reduced) return;
+    $$("[data-motion]", root).forEach(el => {
+      if (el._bound) return;
+      el._bound = true;
+      const type = el.dataset.motion;
+      const target = type === "row" ? $(".arr", el) : el;
+      const enter = type === "btn" ? { scale: 1.04 } : type === "row" ? { x: 6 } : { y: -5 };
+      const rest = type === "btn" ? { scale: 1 } : type === "row" ? { x: 0 } : { y: 0 };
+      const play = (to, d) => { try { motionAnimate(target, to, { duration: d, ease: "easeOut" }); } catch (e) {} };
+      if (canHover) {
+        el.addEventListener("pointerenter", () => play(enter, .25));
+        el.addEventListener("pointerleave", () => play(rest, .3));
+      }
+      if (type === "btn") {
+        el.addEventListener("pointerdown", () => play({ scale: .96 }, .12));
+        el.addEventListener("pointerup", () => play(canHover ? enter : rest, .2));
+        el.addEventListener("pointercancel", () => play(rest, .2));
+      }
+    });
+  }
+
+  /* ---------- Katalog ---------- */
+  const grid = $("#grid"), emptyEl = $("#empty"), filtersEl = $("#filters"), searchEl = $("#search");
+  let activeCat = "All", query = "";
+
+  filtersEl.innerHTML = CATEGORIES.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === "All") + '">' + c + "</button>").join("");
+
+  function render(animateIn) {
+    const q = query.trim().toLowerCase();
+    const list = PRODUCTS.filter(p =>
+      (activeCat === "All" || p.category === activeCat) &&
+      (!q || (p.name + " " + p.desc + " " + p.category).toLowerCase().includes(q))
+    );
+    grid.innerHTML = list.map((p, i) => {
+      const msg = "Halo admin XVEER STORE, aku mau order " + p.name + " (" + rupiah(p.price) + "). Masih ready?";
+      return '<li class="item"><article class="card" data-motion="card">' +
+        '<div class="card-top"><span class="idx">' + String(i + 1).padStart(2, "0") + '</span><span class="tag">' + esc(p.category) + "</span></div>" +
+        "<h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
+        '<div class="card-bot"><strong class="price">' + rupiah(p.price) + "</strong>" +
+        '<a class="btn btn-sm" href="' + waLink(msg) + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a></div>' +
+        "</article></li>";
+    }).join("");
+    emptyEl.hidden = list.length > 0;
+    bindMotion(grid);
+    if (animateIn && canAnimate && list.length) {
+      gsap.fromTo(grid.children, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .06, ease: "power3.out", clearProps: "transform" });
+    }
+  }
+
+  filtersEl.addEventListener("click", e => {
+    const b = e.target.closest("button[data-cat]");
+    if (!b) return;
+    activeCat = b.dataset.cat;
+    $$("button", filtersEl).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render(true);
+  });
+  let st;
+  searchEl.addEventListener("input", () => {
+    clearTimeout(st);
+    st = setTimeout(() => { query = searchEl.value; render(true); }, 120);
+  });
+
+  render(false);
+  bindMotion(document);
+
+  /* ---------- Animasi GSAP ---------- */
+  if (canAnimate) {
+    // Hero: headline muncul per kata
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(".eyebrow", { y: 14, opacity: 0, duration: .6 })
+      .from(".hero h1 .w > span", { yPercent: 115, opacity: 0, duration: 1, stagger: .1, ease: "power4.out" }, "-=.3")
+      .from(".hero-copy p", { y: 18, opacity: 0, duration: .7 }, "-=.55")
+      .from(".hero-cta > span", { y: 18, opacity: 0, duration: .6, stagger: .1, clearProps: "transform,opacity" }, "-=.45")
+      .from(".hero-visual", { opacity: 0, scale: .94, duration: 1.2, ease: "power2.out", clearProps: "transform,opacity" }, 0.3);
+
+    // Reveal judul section
+    $$("[data-reveal]").forEach(el => {
+      gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+
+    // Stagger About points + Contact rows
+    $$("[data-stagger]").forEach(group => {
+      gsap.from(group.children, { y: 26, opacity: 0, duration: .7, stagger: .1, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: group, start: "top 88%", once: true } });
+    });
+
+    // Produk muncul stagger saat katalog masuk viewport
+    gsap.set(grid.children, { autoAlpha: 0, y: 28 });
+    ScrollTrigger.create({
+      trigger: grid, start: "top 88%", once: true,
+      onEnter: () => gsap.to(grid.children, { autoAlpha: 1, y: 0, duration: .7, stagger: .08, ease: "power3.out", clearProps: "transform" })
+    });
+
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+})();
+</script>
+</body>
+          </html>
