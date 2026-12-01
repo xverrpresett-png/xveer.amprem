@@ -93,18 +93,29 @@ section[id]{scroll-margin-top:var(--nav-h)}
 .filters button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--navy);transition:background .25s,color .25s,border-color .25s}
 .filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .grid{display:grid;gap:16px;grid-template-columns:1fr}
-.card{height:100%;display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;will-change:transform}
+.card{height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;will-change:transform}
 .item:first-child .card{background:var(--navy);color:#fff;border-color:var(--navy)}
-.card-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
-.idx{font-family:"Space Grotesk",sans-serif;opacity:.45;letter-spacing:.08em}
-.tag{padding:4px 11px;border-radius:999px;border:1px solid currentColor;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
-.item:first-child .tag{color:var(--blue-soft)}
-.card h3{font-size:1.4rem;letter-spacing:-.01em;line-height:1.2}
+
+/* Gambar produk */
+.media{position:relative;aspect-ratio:4/3;background:var(--navy-2);overflow:hidden}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.card:hover .media img{transform:scale(1.04)}}
+.media .fb{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;
+  background-image:linear-gradient(var(--line-w) 1px,transparent 1px),linear-gradient(90deg,var(--line-w) 1px,transparent 1px);background-size:32px 32px}
+.media .fb b{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.4rem,9vw,3.4rem);letter-spacing:-.02em;color:var(--blue-soft);line-height:1}
+.media .fb small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.card-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:1;pointer-events:none}
+.idx{font-family:"Space Grotesk",sans-serif;font-size:.78rem;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+.tag{padding:4px 11px;border-radius:999px;border:1px solid var(--line-w);background:rgba(10,18,48,.75);color:#fff;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+
+.card-body{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
+.card h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.2}
 .card p{font-size:.95rem;color:rgba(10,18,48,.65);flex:1}
 .item:first-child .card p{color:rgba(255,255,255,.7)}
 .card-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
 .item:first-child .card-bot{border-color:var(--line-w)}
 .price{font-size:1.2rem;font-weight:700}
+.price small{font-size:.75rem;font-weight:500;opacity:.6;margin-left:4px}
 .card .btn{background:var(--navy)}
 .card .btn:hover{background:var(--blue)}
 .item:first-child .card .btn{background:var(--blue)}
@@ -137,7 +148,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
 .footer nav{display:flex;gap:20px}
 .footer a:hover{color:#fff}
 .footer strong{font-family:"Space Grotesk",sans-serif;color:#fff;letter-spacing:.04em}
-  
+
 /* SALURAN WHATSAPP */
 .channel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(260px,calc(100vw - 32px))}
 .bubble{position:relative;background:#fff;color:var(--navy);font-size:.85rem;line-height:1.4;padding:12px 34px 12px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(10,18,48,.25)}
@@ -145,7 +156,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
 .bubble button{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:none;font-size:1.15rem;line-height:1;cursor:pointer;color:var(--navy);opacity:.5}
 .bubble button:hover{opacity:1}
 .channel-btn{border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(10,18,48,.3)}
-  
+
 /* RESPONSIVE */
 @media (max-width:759px){
   .burger{display:block}
@@ -263,12 +274,11 @@ section[id]{scroll-margin-top:var(--nav-h)}
       <div data-reveal>
         <span class="kicker">Contact</span>
         <h2>Ada yang mau<br>ditanyain?</h2>
-        <p class="sub">Chat aja, atau mampir ke sosmed kami.</p>
+        <p class="sub">Chat aja, atau mampir ke TikTok kami.</p>
       </div>
       <ul class="rows" data-stagger>
         <li><a href="#" data-link="whatsapp" target="_blank" rel="noopener" data-motion="row"><span><small>Chat</small><strong>WhatsApp</strong></span><span class="arr">↗</span></a></li>
         <li><a href="#" data-link="tiktok" target="_blank" rel="noopener" data-motion="row"><span><small>Video</small><strong>TikTok</strong></span><span class="arr">↗</span></a></li>
-        <li><a href="#" data-link="instagram" target="_blank" rel="noopener" data-motion="row"><span><small>Update</small><strong>Instagram</strong></span><span class="arr">↗</span></a></li>
       </ul>
     </div>
   </section>
@@ -281,6 +291,8 @@ section[id]{scroll-margin-top:var(--nav-h)}
     <span>© 2026 XVEER STORE</span>
   </div>
 </footer>
+
+<!-- TOMBOL + BUBBLE SALURAN WHATSAPP -->
 <div class="channel" id="channel">
   <p class="bubble" id="bubble">nyari link preset? cus langsung ke saluran aku!
     <button type="button" id="bubbleClose" aria-label="Tutup bubble">×</button>
@@ -290,6 +302,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
     Saluran WA
   </a>
 </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
@@ -300,26 +313,30 @@ section[id]{scroll-margin-top:var(--nav-h)}
 
   /* ============ KONFIGURASI (EDIT DI SINI) ============ */
   const CONFIG = {
-    // Nomor admin WhatsApp: format internasional tanpa + atau 0 di depan (contoh: 6281234567890)
+    // Nomor admin WhatsApp: format internasional, tanpa + dan tanpa 0 di depan (contoh: 6281234567890)
     whatsapp: "6285286739124",
-    // Link sosial media
+    // Link TikTok
     tiktok: "https://www.tiktok.com/@xverprstcuy?_r=1&_t=ZS-9BrNdIISunM",
     // Link saluran WhatsApp kamu
-channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
+    channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
     // Pesan pembuka saat klik tombol WhatsApp di Contact
-    contactMessage: "Halo minveer, aku mau tanya-tanya dulu."
+    contactMessage: "Halo minveer, aku mau tanya-tanya dulu,boleh tidak yaa? ."
   };
 
   /* ============ DATA PRODUK (EDIT DI SINI) ============
-     category: "Apps" | "Preset" | "Editing"
-     price: angka tanpa titik (otomatis jadi format Rupiah) */
+     category: "Apps" | "Editing"
+     price: angka tanpa titik (otomatis jadi format Rupiah)
+     period: "Bulan" / "Tahun" / "" (kosongkan kalau tidak ada periode)
+     image: URL gambar (https://...) ATAU path file di repo kamu (contoh: "images/capcut.jpg").
+            Rasio terbaik 4:3 (contoh 800x600). Kalau kosong / gagal dimuat, otomatis tampil fallback.
+     link (opsional): isi kalau mau link WhatsApp custom untuk produk tertentu */
   const PRODUCTS = [
-  { name: "Alight Motion Premium", category: "Apps",    price: 20000, period: "Tahun", desc: "Semua fitur premium kebuka, bebas watermark." },
-  { name: "CapCut Pro",            category: "Apps",    price: 40000, period: "Bulan", desc: "Efek, template, dan export tanpa batasan Pro." },
-  { name: "Wink VIP",              category: "Apps",    price: 30000, period: "Bulan", desc: "Perhalus video dan foto dengan fitur VIP." },
-  { name: "Paid Edit",             category: "Editing", price: 25000, period: "",      desc: "Mau dibantuin edit? Kirim bahan, kami yang garap." }
-];
-  const CATEGORIES = ["All", "Apps", "Preset", "Editing"];
+    { name: "Alight Motion Premium", category: "Apps",    price: 20000, period: "Tahun", image: "images/alight-motion.jpg", desc: "Semua fitur premium kebuka, bebas watermark." },
+    { name: "CapCut Pro",            category: "Apps",    price: 40000, period: "Bulan", image: "images/capcut-pro.jpg",    desc: "Efek, template, dan export tanpa batasan Pro." },
+    { name: "Wink VIP",              category: "Apps",    price: 30000, period: "Bulan", image: "images/wink-vip.jpg",      desc: "Perhalus video dan foto dengan fitur VIP." },
+    { name: "Paid Edit",             category: "Editing", price: 25000, period: "",      image: "images/paid-edit.jpg",     desc: "Mau dibantuin edit? Kirim bahan, kami yang garap." }
+  ];
+  const CATEGORIES = ["All", "Apps", "Editing"];
   /* ============ AKHIR KONFIGURASI ============ */
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -332,16 +349,12 @@ channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
   const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+  const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
   /* ---------- Link kontak ---------- */
-  const links = { whatsapp: waLink(CONFIG.contactMessage), tiktok: CONFIG.tiktok, instagram: CONFIG.instagram, channel: CONFIG.channel };
-/* ---------- Bubble saluran ---------- */
-const bubble = $("#bubble");
-try { if (sessionStorage.getItem("bubbleClosed")) bubble.hidden = true; } catch (e) {}
-$("#bubbleClose").addEventListener("click", () => {
-  bubble.hidden = true;
-  try { sessionStorage.setItem("bubbleClosed", "1"); } catch (e) {}
-});
+  const links = { whatsapp: waLink(CONFIG.contactMessage), tiktok: CONFIG.tiktok, channel: CONFIG.channel };
+  $$("[data-link]").forEach(a => { a.href = links[a.dataset.link] || "#"; });
+
   /* ---------- Lenis + GSAP sync ---------- */
   let lenis = null;
   if (window.Lenis && !reduced) {
@@ -428,6 +441,17 @@ $("#bubbleClose").addEventListener("click", () => {
 
   filtersEl.innerHTML = CATEGORIES.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === "All") + '">' + c + "</button>").join("");
 
+  // Fallback gambar: panel navy dengan inisial produk
+  function fallbackHTML(p) {
+    return '<span class="fb" role="img" aria-label="' + esc(p.name) + '"><b>' + esc(initials(p.name)) + "</b><small>" + esc(p.category) + "</small></span>";
+  }
+  function showFallback(img, p) {
+    const media = img.parentElement;
+    if (!media || media.querySelector(".fb")) return;
+    img.remove();
+    media.insertAdjacentHTML("afterbegin", fallbackHTML(p));
+  }
+
   function render(animateIn) {
     const q = query.trim().toLowerCase();
     const list = PRODUCTS.filter(p =>
@@ -435,14 +459,31 @@ $("#bubbleClose").addEventListener("click", () => {
       (!q || (p.name + " " + p.desc + " " + p.category).toLowerCase().includes(q))
     );
     grid.innerHTML = list.map((p, i) => {
-      const msg = "Halo admin XVEER STORE, aku mau order " + p.name + " (" + rupiah(p.price) + "). Masih ready?";
+      const priceText = rupiah(p.price) + (p.period ? " / " + p.period : "");
+      const msg = "Halo admin XVEER STORE, aku mau order " + p.name + " (" + priceText + "). Masih ready?";
+      const href = p.link || waLink(msg);
+      const media = p.image
+        ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="800" height="600" loading="lazy" decoding="async">'
+        : fallbackHTML(p);
       return '<li class="item"><article class="card" data-motion="card">' +
-        '<div class="card-top"><span class="idx">' + String(i + 1).padStart(2, "0") + '</span><span class="tag">' + esc(p.category) + "</span></div>" +
-        "<h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
-        '<div class="card-bot"><strong class="price">' + rupiah(p.price) + "</strong>" +
-        '<a class="btn btn-sm" href="' + waLink(msg) + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a></div>' +
+        '<div class="media">' + media +
+          '<div class="card-top"><span class="idx">' + String(i + 1).padStart(2, "0") + '</span><span class="tag">' + esc(p.category) + "</span></div>" +
+        "</div>" +
+        '<div class="card-body"><h3>' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
+        '<div class="card-bot"><strong class="price">' + rupiah(p.price) + (p.period ? "<small>/" + esc(p.period) + "</small>" : "") + "</strong>" +
+        '<a class="btn btn-sm" href="' + href + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a></div></div>' +
         "</article></li>";
     }).join("");
+
+    // Pasang fallback kalau gambar gagal dimuat
+    $$(".item", grid).forEach((li, i) => {
+      const img = $(".media img", li);
+      if (!img) return;
+      const p = list[i];
+      img.addEventListener("error", () => showFallback(img, p));
+      if (img.complete && img.naturalWidth === 0) showFallback(img, p);
+    });
+
     emptyEl.hidden = list.length > 0;
     bindMotion(grid);
     if (animateIn && canAnimate && list.length) {
@@ -466,9 +507,19 @@ $("#bubbleClose").addEventListener("click", () => {
   render(false);
   bindMotion(document);
 
+  /* ---------- Bubble saluran ---------- */
+  const bubble = $("#bubble");
+  try { if (sessionStorage.getItem("bubbleClosed")) bubble.hidden = true; } catch (e) {}
+  $("#bubbleClose").addEventListener("click", () => {
+    bubble.hidden = true;
+    try { sessionStorage.setItem("bubbleClosed", "1"); } catch (e) {}
+  });
+
   /* ---------- Animasi GSAP ---------- */
   if (canAnimate) {
+    // Tombol saluran muncul setelah hero
     gsap.from("#channel", { y: 30, opacity: 0, delay: 1.6, duration: .7, ease: "power3.out", clearProps: "transform,opacity" });
+
     // Hero: headline muncul per kata
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.from(".eyebrow", { y: 14, opacity: 0, duration: .6 })
@@ -501,4 +552,4 @@ $("#bubbleClose").addEventListener("click", () => {
 })();
 </script>
 </body>
-          </html>
+</html>
