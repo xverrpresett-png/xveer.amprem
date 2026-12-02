@@ -32,16 +32,16 @@ section[id]{scroll-margin-top:92px}
 /* LATAR: aura biru navy & hitam yang bergerak */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#02050F}
 .aura{position:absolute;border-radius:50%;will-change:transform}
-.a1{width:min(110vw,820px);aspect-ratio:1;top:-18%;left:-30%;background:radial-gradient(circle,rgba(24,58,180,.62),rgba(24,58,180,0) 66%);animation:auraA 24s ease-in-out infinite alternate}
-.a2{width:min(95vw,720px);aspect-ratio:1;top:20%;right:-35%;background:radial-gradient(circle,rgba(43,107,255,.42),rgba(43,107,255,0) 66%);animation:auraB 30s ease-in-out infinite alternate}
-.a3{width:min(120vw,900px);aspect-ratio:1;bottom:-30%;left:-10%;background:radial-gradient(circle,rgba(10,30,110,.75),rgba(10,30,110,0) 66%);animation:auraC 27s ease-in-out infinite alternate}
-.a4{width:min(60vw,420px);aspect-ratio:1;top:48%;left:30%;background:radial-gradient(circle,rgba(127,162,255,.26),rgba(127,162,255,0) 66%);animation:auraD 20s ease-in-out infinite alternate}
-.sweep{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:conic-gradient(from 0deg,rgba(43,107,255,0) 0deg,rgba(43,107,255,.15) 70deg,rgba(43,107,255,0) 140deg,rgba(14,40,140,.2) 220deg,rgba(14,40,140,0) 300deg,rgba(43,107,255,0) 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%);animation:sweep 60s linear infinite;will-change:transform}
-.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%)}
-@keyframes auraA{to{transform:translate3d(22vw,16vh,0) scale(1.18)}}
-@keyframes auraB{to{transform:translate3d(-26vw,22vh,0) scale(.9)}}
-@keyframes auraC{to{transform:translate3d(26vw,-18vh,0) scale(1.12)}}
-@keyframes auraD{to{transform:translate3d(-20vw,-24vh,0) scale(1.4)}}
+.a1{width:min(120vw,860px);aspect-ratio:1;top:-20%;left:-35%;background:radial-gradient(circle,rgba(30,70,210,.75),rgba(30,70,210,0) 66%);animation:auraA 11s ease-in-out infinite alternate}
+.a2{width:min(105vw,760px);aspect-ratio:1;top:15%;right:-40%;background:radial-gradient(circle,rgba(43,107,255,.55),rgba(43,107,255,0) 66%);animation:auraB 13s ease-in-out infinite alternate}
+.a3{width:min(130vw,920px);aspect-ratio:1;bottom:-32%;left:-15%;background:radial-gradient(circle,rgba(12,36,130,.9),rgba(12,36,130,0) 66%);animation:auraC 12s ease-in-out infinite alternate}
+.a4{width:min(70vw,460px);aspect-ratio:1;top:45%;left:25%;background:radial-gradient(circle,rgba(127,162,255,.4),rgba(127,162,255,0) 66%);animation:auraD 9s ease-in-out infinite alternate}
+.sweep{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:conic-gradient(from 0deg,rgba(43,107,255,0) 0deg,rgba(43,107,255,.24) 70deg,rgba(43,107,255,0) 140deg,rgba(14,40,140,.3) 220deg,rgba(14,40,140,0) 300deg,rgba(43,107,255,0) 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%);animation:sweep 30s linear infinite;will-change:transform}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
+@keyframes auraA{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(38vw,10vh,0) scale(1.25)}100%{transform:translate3d(14vw,38vh,0) scale(.95)}}
+@keyframes auraB{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-42vw,16vh,0) scale(.85)}100%{transform:translate3d(-12vw,-20vh,0) scale(1.2)}}
+@keyframes auraC{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40vw,-26vh,0) scale(1.15)}100%{transform:translate3d(8vw,-8vh,0) scale(.9)}}
+@keyframes auraD{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-32vw,-30vh,0) scale(1.5)}100%{transform:translate3d(24vw,-12vh,0) scale(.8)}}
 @keyframes sweep{to{transform:rotate(360deg)}}
 
 /* KACA (liquid glass) */
