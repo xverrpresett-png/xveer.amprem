@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XveerStore! — Aplikasi Premium & Editing, Lebih Mudah!.</title>
-<meta name="description" content="XveerStore : apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
-<meta name="theme-color" content="#0A1230">
+<title>XveerStore — Aplikasi Premium & Editing, Lebih Mudah.</title>
+<meta name="description" content="XVEER STORE: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
+<meta name="theme-color" content="#02050F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0A1230; --navy-d:#060B1F; --blue:#2B6BFF; --blue-soft:#7FA2FF;
+  --navy:#0A1230; --navy-d:#02050F; --blue:#2B6BFF; --blue-soft:#7FA2FF;
   --txt:rgba(255,255,255,.76); --stroke:rgba(255,255,255,.2);
   --nav-h:58px;
 }
@@ -29,13 +29,20 @@ section[id]{scroll-margin-top:92px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
 
-/* LATAR */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0A1230,#060B1F)}
-.blob{position:absolute;border-radius:50%;will-change:transform}
-.b1{width:min(80vw,680px);aspect-ratio:1;top:-10%;left:-18%;background:radial-gradient(circle,rgba(43,107,255,.5),rgba(43,107,255,0) 65%);animation:drift 22s ease-in-out infinite alternate}
-.b2{width:min(70vw,600px);aspect-ratio:1;top:38%;right:-22%;background:radial-gradient(circle,rgba(127,162,255,.3),rgba(127,162,255,0) 65%);animation:drift 28s ease-in-out infinite alternate-reverse}
-.b3{width:min(75vw,640px);aspect-ratio:1;bottom:-14%;left:8%;background:radial-gradient(circle,rgba(43,107,255,.34),rgba(43,107,255,0) 65%);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(6vw,5vh,0) scale(1.1)}}
+/* LATAR: aura biru navy & hitam yang bergerak */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#02050F}
+.aura{position:absolute;border-radius:50%;will-change:transform}
+.a1{width:min(110vw,820px);aspect-ratio:1;top:-18%;left:-30%;background:radial-gradient(circle,rgba(24,58,180,.62),rgba(24,58,180,0) 66%);animation:auraA 24s ease-in-out infinite alternate}
+.a2{width:min(95vw,720px);aspect-ratio:1;top:20%;right:-35%;background:radial-gradient(circle,rgba(43,107,255,.42),rgba(43,107,255,0) 66%);animation:auraB 30s ease-in-out infinite alternate}
+.a3{width:min(120vw,900px);aspect-ratio:1;bottom:-30%;left:-10%;background:radial-gradient(circle,rgba(10,30,110,.75),rgba(10,30,110,0) 66%);animation:auraC 27s ease-in-out infinite alternate}
+.a4{width:min(60vw,420px);aspect-ratio:1;top:48%;left:30%;background:radial-gradient(circle,rgba(127,162,255,.26),rgba(127,162,255,0) 66%);animation:auraD 20s ease-in-out infinite alternate}
+.sweep{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:conic-gradient(from 0deg,rgba(43,107,255,0) 0deg,rgba(43,107,255,.15) 70deg,rgba(43,107,255,0) 140deg,rgba(14,40,140,.2) 220deg,rgba(14,40,140,0) 300deg,rgba(43,107,255,0) 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%);animation:sweep 60s linear infinite;will-change:transform}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%)}
+@keyframes auraA{to{transform:translate3d(22vw,16vh,0) scale(1.18)}}
+@keyframes auraB{to{transform:translate3d(-26vw,22vh,0) scale(.9)}}
+@keyframes auraC{to{transform:translate3d(26vw,-18vh,0) scale(1.12)}}
+@keyframes auraD{to{transform:translate3d(-20vw,-24vh,0) scale(1.4)}}
+@keyframes sweep{to{transform:rotate(360deg)}}
 
 /* KACA (liquid glass) */
 .glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid var(--stroke);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(2,6,24,.35)}
@@ -200,7 +207,7 @@ section[id]{scroll-margin-top:92px}
 .arr{font-size:1.5rem;display:inline-block;will-change:transform}
 
 /* FOOTER */
-.footer{padding:28px 0 32px;font-size:.9rem;color:var(--txt);border-top:1px solid var(--stroke)}
+.footer{padding:28px 0 90px;font-size:.9rem;color:var(--txt);border-top:1px solid var(--stroke)}
 .footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
 .footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .footer a:hover{color:#fff}
@@ -211,6 +218,15 @@ section[id]{scroll-margin-top:92px}
 .bubble{position:relative;font-size:.85rem;line-height:1.4;padding:12px 34px 12px 16px;border-radius:20px 20px 6px 20px}
 .bubble button{position:absolute;top:7px;right:8px;width:24px;height:24px;border:0;background:none;font-size:1.15rem;line-height:1;cursor:pointer;color:#fff;opacity:.6}
 .bubble button:hover{opacity:1}
+
+/* TOMBOL MUSIK */
+.music{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;color:#fff;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;will-change:transform}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
+.eq i{display:block;width:3px;height:100%;border-radius:2px;background:var(--blue-soft);transform:scaleY(.3);transform-origin:bottom}
+.music.on .eq i{animation:eq 1s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:-.4s}
+.music.on .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{50%{transform:scaleY(1)}}
 
 /* RESPONSIVE */
 @media (max-width:859px){
@@ -241,7 +257,10 @@ section[id]{scroll-margin-top:92px}
 </head>
 <body>
 
-<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="bg" aria-hidden="true">
+  <span class="aura a1"></span><span class="aura a2"></span><span class="aura a3"></span><span class="aura a4"></span>
+  <span class="sweep"></span><span class="vignette"></span>
+</div>
 
 <header class="nav" id="nav">
   <div class="bar glass">
@@ -334,7 +353,7 @@ section[id]{scroll-margin-top:92px}
       <div data-reveal>
         <span class="kicker">Ulasan</span>
         <h2>Kata mereka yang udah order.</h2>
-        <p class="sub">Testimoni asli dari pelanggan XVEER STORE. Makasih banyak, gengs!</p>
+        <p class="sub">Testimoni dari pelanggan XVEER STORE. Makasih banyak, gengs!</p>
       </div>
       <div class="testi-grid" id="testiGrid" data-stagger></div>
     </div>
@@ -439,6 +458,13 @@ section[id]{scroll-margin-top:92px}
   </div>
 </footer>
 
+<!-- TOMBOL MUSIK (muncul otomatis kalau file lagu ada) -->
+<button class="music glass" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar atau jeda musik" data-motion="btn" hidden>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLabel">Putar musik</span>
+</button>
+<audio id="bgm" loop preload="metadata"></audio>
+
 <!-- TOMBOL + BUBBLE SALURAN WHATSAPP -->
 <div class="channel" id="channel">
   <p class="bubble glass" id="bubble">nyari link preset? cus langsung ke saluran aku!
@@ -470,6 +496,11 @@ section[id]{scroll-margin-top:92px}
     contactMessage: "Halo minveer, aku mau tanya-tanya dulu.",
     // Logo (foto profil). Taruh file-nya di folder images/. Kosongkan ("") kalau mau pakai huruf X.
     logo: "images/logo.jpg",
+    // Lagu latar. Taruh file mp3 di folder audio/ (pakai lagu yang kamu punya hak pakainya).
+    // Kosongkan ("") kalau tidak mau ada musik. Tombol musik hanya muncul kalau file-nya ada.
+    music: "audio/lagu.mp3",
+    // Volume lagu: 0 (hening) sampai 1 (maksimal)
+    musicVolume: 0.5,
     // API downloader TikTok (layanan pihak ketiga). Kalau suatu saat error/mati, ganti ke API lain yang
     // bentuk responsnya sama. "downloaderApiBase" dipakai kalau link file dari API berbentuk relatif.
     downloaderApi: "https://www.tikwm.com/api/",
@@ -760,13 +791,37 @@ section[id]{scroll-margin-top:92px}
   /* ---------- Testimoni ---------- */
   const testiGrid = $("#testiGrid");
   testiGrid.innerHTML = TESTIMONIALS.map(t => {
-    const stars = "★".repeat(Math.max(0, Math.min(5, t.rating))) + "☆".repeat(5 - Math.max(0, Math.min(5, t.rating)));
+    const r = Math.max(0, Math.min(5, t.rating));
+    const stars = "★".repeat(r) + "☆".repeat(5 - r);
     return '<div class="testi-card glass">' +
       '<div class="testi-head"><span class="testi-avatar">' + esc(initials(t.name)) + '</span>' +
       '<div><div class="testi-name">' + esc(t.name) + '</div><div class="testi-role">' + esc(t.role) + '</div></div></div>' +
-      '<span class="testi-stars" aria-label="Rating ' + t.rating + ' dari 5">' + stars + '</span>' +
+      '<span class="testi-stars" aria-label="Rating ' + r + ' dari 5">' + stars + '</span>' +
       '<p class="testi-text">' + esc(t.text) + '</p></div>';
   }).join("");
+
+  /* ---------- Musik latar ----------
+     Browser tidak mengizinkan lagu berbunyi otomatis, jadi pengunjung harus menekan tombol dulu. */
+  if (CONFIG.music) {
+    const audio = $("#bgm"), mbtn = $("#musicBtn"), mlabel = $("#musicLabel");
+    audio.volume = Math.min(1, Math.max(0, CONFIG.musicVolume));
+    audio.addEventListener("loadedmetadata", () => { mbtn.hidden = false; bindMotion(document); });
+    audio.addEventListener("play", () => {
+      mbtn.classList.add("on"); mbtn.setAttribute("aria-pressed", "true"); mlabel.textContent = "Jeda musik";
+    });
+    audio.addEventListener("pause", () => {
+      mbtn.classList.remove("on"); mbtn.setAttribute("aria-pressed", "false"); mlabel.textContent = "Putar musik";
+    });
+    mbtn.addEventListener("click", () => {
+      if (audio.paused) {
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => { mlabel.textContent = "Gagal diputar"; });
+      } else {
+        audio.pause();
+      }
+    });
+    audio.src = CONFIG.music;
+  }
 
   /* ---------- Gambar tutorial: sembunyikan kalau belum di-upload ---------- */
   $$(".step-fig img").forEach(img => {
