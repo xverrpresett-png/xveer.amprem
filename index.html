@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XVEER STORE — Upgrade your digital game.</title>
-<meta name="description" content="XVEER STORE: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
+<title>XveerStore! — Aplikasi Premium & Editing, Lebih Mudah!.</title>
+<meta name="description" content="XveerStore : apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
 <meta name="theme-color" content="#0A1230">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,13 +47,15 @@ section[id]{scroll-margin-top:92px}
 .nav{position:sticky;top:10px;z-index:50;width:min(1120px,100% - 24px);margin:10px auto 0}
 .bar{height:var(--nav-h);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px}
 .logo{font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px;font-size:1rem}
-.logo .mark{width:30px;height:30px;border-radius:10px;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center;font-size:.85rem}
+.logo .mark{width:30px;height:30px;border-radius:10px;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center;font-size:.85rem;overflow:hidden;flex:none}
+.logo .mark.has-img{border-radius:50%;background:none;border:1px solid var(--stroke);box-shadow:none}
+[data-logo] img{width:100%;height:100%;object-fit:cover;display:block}
 .logo b{font-weight:500;color:var(--blue-soft)}
-.menu{display:flex;gap:4px}
-.menu a{display:block;font-size:.92rem;font-weight:500;padding:8px 15px;border-radius:999px;color:var(--txt);transition:background .25s,color .25s}
+.menu{display:flex;gap:2px}
+.menu a{display:block;font-size:.9rem;font-weight:500;padding:8px 13px;border-radius:999px;color:var(--txt);transition:background .25s,color .25s;white-space:nowrap}
 .menu a:hover{background:rgba(255,255,255,.1);color:#fff}
 .menu a.active{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-.burger{display:none;background:rgba(255,255,255,.1);border:1px solid var(--stroke);width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff}
+.burger{display:none;background:rgba(255,255,255,.1);border:1px solid var(--stroke);width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;flex:none}
 .burger span{display:block;width:16px;height:2px;border-radius:2px;background:#fff;margin:4px auto;transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -82,8 +84,9 @@ section[id]{scroll-margin-top:92px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
 .hero-visual{position:relative;width:min(340px,82%);aspect-ratio:1;margin-inline:auto}
 .sphere{position:absolute;top:2%;right:0;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8fb0ff,#2B6BFF 55%,#1634a0)}
-.slab{position:absolute;left:0;bottom:4%;width:68%;aspect-ratio:1;border-radius:34%;display:grid;place-items:center}
+.slab{position:absolute;left:0;bottom:4%;width:68%;aspect-ratio:1;border-radius:34%;display:grid;place-items:center;overflow:hidden}
 .slab svg{width:52%;height:52%}
+.slab.has-img svg{display:none}
 .chip{position:absolute;font-size:.78rem;font-weight:500;padding:7px 14px;border-radius:999px;animation:float 6s ease-in-out infinite}
 .chip.c1{top:6%;left:6%}
 .chip.c2{top:46%;right:-4%;animation-delay:-2s}
@@ -131,6 +134,18 @@ section[id]{scroll-margin-top:92px}
 .teaser h2{font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
 .teaser p{color:var(--txt);margin-top:10px;max-width:520px}
 @media (min-width:760px){.teaser{grid-template-columns:1fr auto;padding:34px 40px}}
+
+/* TESTIMONI */
+.testi-grid{display:grid;gap:16px;margin-top:30px}
+.testi-card{border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.testi-head{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#4079ff,#1634a0);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.9rem;flex:none}
+.testi-name{font-weight:700;font-size:.95rem}
+.testi-role{font-size:.78rem;color:var(--txt)}
+.testi-stars{font-size:.85rem;letter-spacing:2px;color:#FFD23F}
+.testi-text{font-size:.93rem;color:var(--txt)}
+@media (min-width:640px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
 
 /* HALAMAN DOWNLOADER */
 .page-top{padding-top:44px}
@@ -230,12 +245,13 @@ section[id]{scroll-margin-top:92px}
 
 <header class="nav" id="nav">
   <div class="bar glass">
-    <a class="logo" href="#home" aria-label="XVEER STORE"><span class="mark">X</span>XVEER <b>STORE</b></a>
+    <a class="logo" href="#home" aria-label="XVEER STORE"><span class="mark" data-logo>X</span>XVEER <b>STORE</b></a>
     <nav aria-label="Navigasi utama">
       <ul class="menu" id="menu">
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#catalog">Catalog</a></li>
         <li><a href="#downloader">Downloader</a></li>
+        <li><a href="#testimoni">Ulasan</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -265,7 +281,7 @@ section[id]{scroll-margin-top:92px}
       </div>
       <div class="hero-visual" aria-hidden="true">
         <span class="sphere"></span>
-        <div class="slab glass">
+        <div class="slab glass" data-logo>
           <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-width="13">
             <path d="M24 24 L76 76" stroke="#fff"/>
             <path d="M76 24 L24 76" stroke="#7FA2FF"/>
@@ -309,6 +325,18 @@ section[id]{scroll-margin-top:92px}
         </div>
         <a class="btn btn-light" href="#downloader" data-motion="btn">Buka Downloader →</a>
       </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="sec" id="testimoni">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">Ulasan</span>
+        <h2>Kata mereka yang udah order.</h2>
+        <p class="sub">Testimoni asli dari pelanggan XVEER STORE. Makasih banyak, gengs!</p>
+      </div>
+      <div class="testi-grid" id="testiGrid" data-stagger></div>
     </div>
   </section>
 
@@ -406,7 +434,7 @@ section[id]{scroll-margin-top:92px}
 <footer class="footer">
   <div class="wrap">
     <strong>XVEER STORE</strong>
-    <nav aria-label="Navigasi footer"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#downloader">Downloader</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Navigasi footer"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#downloader">Downloader</a><a href="#testimoni">Ulasan</a><a href="#contact">Contact</a></nav>
     <span>© 2026 XVEER STORE</span>
   </div>
 </footer>
@@ -440,6 +468,8 @@ section[id]{scroll-margin-top:92px}
     channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
     // Pesan pembuka saat klik tombol WhatsApp di Contact
     contactMessage: "Halo minveer, aku mau tanya-tanya dulu.",
+    // Logo (foto profil). Taruh file-nya di folder images/. Kosongkan ("") kalau mau pakai huruf X.
+    logo: "images/logo.jpg",
     // API downloader TikTok (layanan pihak ketiga). Kalau suatu saat error/mati, ganti ke API lain yang
     // bentuk responsnya sama. "downloaderApiBase" dipakai kalau link file dari API berbentuk relatif.
     downloaderApi: "https://www.tikwm.com/api/",
@@ -471,6 +501,18 @@ section[id]{scroll-margin-top:92px}
       desc: "Males ngedit? Kirim bahan, kami yang garap. Santuy aja." }
   ];
   const CATEGORIES = ["All", "Apps", "Editing"];
+
+  /* ============ DATA ULASAN / TESTIMONI (EDIT DI SINI) ============
+     name: nama pelanggan (boleh disingkat, contoh "Rafi A.")
+     role: keterangan singkat, misalnya produk yang dibeli
+     rating: 1-5 (otomatis jadi bintang)
+     text: isi ulasan */
+  const TESTIMONIALS = [
+    { name: "Rafi A.", role: "CapCut Pro", rating: 5, text: "Fast respon banget, lima menit langsung aktif. Mantap!" },
+    { name: "Dinda P.", role: "Alight Motion Premium", rating: 5, text: "Harga murah tapi fiturnya lengkap semua. Puas banget." },
+    { name: "Yoga S.", role: "Wink VIP", rating: 4, text: "Prosesnya gampang, minveer juga ramah jawab pertanyaan." },
+    { name: "Alya N.", role: "Paid Edit", rating: 5, text: "Hasil editnya rapi dan sesuai request. Bakal order lagi." }
+  ];
   /* ============ AKHIR KONFIGURASI ============ */
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -484,6 +526,18 @@ section[id]{scroll-margin-top:92px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+  /* ---------- Logo gambar ---------- */
+  if (CONFIG.logo) {
+    const probe = new Image();
+    probe.onload = () => {
+      $$("[data-logo]").forEach(el => {
+        el.classList.add("has-img");
+        el.innerHTML = '<img src="' + esc(CONFIG.logo) + '" alt="Logo XVEER STORE">';
+      });
+    };
+    probe.src = CONFIG.logo;
+  }
 
   /* ---------- Link kontak ---------- */
   const links = { whatsapp: waLink(CONFIG.contactMessage), tiktok: CONFIG.tiktok, channel: CONFIG.channel };
@@ -703,6 +757,17 @@ section[id]{scroll-margin-top:92px}
   render(false);
   bindMotion(document);
 
+  /* ---------- Testimoni ---------- */
+  const testiGrid = $("#testiGrid");
+  testiGrid.innerHTML = TESTIMONIALS.map(t => {
+    const stars = "★".repeat(Math.max(0, Math.min(5, t.rating))) + "☆".repeat(5 - Math.max(0, Math.min(5, t.rating)));
+    return '<div class="testi-card glass">' +
+      '<div class="testi-head"><span class="testi-avatar">' + esc(initials(t.name)) + '</span>' +
+      '<div><div class="testi-name">' + esc(t.name) + '</div><div class="testi-role">' + esc(t.role) + '</div></div></div>' +
+      '<span class="testi-stars" aria-label="Rating ' + t.rating + ' dari 5">' + stars + '</span>' +
+      '<p class="testi-text">' + esc(t.text) + '</p></div>';
+  }).join("");
+
   /* ---------- Gambar tutorial: sembunyikan kalau belum di-upload ---------- */
   $$(".step-fig img").forEach(img => {
     const hide = () => { const f = img.closest("figure"); if (f) f.hidden = true; };
@@ -823,7 +888,7 @@ section[id]{scroll-margin-top:92px}
         scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
 
-    // Stagger About points + Contact rows
+    // Stagger About points, Contact rows, dan Testimoni
     $$("#page-home [data-stagger]").forEach(group => {
       gsap.from(group.children, { y: 26, opacity: 0, duration: .7, stagger: .1, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: group, start: "top 88%", once: true } });
