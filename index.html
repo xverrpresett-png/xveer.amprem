@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XVEER STORE — Upgrade your digital game.</title>
-<meta name="description" content="XveerStore: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
+<meta name="description" content="XVEER STORE: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
 <meta name="theme-color" content="#0A1230">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +20,11 @@ html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
+[hidden]{display:none!important}
 body{font-family:"DM Sans",system-ui,sans-serif;color:#fff;background:var(--navy-d);line-height:1.6;overflow-x:hidden}
 h1,h2,h3,.logo,.price,.btn{font-family:"Space Grotesk","DM Sans",sans-serif}
 a{color:inherit;text-decoration:none}
-ul{list-style:none}
+ul,ol{list-style:none}
 section[id]{scroll-margin-top:92px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
@@ -91,7 +92,7 @@ section[id]{scroll-margin-top:92px}
 
 /* SECTION HEAD */
 .sec{padding:76px 0}
-.kicker{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue-soft);padding:5px 13px;border-radius:999px;margin-bottom:16px}
+.kicker{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue-soft);padding:5px 13px;border-radius:999px;margin-bottom:16px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sec h2{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.06;letter-spacing:-.03em}
 .sub{color:var(--txt);margin-top:14px;max-width:460px}
 
@@ -124,7 +125,17 @@ section[id]{scroll-margin-top:92px}
 .price.ask{font-size:.9rem;color:var(--blue-soft)}
 .empty{padding:40px 0;text-align:center;color:var(--txt)}
 
-/* DOWNLOADER */
+/* TEASER DOWNLOADER (di beranda) */
+.teaser-sec{padding:20px 0 40px}
+.teaser{display:grid;gap:22px;align-items:center;padding:28px;border-radius:32px}
+.teaser h2{font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+.teaser p{color:var(--txt);margin-top:10px;max-width:520px}
+@media (min-width:760px){.teaser{grid-template-columns:1fr auto;padding:34px 40px}}
+
+/* HALAMAN DOWNLOADER */
+.page-top{padding-top:44px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:var(--txt);margin-bottom:26px;padding:8px 16px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.07);transition:background .2s,color .2s}
+.back:hover{background:rgba(255,255,255,.14);color:#fff}
 .dl-box{margin-top:30px;border-radius:28px;padding:18px}
 .dl-form{display:grid;gap:12px}
 .dl-form input{width:100%;border-radius:999px;padding:15px 22px;font:inherit;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--stroke)}
@@ -135,11 +146,23 @@ section[id]{scroll-margin-top:92px}
 .dl-status a{color:var(--blue-soft);text-decoration:underline}
 .dl-note{margin-top:6px;padding:0 6px;font-size:.8rem;color:rgba(255,255,255,.5)}
 .dl-result{display:grid;gap:16px;margin-top:16px;padding:12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid var(--stroke)}
-.dl-result[hidden]{display:none}
 .dl-cover{width:100%;aspect-ratio:9/12;max-height:340px;object-fit:cover;border-radius:14px;background:rgba(255,255,255,.06);display:block}
 .dl-info h3{font-size:1.1rem;line-height:1.3;margin-bottom:4px;overflow-wrap:anywhere}
 .dl-info p{font-size:.88rem;color:var(--txt)}
 .dl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* TUTORIAL */
+.tut{padding-top:36px}
+.steps{display:grid;gap:12px;margin-top:30px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;border-radius:22px;padding:16px 18px}
+.step b{font-family:"Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;background:rgba(43,107,255,.9);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:.9rem}
+.step p{padding-top:6px;font-size:.98rem}
+.step strong{color:var(--blue-soft);font-weight:600}
+.step-fig{display:block;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--stroke);background:rgba(255,255,255,.06);width:fit-content;max-width:100%}
+.step-fig img{display:block;height:auto;max-width:100%}
+.step-fig.sm img{width:110px}
+.step-fig.md img{width:min(100%,270px)}
+.tut-done{margin-top:18px;padding:0 6px;color:var(--txt)}
 
 /* ABOUT */
 .about .wrap{display:grid;gap:44px}
@@ -164,14 +187,13 @@ section[id]{scroll-margin-top:92px}
 /* FOOTER */
 .footer{padding:28px 0 32px;font-size:.9rem;color:var(--txt);border-top:1px solid var(--stroke)}
 .footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
-.footer nav{display:flex;gap:20px}
+.footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 .footer a:hover{color:#fff}
 .footer strong{font-family:"Space Grotesk",sans-serif;color:#fff;letter-spacing:.04em}
 
 /* SALURAN WHATSAPP */
 .channel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(260px,calc(100vw - 32px))}
 .bubble{position:relative;font-size:.85rem;line-height:1.4;padding:12px 34px 12px 16px;border-radius:20px 20px 6px 20px}
-.bubble[hidden]{display:none}
 .bubble button{position:absolute;top:7px;right:8px;width:24px;height:24px;border:0;background:none;font-size:1.15rem;line-height:1;cursor:pointer;color:#fff;opacity:.6}
 .bubble button:hover{opacity:1}
 
@@ -222,7 +244,8 @@ section[id]{scroll-margin-top:92px}
   </div>
 </header>
 
-<main>
+<!-- ===================== HALAMAN BERANDA ===================== -->
+<main id="page-home">
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="wrap">
@@ -259,7 +282,7 @@ section[id]{scroll-margin-top:92px}
   <section class="sec" id="catalog">
     <div class="wrap">
       <div data-reveal>
-        <span class="kicker glass">Catalog</span>
+        <span class="kicker">Catalog</span>
         <h2>Pick your stuff.</h2>
         <p class="sub">Tinggal pilih, klik order, chat minveer. Gampang banget, cuss!</p>
       </div>
@@ -275,22 +298,16 @@ section[id]{scroll-margin-top:92px}
     </div>
   </section>
 
-  <!-- DOWNLOADER -->
-  <section class="sec" id="downloader">
+  <!-- TEASER DOWNLOADER -->
+  <section class="teaser-sec">
     <div class="wrap">
-      <div data-reveal>
-        <span class="kicker glass">Downloader</span>
-        <h2>Download TikTok.</h2>
-        <p class="sub">Tempel link video, klik download, simpan. Santuy banget.</p>
-      </div>
-      <div class="dl-box glass" data-reveal>
-        <form class="dl-form" id="dlForm" novalidate>
-          <input type="url" id="dlUrl" placeholder="Tempel link TikTok di sini..." aria-label="Link video TikTok" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button class="btn" type="submit" id="dlBtn" data-motion="btn">Download</button>
-        </form>
-        <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
-        <div class="dl-result" id="dlResult" hidden></div>
-        <p class="dl-note">Pakai buat keperluan pribadi ya, dan tetap hargai kreatornya.</p>
+      <div class="teaser glass" data-reveal>
+        <div>
+          <span class="kicker">Downloader</span>
+          <h2>Butuh sound TikTok?</h2>
+          <p>Download video TikTok, terus ambil soundnya buat dipasang di Alight Motion. Ada tutorial lengkapnya juga.</p>
+        </div>
+        <a class="btn btn-light" href="#downloader" data-motion="btn">Buka Downloader →</a>
       </div>
     </div>
   </section>
@@ -299,7 +316,7 @@ section[id]{scroll-margin-top:92px}
   <section class="sec about" id="about">
     <div class="wrap">
       <div data-reveal>
-        <span class="kicker glass">About</span>
+        <span class="kicker">About</span>
         <h2>Toko digital buat kamu yang suka <em>ngedit</em>.</h2>
         <p class="about-lead">XVEER STORE nyediain kebutuhan editing dan tools digital yang kamu cari. Santuy, no ribet, no drama.</p>
       </div>
@@ -315,7 +332,7 @@ section[id]{scroll-margin-top:92px}
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div data-reveal>
-        <span class="kicker glass">Contact</span>
+        <span class="kicker">Contact</span>
         <h2>Ada yang mau<br>ditanyain?</h2>
         <p class="sub">Chat minveer aja, atau mampir ke TikTok kami. Fast respon, gas!</p>
       </div>
@@ -323,6 +340,65 @@ section[id]{scroll-margin-top:92px}
         <li><a class="glass" href="#" data-link="whatsapp" target="_blank" rel="noopener" data-motion="row"><span><small>Chat</small><strong>WhatsApp Minveer</strong></span><span class="arr">↗</span></a></li>
         <li><a class="glass" href="#" data-link="tiktok" target="_blank" rel="noopener" data-motion="row"><span><small>Video</small><strong>TikTok</strong></span><span class="arr">↗</span></a></li>
       </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== HALAMAN DOWNLOADER ===================== -->
+<main id="page-downloader" hidden>
+  <section class="sec page-top">
+    <div class="wrap">
+      <a class="back" href="#home" data-enter>← Balik ke toko</a>
+      <div data-enter>
+        <span class="kicker">Downloader</span>
+        <h2>Download TikTok.</h2>
+        <p class="sub">Tempel link video, klik download, simpan. Santuy banget.</p>
+      </div>
+      <div class="dl-box glass" data-enter>
+        <form class="dl-form" id="dlForm" novalidate>
+          <input type="url" id="dlUrl" placeholder="Tempel link TikTok di sini..." aria-label="Link video TikTok" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn" type="submit" id="dlBtn" data-motion="btn">Download</button>
+        </form>
+        <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
+        <div class="dl-result" id="dlResult" hidden></div>
+        <p class="dl-note">Pakai buat keperluan pribadi ya, dan tetap hargai kreatornya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="sec tut" id="tutorial">
+    <div class="wrap">
+      <div data-reveal-dl>
+        <span class="kicker">Tutorial</span>
+        <h2>Pasang sound di Alight Motion.</h2>
+        <p class="sub">Ikutin langkahnya satu-satu, gampang kok.</p>
+      </div>
+      <ol class="steps">
+        <li class="step glass"><b>1</b><p>Salin tautan video yang ingin kamu ekstrak soundnya.</p></li>
+        <li class="step glass"><b>2</b><p>Tempel di downloader di atas.</p></li>
+        <li class="step glass"><b>3</b><p>Download videonya.</p></li>
+        <li class="step glass"><b>4</b><p>Setelah selesai download, masuk ke aplikasi <strong>Alight Motion</strong>.</p></li>
+        <li class="step glass"><b>5</b><p>Masuk ke proyek <strong>XML</strong> yang kamu impor.</p></li>
+        <li class="step glass"><b>6</b><p>Masukkan video yang sudah kamu download.</p></li>
+        <li class="step glass"><b>7</b><p>Klik video di proyek.</p></li>
+        <li class="step glass"><b>8</b>
+          <div>
+            <p>Pencet <strong>titik tiga horizontal</strong> yang ada di kanan atas.</p>
+            <!-- Gambar langkah 8: upload fotonya ke folder images/ dengan nama 9504.jpg -->
+            <figure class="step-fig sm"><img src="images/9504.jpg" alt="Ikon titik tiga horizontal di kanan atas" loading="lazy" decoding="async"></figure>
+          </div>
+        </li>
+        <li class="step glass"><b>9</b>
+          <div>
+            <p>Pencet <strong>Ekstrak Audio</strong>.</p>
+            <!-- Gambar langkah 9: upload fotonya ke folder images/ dengan nama 9508.jpg -->
+            <figure class="step-fig md"><img src="images/9508.jpg" alt="Menu Alight Motion dengan pilihan Ekstrak Audio" loading="lazy" decoding="async"></figure>
+          </div>
+        </li>
+        <li class="step glass"><b>10</b><p>Hapus videonya, <strong>jangan hapus audionya</strong>.</p></li>
+      </ol>
+      <p class="tut-done">Beres! Soundnya udah kepasang di proyek kamu. Gas lanjut ngedit!</p>
     </div>
   </section>
 </main>
@@ -365,7 +441,7 @@ section[id]{scroll-margin-top:92px}
     // Pesan pembuka saat klik tombol WhatsApp di Contact
     contactMessage: "Halo minveer, aku mau tanya-tanya dulu.",
     // API downloader TikTok (layanan pihak ketiga). Kalau suatu saat error/mati, ganti ke API lain yang
-    // bentuk responsnya sama, atau hubungi minveer buat cek. "apiBase" dipakai kalau link file dari API berbentuk relatif.
+    // bentuk responsnya sama. "downloaderApiBase" dipakai kalau link file dari API berbentuk relatif.
     downloaderApi: "https://www.tikwm.com/api/",
     downloaderApiBase: "https://www.tikwm.com"
   };
@@ -432,7 +508,7 @@ section[id]{scroll-margin-top:92px}
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  /* ---------- Navbar ---------- */
+  /* ---------- Navbar & menu ---------- */
   const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
   const navOffset = () => nav.offsetHeight + 24;
   const closeMenu = () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
@@ -441,31 +517,94 @@ section[id]{scroll-margin-top:92px}
     burger.setAttribute("aria-expanded", String(open));
   });
 
+  /* ---------- Router sederhana: Beranda <-> Halaman Downloader ---------- */
+  const pageHome = $("#page-home"), pageDl = $("#page-downloader");
+  const TITLE_HOME = document.title, TITLE_DL = "Downloader TikTok — XVEER STORE";
+  let current = "home", homeAnimated = false, dlAnimated = false;
+
+  const setActiveNav = page => {
+    $$(".menu a").forEach(a => {
+      const href = a.getAttribute("href");
+      a.classList.toggle("active", page === "downloader" ? href === "#downloader" : href === "#home");
+    });
+  };
+
+  const scrollToTarget = (id, instant) => {
+    const t = id && id !== "home" ? document.getElementById(id) : null;
+    if (lenis) {
+      if (t) lenis.scrollTo(t, { offset: -navOffset(), immediate: instant, duration: 1.2 });
+      else lenis.scrollTo(0, { immediate: instant, duration: 1.2 });
+    } else {
+      const behavior = instant || reduced ? "auto" : "smooth";
+      if (t) t.scrollIntoView({ behavior });
+      else window.scrollTo({ top: 0, behavior });
+    }
+  };
+
+  function enterDownloader() {
+    if (!canAnimate) return;
+    gsap.from("#page-downloader [data-enter]", { y: 24, opacity: 0, duration: .7, stagger: .08, ease: "power3.out", clearProps: "transform,opacity" });
+    if (dlAnimated) return;
+    dlAnimated = true;
+    const head = $("[data-reveal-dl]");
+    if (head) gsap.from(head, { y: 28, opacity: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity",
+      scrollTrigger: { trigger: head, start: "top 88%", once: true } });
+    $$(".steps .step").forEach(el => {
+      gsap.from(el, { y: 22, opacity: 0, duration: .6, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+    });
+  }
+
+  function switchPage(page) {
+    if (page === current) return;
+    current = page;
+    pageHome.hidden = page !== "home";
+    pageDl.hidden = page !== "downloader";
+    document.title = page === "downloader" ? TITLE_DL : TITLE_HOME;
+    setActiveNav(page);
+    if (page === "home") animateHome();
+    if (hasGSAP) ScrollTrigger.refresh();
+    if (lenis) lenis.resize();
+    if (page === "downloader") enterDownloader();
+  }
+
+  function navigate(id, push) {
+    const page = id === "downloader" ? "downloader" : "home";
+    const changed = page !== current;
+    closeMenu();
+    switchPage(page);
+    if (push) {
+      const method = location.hash === "#" + id ? "replaceState" : "pushState";
+      history[method]({}, "", "#" + id);
+    }
+    requestAnimationFrame(() => {
+      if (page === "downloader") scrollToTarget(null, true);
+      else scrollToTarget(id, changed);
+    });
+  }
+
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
-    const id = a.getAttribute("href");
-    if (id.length < 2) return;
-    const target = $(id);
-    if (!target) return;
+    const href = a.getAttribute("href");
+    if (href.length < 2) return;
+    const id = href.slice(1);
+    if (id !== "downloader" && !document.getElementById(id)) return;
     e.preventDefault();
-    closeMenu();
-    if (lenis) lenis.scrollTo(id === "#home" ? 0 : target, { offset: id === "#home" ? 0 : -navOffset(), duration: 1.2 });
-    else if (id === "#home") window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    history.replaceState(null, "", id);
+    navigate(id, true);
   });
+  window.addEventListener("popstate", () => navigate(location.hash.slice(1) || "home", false));
 
-  // Highlight menu aktif
+  // Highlight menu aktif saat scroll di beranda
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) {
+        if (en.isIntersecting && current === "home") {
           $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("main section[id]").forEach(s => io.observe(s));
+    $$("#page-home section[id]").forEach(s => io.observe(s));
   }
 
   /* ---------- Micro-interactions (Motion) ----------
@@ -564,6 +703,13 @@ section[id]{scroll-margin-top:92px}
   render(false);
   bindMotion(document);
 
+  /* ---------- Gambar tutorial: sembunyikan kalau belum di-upload ---------- */
+  $$(".step-fig img").forEach(img => {
+    const hide = () => { const f = img.closest("figure"); if (f) f.hidden = true; };
+    img.addEventListener("error", hide);
+    if (img.complete && img.naturalWidth === 0) hide();
+  });
+
   /* ---------- Downloader TikTok ---------- */
   const dlForm = $("#dlForm"), dlUrl = $("#dlUrl"), dlBtn = $("#dlBtn"), dlStatus = $("#dlStatus"), dlResult = $("#dlResult");
 
@@ -658,9 +804,10 @@ section[id]{scroll-margin-top:92px}
     try { sessionStorage.setItem("bubbleClosed", "1"); } catch (e) {}
   });
 
-  /* ---------- Animasi GSAP ---------- */
-  if (canAnimate) {
-    gsap.from("#channel", { y: 30, opacity: 0, delay: 1.6, duration: .7, ease: "power3.out", clearProps: "transform,opacity" });
+  /* ---------- Animasi GSAP (beranda) ---------- */
+  function animateHome() {
+    if (homeAnimated || !canAnimate) return;
+    homeAnimated = true;
 
     // Hero: headline muncul per kata
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -671,13 +818,13 @@ section[id]{scroll-margin-top:92px}
       .from(".hero-visual", { opacity: 0, scale: .94, duration: 1.2, ease: "power2.out", clearProps: "transform,opacity" }, 0.3);
 
     // Reveal judul section
-    $$("[data-reveal]").forEach(el => {
+    $$("#page-home [data-reveal]").forEach(el => {
       gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
 
     // Stagger About points + Contact rows
-    $$("[data-stagger]").forEach(group => {
+    $$("#page-home [data-stagger]").forEach(group => {
       gsap.from(group.children, { y: 26, opacity: 0, duration: .7, stagger: .1, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: group, start: "top 88%", once: true } });
     });
@@ -688,9 +835,16 @@ section[id]{scroll-margin-top:92px}
       trigger: grid, start: "top 88%", once: true,
       onEnter: () => gsap.to(grid.children, { autoAlpha: 1, y: 0, duration: .7, stagger: .08, ease: "power3.out", clearProps: "transform" })
     });
+  }
 
+  if (canAnimate) {
+    gsap.from("#channel", { y: 30, opacity: 0, delay: 1.6, duration: .7, ease: "power3.out", clearProps: "transform,opacity" });
     window.addEventListener("load", () => ScrollTrigger.refresh());
   }
+
+  /* ---------- Mulai ---------- */
+  if (location.hash.slice(1) === "downloader") navigate("downloader", false);
+  else animateHome();
 })();
 </script>
 </body>
