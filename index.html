@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XveerStore — Aplikasi Premium & Editing, Lebih Mudah.</title>
+<title>XVEER STORE — Upgrade your digital game.</title>
 <meta name="description" content="XVEER STORE: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
 <meta name="theme-color" content="#02050F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,20 +29,17 @@ section[id]{scroll-margin-top:92px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
 
-/* LATAR: aura biru navy & hitam yang bergerak */
+/* LATAR: aura gelap + canvas daun & petir */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#02050F}
 .aura{position:absolute;border-radius:50%;will-change:transform}
-.a1{width:min(120vw,860px);aspect-ratio:1;top:-20%;left:-35%;background:radial-gradient(circle,rgba(30,70,210,.75),rgba(30,70,210,0) 66%);animation:auraA 11s ease-in-out infinite alternate}
-.a2{width:min(105vw,760px);aspect-ratio:1;top:15%;right:-40%;background:radial-gradient(circle,rgba(43,107,255,.55),rgba(43,107,255,0) 66%);animation:auraB 13s ease-in-out infinite alternate}
-.a3{width:min(130vw,920px);aspect-ratio:1;bottom:-32%;left:-15%;background:radial-gradient(circle,rgba(12,36,130,.9),rgba(12,36,130,0) 66%);animation:auraC 12s ease-in-out infinite alternate}
-.a4{width:min(70vw,460px);aspect-ratio:1;top:45%;left:25%;background:radial-gradient(circle,rgba(127,162,255,.4),rgba(127,162,255,0) 66%);animation:auraD 9s ease-in-out infinite alternate}
-.sweep{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:conic-gradient(from 0deg,rgba(43,107,255,0) 0deg,rgba(43,107,255,.24) 70deg,rgba(43,107,255,0) 140deg,rgba(14,40,140,.3) 220deg,rgba(14,40,140,0) 300deg,rgba(43,107,255,0) 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 60%);mask-image:radial-gradient(circle,#000 0,transparent 60%);animation:sweep 30s linear infinite;will-change:transform}
-.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
-@keyframes auraA{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(38vw,10vh,0) scale(1.25)}100%{transform:translate3d(14vw,38vh,0) scale(.95)}}
-@keyframes auraB{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-42vw,16vh,0) scale(.85)}100%{transform:translate3d(-12vw,-20vh,0) scale(1.2)}}
-@keyframes auraC{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40vw,-26vh,0) scale(1.15)}100%{transform:translate3d(8vw,-8vh,0) scale(.9)}}
-@keyframes auraD{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-32vw,-30vh,0) scale(1.5)}100%{transform:translate3d(24vw,-12vh,0) scale(.8)}}
-@keyframes sweep{to{transform:rotate(360deg)}}
+.a1{width:min(110vw,820px);aspect-ratio:1;top:-18%;left:-30%;background:radial-gradient(circle,rgba(24,58,180,.55),rgba(24,58,180,0) 66%);animation:auraA 26s ease-in-out infinite alternate}
+.a2{width:min(95vw,720px);aspect-ratio:1;top:20%;right:-35%;background:radial-gradient(circle,rgba(43,107,255,.35),rgba(43,107,255,0) 66%);animation:auraB 32s ease-in-out infinite alternate}
+.a3{width:min(120vw,900px);aspect-ratio:1;bottom:-30%;left:-10%;background:radial-gradient(circle,rgba(10,30,110,.7),rgba(10,30,110,0) 66%);animation:auraC 29s ease-in-out infinite alternate}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@keyframes auraA{to{transform:translate3d(18vw,12vh,0) scale(1.15)}}
+@keyframes auraB{to{transform:translate3d(-20vw,16vh,0) scale(.92)}}
+@keyframes auraC{to{transform:translate3d(20vw,-14vh,0) scale(1.1)}}
 
 /* KACA (liquid glass) */
 .glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid var(--stroke);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(2,6,24,.35)}
@@ -258,9 +255,10 @@ section[id]{scroll-margin-top:92px}
 <body>
 
 <div class="bg" aria-hidden="true">
-  <span class="aura a1"></span><span class="aura a2"></span><span class="aura a3"></span><span class="aura a4"></span>
-  <span class="sweep"></span><span class="vignette"></span>
+  <span class="aura a1"></span><span class="aura a2"></span><span class="aura a3"></span>
+  <span class="vignette"></span>
 </div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
   <div class="bar glass">
@@ -961,6 +959,132 @@ section[id]{scroll-margin-top:92px}
     gsap.from("#channel", { y: 30, opacity: 0, delay: 1.6, duration: .7, ease: "power3.out", clearProps: "transform,opacity" });
     window.addEventListener("load", () => ScrollTrigger.refresh());
   }
+
+  /* ---------- Efek latar: daun berguguran + petir ---------- */
+  (function () {
+    const cv = $("#fx");
+    if (!cv || reduced || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    const COLORS = ["127,162,255", "43,107,255", "70,120,255", "30,70,190"];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let W = 0, H = 0, leaves = [], bolt = null, nextStrike = performance.now() + 2500, last = performance.now();
+
+    function makeLeaf(anywhere) {
+      return {
+        bx: rand(-20, W + 20), y: anywhere ? rand(-H, H) : rand(-60, -10),
+        s: rand(7, 17), vy: rand(38, 85), wind: rand(-6, 14),
+        amp: rand(18, 55), freq: rand(.5, 1.3), ph: rand(0, 6.28),
+        rot: rand(0, 6.28), vr: rand(-1.2, 1.2), flip: rand(.8, 2),
+        a: rand(.28, .65), c: COLORS[(Math.random() * COLORS.length) | 0], t: rand(0, 10)
+      };
+    }
+
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      // Jumlah daun: ubah angka 26 / 38 kalau mau lebih banyak atau sedikit
+      const count = Math.max(10, Math.min(26, Math.round(W / 38)));
+      leaves = Array.from({ length: count }, () => makeLeaf(true));
+    }
+
+    function drawLeaf(l) {
+      const x = l.bx + Math.sin(l.t * l.freq + l.ph) * l.amp;
+      const sx = Math.max(.18, Math.abs(Math.cos(l.t * l.flip + l.ph)));
+      ctx.save();
+      ctx.translate(x, l.y);
+      ctx.rotate(l.rot);
+      ctx.scale(sx, 1);
+      ctx.fillStyle = "rgba(" + l.c + "," + l.a + ")";
+      ctx.beginPath();
+      ctx.moveTo(0, -l.s);
+      ctx.quadraticCurveTo(l.s * .85, -l.s * .15, 0, l.s);
+      ctx.quadraticCurveTo(-l.s * .85, -l.s * .15, 0, -l.s);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255," + (l.a * .35) + ")";
+      ctx.lineWidth = .8;
+      ctx.beginPath();
+      ctx.moveTo(0, -l.s * .9);
+      ctx.lineTo(0, l.s * .9);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function makeBolt(now) {
+      const pts = [], branches = [];
+      let x = rand(W * .2, W * .8), y = -10;
+      const endY = rand(H * .45, H * .8);
+      pts.push([x, y]);
+      while (y < endY) {
+        y += rand(18, 40);
+        x += rand(-26, 26);
+        pts.push([x, y]);
+        if (Math.random() < .16) {
+          const dir = Math.random() < .5 ? -1 : 1;
+          const br = [[x, y]];
+          let bx = x, by = y;
+          const n = 3 + ((Math.random() * 4) | 0);
+          for (let i = 0; i < n; i++) { bx += dir * rand(8, 26); by += rand(10, 28); br.push([bx, by]); }
+          branches.push(br);
+        }
+      }
+      return { pts, branches, born: now };
+    }
+
+    function strokePath(pts, width, style) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.lineWidth = width;
+      ctx.strokeStyle = style;
+      ctx.stroke();
+    }
+
+    function drawBolt(b, now) {
+      const e = now - b.born;
+      // Kedip: terang, redup, terang lagi, lalu memudar
+      const alpha = e < 80 ? 1 : e < 140 ? .25 : e < 220 ? .9 : e < 700 ? Math.max(0, 1 - (e - 220) / 480) : 0;
+      if (e >= 700) return false;
+      ctx.fillStyle = "rgba(110,150,255," + (.16 * alpha) + ")";
+      ctx.fillRect(0, 0, W, H);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      const all = [b.pts].concat(b.branches);
+      all.forEach((p, i) => {
+        const k = i === 0 ? 1 : .55;
+        strokePath(p, 7 * k, "rgba(43,107,255," + (.25 * alpha) + ")");
+        strokePath(p, 3 * k, "rgba(127,162,255," + (.6 * alpha) + ")");
+        strokePath(p, 1.4 * k, "rgba(255,255,255," + (.95 * alpha) + ")");
+      });
+      return true;
+    }
+
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000 || .016);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+
+      leaves.forEach((l, i) => {
+        l.t += dt; l.y += l.vy * dt; l.bx += l.wind * dt; l.rot += l.vr * dt;
+        if (l.y > H + 30) leaves[i] = makeLeaf(false);
+        else drawLeaf(l);
+      });
+
+      // Petir tiap 4-9 detik (ubah angka di bawah kalau mau lebih sering / jarang)
+      if (!bolt && now >= nextStrike) bolt = makeBolt(now);
+      if (bolt && !drawBolt(bolt, now)) {
+        bolt = null;
+        nextStrike = now + rand(4000, 9000);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    let rt;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 200); });
+    resize();
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------- Mulai ---------- */
   if (location.hash.slice(1) === "downloader") navigate("downloader", false);
