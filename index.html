@@ -43,9 +43,15 @@ section[id]{scroll-margin-top:92px}
 
 /* KACA (liquid glass) */
 .glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid var(--stroke);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px rgba(2,6,24,.35)}
+.soft{background:rgba(255,255,255,.07);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass,.btn-glass{background:rgba(24,36,86,.92)}
 }
+
+/* TOMBOL DITEKAN (scale .94, untuk elemen non-.btn) */
+.press{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,opacity .2s,border-color .25s}
+.press:active{transform:scale(.94)}
+@media (hover:hover){.press:hover{opacity:.92}}
 
 /* NAVBAR */
 .nav{position:sticky;top:10px;z-index:50;width:min(1120px,100% - 24px);margin:10px auto 0}
@@ -55,18 +61,28 @@ section[id]{scroll-margin-top:92px}
 .logo .mark.has-img{border-radius:50%;background:none;border:1px solid var(--stroke);box-shadow:none}
 [data-logo] img{width:100%;height:100%;object-fit:cover;display:block}
 .logo b{font-weight:500;color:var(--blue-soft)}
-.menu{display:flex;gap:2px}
-.menu a{display:block;font-size:.9rem;font-weight:500;padding:8px 13px;border-radius:999px;color:var(--txt);transition:background .25s,color .25s;white-space:nowrap}
-.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
-.menu a.active{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.menu{position:relative;display:flex;gap:2px}
+.menu a{position:relative;z-index:1;display:block;font-size:.9rem;font-weight:500;padding:8px 13px;border-radius:999px;color:var(--txt);transition:color .25s,transform .2s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.menu a:hover{color:#fff}
+.menu a.active{color:#fff}
+.menu a:active{transform:scale(.94)}
+/* indikator menu: kaca cair yang bergeser */
+.menu-ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;z-index:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 55%,rgba(255,255,255,.2));
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 10px rgba(127,162,255,.18),0 6px 16px rgba(43,107,255,.28);
+  transition:opacity .25s,box-shadow .3s;will-change:transform,width,height}
+.menu-ind.ready{opacity:1}
+.menu-ind::before{content:"";position:absolute;left:12%;right:12%;top:2px;height:36%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.menu-ind.moving{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(127,162,255,.3),0 10px 24px rgba(43,107,255,.4)}
 .burger{display:none;background:rgba(255,255,255,.1);border:1px solid var(--stroke);width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;flex:none}
 .burger span{display:block;width:16px;height:2px;border-radius:2px;background:#fff;margin:4px auto;transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 24px;font-weight:700;font-size:.95rem;cursor:pointer;color:#fff;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(43,107,255,.3);transition:background .2s;will-change:transform}
+/* BUTTONS (animasi tekan & hover ditangani Motion) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 24px;font-weight:700;font-size:.95rem;cursor:pointer;color:#fff;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(43,107,255,.3);transition:background .2s,opacity .2s;will-change:transform}
 .btn:hover{background:#4079ff}
 .btn-light{background:#fff;color:var(--navy);border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(2,6,24,.3)}
 .btn-light:hover{background:#eaf0ff}
@@ -103,6 +119,42 @@ section[id]{scroll-margin-top:92px}
 .sec h2{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.06;letter-spacing:-.03em}
 .sub{color:var(--txt);margin-top:14px;max-width:460px}
 
+/* PROMO BANNER */
+.promo-sec{padding:0 0 30px}
+.promo{border-radius:30px;overflow:hidden;position:relative}
+.promo-track{display:flex;transition:transform .55s cubic-bezier(.3,.9,.3,1);will-change:transform}
+.promo-slide{flex:0 0 100%;position:relative;padding:28px 24px 74px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.promo-slide::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(143,176,255,.5),rgba(43,107,255,.25) 55%,rgba(43,107,255,0) 70%);pointer-events:none}
+.promo-tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--blue);border:1px solid rgba(255,255,255,.4);position:relative;z-index:1}
+.promo-slide h3{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.12;letter-spacing:-.02em;max-width:480px;position:relative;z-index:1}
+.promo-slide p{color:var(--txt);max-width:480px;font-size:.95rem;position:relative;z-index:1}
+.promo-slide .btn{margin-top:6px;position:relative;z-index:1}
+.promo-ctrl{position:absolute;left:18px;right:18px;bottom:14px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.promo-dots{display:flex}
+.promo-dot{width:24px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.promo-dot::after{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .3s,background .3s}
+.promo-dot[aria-current="true"]::after{width:20px;background:#fff}
+.promo-arrows{display:flex;gap:8px}
+.promo-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:1.2rem;line-height:1;display:grid;place-items:center}
+@media (min-width:760px){
+  .promo-slide{padding:38px 46px 80px}
+  .promo-ctrl{left:40px;right:40px;bottom:18px}
+}
+
+/* PRODUK UNGGULAN */
+.hl-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,78%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hl-row::-webkit-scrollbar{display:none}
+.hl-item{scroll-snap-align:start}
+.hl-card .media{aspect-ratio:16/10}
+.hl-card .badge{left:10px;right:auto}
+@media (min-width:760px){
+  .hl-row{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-columns:auto;overflow:visible;padding-bottom:0}
+}
+.badge{position:absolute;top:10px;right:10px;z-index:1;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(10,18,48,.6);color:#fff}
+.b-best-seller{background:var(--blue);color:#fff}
+.b-popular{background:#fff;color:var(--navy);border-color:#fff}
+.b-new-arrival{background:rgba(127,162,255,.92);color:#02050F}
+
 /* CATALOG */
 .tools{display:grid;gap:14px;margin:32px 0 30px}
 .search{position:relative}
@@ -112,7 +164,7 @@ section[id]{scroll-margin-top:92px}
 .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;z-index:1;opacity:.7}
 .filters{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;border:1px solid var(--stroke);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 20px;font:inherit;font-weight:500;font-size:.9rem;cursor:pointer;color:var(--txt);transition:background .2s,color .2s}
+.filters button{flex:none;border:1px solid var(--stroke);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 20px;font:inherit;font-weight:500;font-size:.9rem;cursor:pointer;color:var(--txt)}
 .filters button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
 .grid{display:grid;gap:18px;grid-template-columns:1fr}
 .card{height:100%;display:flex;flex-direction:column;padding:10px;border-radius:26px;will-change:transform}
@@ -151,10 +203,28 @@ section[id]{scroll-margin-top:92px}
 @media (min-width:640px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:980px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
 
+/* FAQ */
+.faq-filters{margin:28px 0 18px}
+.faq-list{display:grid;gap:10px}
+.faq-item{border-radius:20px;overflow:hidden;transition:background .25s}
+.faq-item.open{background:rgba(255,255,255,.12)}
+.faq-q{width:100%;display:grid;grid-template-columns:1fr 24px;grid-template-areas:"cat ico" "txt ico";align-items:center;gap:2px 12px;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:16px 18px;cursor:pointer}
+.faq-q:active{transform:scale(.985)}
+.faq-cat{grid-area:cat;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-soft);font-weight:700}
+.faq-text{grid-area:txt;font-weight:500;font-size:1rem}
+.faq-ico{grid-area:ico;position:relative;width:20px;height:20px;justify-self:end;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:#fff}
+.faq-ico::after{transform:rotate(90deg)}
+.faq-item.open .faq-ico{transform:rotate(135deg)}
+.faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s ease,opacity .3s,visibility 0s .32s}
+.faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 18px 18px;color:var(--txt);font-size:.95rem}
+
 /* HALAMAN DOWNLOADER */
 .page-top{padding-top:44px}
-.back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:var(--txt);margin-bottom:26px;padding:8px 16px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.07);transition:background .2s,color .2s}
-.back:hover{background:rgba(255,255,255,.14);color:#fff}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:var(--txt);margin-bottom:26px;padding:8px 16px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.07)}
+.back:hover{color:#fff}
 .dl-box{margin-top:30px;border-radius:28px;padding:18px}
 .dl-form{display:grid;gap:12px}
 .dl-form input{width:100%;border-radius:999px;padding:15px 22px;font:inherit;font-weight:500;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--stroke)}
@@ -204,14 +274,37 @@ section[id]{scroll-margin-top:92px}
 .arr{font-size:1.5rem;display:inline-block;will-change:transform}
 
 /* FOOTER */
-.footer{padding:28px 0 90px;font-size:.9rem;color:var(--txt);border-top:1px solid var(--stroke)}
-.footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
-.footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-.footer a:hover{color:#fff}
-.footer strong{font-family:"Space Grotesk",sans-serif;color:#fff;letter-spacing:.04em}
+.footer{padding:56px 0 110px;color:var(--txt);border-top:1px solid var(--stroke);font-size:.92rem}
+.f-grid{display:grid;gap:32px;grid-template-columns:1fr}
+.f-brand p{margin-top:14px;max-width:320px}
+.f-col h4{font-family:"Space Grotesk",sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.f-col a{display:block;padding:5px 0;color:var(--txt);transition:color .2s,opacity .2s}
+.f-col a:hover{color:#fff}
+.f-social{display:flex;gap:10px}
+.f-social a{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.f-social a:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+.f-social a:active{transform:scale(.94)}
+.f-social svg{width:20px;height:20px}
+.f-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--stroke);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.85rem}
+@media (min-width:760px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+
+/* WHATSAPP MENGAMBANG */
+.wa-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#4079ff,#1634a0);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(43,107,255,.4)}
+.wa-fab svg{width:26px;height:26px}
+.wa-fab::after{content:attr(data-tip);position:absolute;right:66px;top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;font-size:.8rem;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(10,18,48,.85);border:1px solid var(--stroke);transition:opacity .2s,transform .2s}
+@media (hover:hover){.wa-fab:hover::after{opacity:1;transform:translate(0,-50%)}}
+
+/* NOTIFIKASI */
+.toast{position:fixed;top:80px;left:50%;z-index:60;width:min(92vw,380px);padding:14px 44px 14px 16px;border-radius:22px;transform:translate(-50%,-14px);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast a{display:block}
+.toast strong{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-size:.95rem}
+.toast strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue-soft);flex:none}
+.toast p{margin-top:2px;font-size:.85rem;color:var(--txt)}
+.toast-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;opacity:.7;border-radius:50%}
 
 /* SALURAN WHATSAPP */
-.channel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(260px,calc(100vw - 32px))}
+.channel{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(260px,calc(100vw - 32px))}
 .bubble{position:relative;font-size:.85rem;line-height:1.4;padding:12px 34px 12px 16px;border-radius:20px 20px 6px 20px}
 .bubble button{position:absolute;top:7px;right:8px;width:24px;height:24px;border:0;background:none;font-size:1.15rem;line-height:1;cursor:pointer;color:#fff;opacity:.6}
 .bubble button:hover{opacity:1}
@@ -249,6 +342,7 @@ section[id]{scroll-margin-top:92px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .press:active,.menu a:active,.f-social a:active,.faq-q:active{transform:none}
 }
 </style>
 </head>
@@ -265,6 +359,7 @@ section[id]{scroll-margin-top:92px}
     <a class="logo" href="#home" aria-label="XVEER STORE"><span class="mark" data-logo>X</span>XVEER <b>STORE</b></a>
     <nav aria-label="Navigasi utama">
       <ul class="menu" id="menu">
+        <li class="menu-ind" id="menuInd" aria-hidden="true"></li>
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#catalog">Catalog</a></li>
         <li><a href="#downloader">Downloader</a></li>
@@ -273,9 +368,12 @@ section[id]{scroll-margin-top:92px}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <button class="burger press" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<!-- NOTIFIKASI -->
+<div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- ===================== HALAMAN BERANDA ===================== -->
 <main id="page-home">
@@ -308,6 +406,34 @@ section[id]{scroll-margin-top:92px}
         <span class="chip glass c2">Gas order!</span>
         <span class="chip glass c3">Editing</span>
       </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-sec" id="promo" data-nav="#home" aria-label="Promo dan pengumuman">
+    <div class="wrap">
+      <div class="promo glass" id="promoBox" data-reveal>
+        <div class="promo-track" id="promoTrack"></div>
+        <div class="promo-ctrl">
+          <div class="promo-dots" id="promoDots"></div>
+          <div class="promo-arrows">
+            <button type="button" class="promo-btn press" id="promoPrev" aria-label="Promo sebelumnya">‹</button>
+            <button type="button" class="promo-btn press" id="promoNext" aria-label="Promo berikutnya">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK UNGGULAN -->
+  <section class="sec" id="unggulan" data-nav="#catalog" style="padding-top:30px">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">Unggulan</span>
+        <h2>Produk andalan.</h2>
+        <p class="sub">Yang paling sering dicari. Klik order, langsung chat minveer.</p>
+      </div>
+      <ul class="hl-row" id="hlRow" data-stagger></ul>
     </div>
   </section>
 
@@ -373,6 +499,19 @@ section[id]{scroll-margin-top:92px}
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="sec" id="faq" data-nav="#about" style="padding-top:20px">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="kicker">FAQ</span>
+        <h2>Sering ditanyain.</h2>
+        <p class="sub">Jawaban cepat sebelum kamu order. Masih bingung? Chat minveer aja.</p>
+      </div>
+      <div class="filters faq-filters" id="faqFilters" role="group" aria-label="Kategori FAQ"></div>
+      <ul class="faq-list" id="faqList" data-stagger></ul>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="sec contact" id="contact">
     <div class="wrap">
@@ -393,7 +532,7 @@ section[id]{scroll-margin-top:92px}
 <main id="page-downloader" hidden>
   <section class="sec page-top">
     <div class="wrap">
-      <a class="back" href="#home" data-enter>← Balik ke toko</a>
+      <a class="back press" href="#home" data-enter>← Balik ke toko</a>
       <div data-enter>
         <span class="kicker">Downloader</span>
         <h2>Download TikTok.</h2>
@@ -448,13 +587,51 @@ section[id]{scroll-margin-top:92px}
   </section>
 </main>
 
-<footer class="footer">
+<!-- FOOTER -->
+<footer class="footer" id="footer">
   <div class="wrap">
-    <strong>XVEER STORE</strong>
-    <nav aria-label="Navigasi footer"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#downloader">Downloader</a><a href="#testimoni">Ulasan</a><a href="#contact">Contact</a></nav>
-    <span>© 2026 XVEER STORE</span>
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#home" aria-label="XVEER STORE"><span class="mark" data-logo>X</span>XVEER <b>STORE</b></a>
+        <p>Toko digital buat kebutuhan editing dan tools. Santuy, no ribet, no drama.</p>
+      </div>
+      <nav class="f-col" aria-label="Navigasi footer">
+        <h4>Navigasi</h4>
+        <a href="#home">Home</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#downloader">Downloader</a>
+        <a href="#testimoni">Ulasan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="f-col">
+        <h4>Kontak</h4>
+        <a href="#" data-link="whatsapp" target="_blank" rel="noopener">WhatsApp Minveer</a>
+        <a href="#" data-link="channel" target="_blank" rel="noopener">Saluran WhatsApp</a>
+        <a href="#contact">Halaman Kontak</a>
+      </div>
+      <div class="f-col">
+        <h4>Sosial media</h4>
+        <div class="f-social">
+          <a class="soft press" href="#" data-link="tiktok" target="_blank" rel="noopener" aria-label="TikTok XVEER STORE">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></svg>
+          </a>
+          <a class="soft press" href="#" data-link="channel" target="_blank" rel="noopener" aria-label="Saluran WhatsApp XVEER STORE">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 XVEER STORE</span>
+      <span>Pilih, chat minveer, gas!</span>
+    </div>
   </div>
 </footer>
+
+<!-- WHATSAPP MENGAMBANG -->
+<a class="wa-fab press" href="#" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Chat minveer lewat WhatsApp" data-tip="Chat minveer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10c.3 1.8 1.7 3.4 3.7 4l1.1-1.1 1.7.9c-.2 1-1 1.7-2 1.6C10.7 15.2 8.3 12.6 8.1 10c0-.9.6-1.6 1.4-1.8z"/></svg>
+</a>
 
 <!-- TOMBOL MUSIK (muncul otomatis kalau file lagu ada) -->
 <button class="music glass" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar atau jeda musik" data-motion="btn" hidden>
@@ -490,7 +667,7 @@ section[id]{scroll-margin-top:92px}
     tiktok: "https://www.tiktok.com/@xverprstcuy?_r=1&_t=ZS-9BrNdIISunM",
     // Link saluran WhatsApp
     channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
-    // Pesan pembuka saat klik tombol WhatsApp di Contact
+    // Pesan pembuka saat klik tombol WhatsApp di Contact & tombol WhatsApp mengambang
     contactMessage: "Halo minveer, aku mau tanya-tanya dulu.",
     // Logo (foto profil). Taruh file-nya di folder images/. Kosongkan ("") kalau mau pakai huruf X.
     logo: "images/logo.jpg",
@@ -512,15 +689,17 @@ section[id]{scroll-margin-top:92px}
      image: URL gambar (https://...) ATAU path file di repo (contoh: "images/capcut.jpg"). Rasio terbaik 4:3.
             Kalau kosong / gagal dimuat, otomatis tampil fallback.
      link: link WhatsApp untuk tombol ORDER NOW. Kalau dikosongkan, otomatis ke nomor CONFIG.whatsapp
-           dengan pesan nama produk. */
+           dengan pesan nama produk.
+     badge (opsional): "Best Seller" | "Popular" | "New Arrival". Produk yang punya badge otomatis
+           muncul di bagian "Produk andalan". Hapus baris badge kalau tidak mau ditampilkan di sana. */
   const PRODUCTS = [
-    { name: "Alight Motion Premium", category: "Apps", price: 20000, period: "Tahun", image: "images/alight-motion.jpg",
+    { name: "Alight Motion Premium", category: "Apps", price: 20000, period: "Tahun", image: "images/alight-motion.jpg", badge: "Popular",
       link: "https://wa.me/6285185238351?text=mau+order+am+prem+prstxver",
       desc: "Semua fitur premium kebuka, bebas watermark. Auto keren!" },
-    { name: "CapCut Pro", category: "Apps", price: 40000, period: "Bulan", image: "images/capcut-pro.jpg",
+    { name: "CapCut Pro", category: "Apps", price: 40000, period: "Bulan", image: "images/capcut-pro.jpg", badge: "Best Seller",
       link: "https://wa.me/6285185238351?text=mau+order+Capcut+pro+Prstxver",
       desc: "Efek, template, dan export tanpa batasan Pro. Sikat!" },
-    { name: "Wink VIP", category: "Apps", price: 30000, period: "Bulan", image: "images/wink-vip.jpg",
+    { name: "Wink VIP", category: "Apps", price: 30000, period: "Bulan", image: "images/wink-vip.jpg", badge: "New Arrival",
       link: "https://wa.me/6285754788482?text=mau+order+wink+vip+xveer",
       desc: "Perhalus video dan foto pakai fitur VIP. Hasil makin glowing." },
     { name: "All App Pro", category: "Apps", price: null, period: "", image: "images/all-app-pro.jpg",
@@ -530,6 +709,39 @@ section[id]{scroll-margin-top:92px}
       desc: "Males ngedit? Kirim bahan, kami yang garap. Santuy aja." }
   ];
   const CATEGORIES = ["All", "Apps", "Editing"];
+
+  /* ============ BANNER PROMO & PENGUMUMAN (EDIT DI SINI) ============
+     tag: label kecil (Promo / Pengumuman / Info)
+     title, text: judul dan isi
+     cta: teks tombol (kosongkan "" kalau tidak mau ada tombol)
+     href: tujuan tombol. "#catalog" = pindah ke bagian katalog, atau link https://... (dibuka di tab baru)
+     Hapus semua isi array kalau tidak mau ada banner. Contoh di bawah, silakan ganti dengan promo asli. */
+  const PROMOS = [
+    { tag: "Promo", title: "Harga spesial lagi jalan", text: "Cek katalog dan chat minveer buat tau promo yang lagi aktif.", cta: "Lihat katalog", href: "#catalog" },
+    { tag: "Pengumuman", title: "Update terbaru di saluran WA", text: "Info promo, link preset, dan kabar toko diumumin duluan di saluran.", cta: "Buka saluran", href: CONFIG.channel },
+    { tag: "Info", title: "Butuh sound TikTok?", text: "Download video dan ambil soundnya lewat downloader, ada tutorialnya.", cta: "Buka downloader", href: "#downloader" }
+  ];
+
+  /* ============ NOTIFIKASI (EDIT DI SINI) ============
+     Yang tampil hanya item PERTAMA, sekali per pengunjung. Ganti "id" tiap kali bikin pengumuman baru
+     supaya muncul lagi. Kosongkan array kalau tidak mau ada notifikasi. */
+  const NOTIFICATIONS = [
+    { id: "info-1", title: "Info terbaru", text: "Promo dan kabar toko diumumin di saluran WhatsApp. Cek yuk!", href: CONFIG.channel }
+  ];
+
+  /* ============ FAQ (EDIT DI SINI) ============
+     cat: Layanan | Pembayaran | Penggunaan | Ketentuan (boleh bikin kategori sendiri)
+     Sesuaikan jawaban dengan aturan tokomu yang sebenarnya. */
+  const FAQ = [
+    { cat: "Layanan", q: "Apa aja yang dijual di XVEER STORE?", a: "Aplikasi premium buat editing (Alight Motion, CapCut, Wink, dan lainnya) serta jasa edit. Daftar lengkapnya ada di katalog." },
+    { cat: "Layanan", q: "Boleh tanya-tanya dulu sebelum order?", a: "Boleh banget. Chat minveer lewat WhatsApp, nanti dibantu pilihin yang paling cocok." },
+    { cat: "Pembayaran", q: "Gimana cara bayarnya?", a: "Klik ORDER NOW, kamu langsung diarahkan ke WhatsApp. Metode pembayaran yang tersedia dikonfirmasi sama minveer di chat." },
+    { cat: "Pembayaran", q: "Harganya udah pasti?", a: "Harga tertera di katalog. Kalau ada perubahan atau promo, minveer bakal ngabarin pas kamu chat." },
+    { cat: "Penggunaan", q: "Setelah order, produknya dikirim gimana?", a: "Minveer kirim detail akses dan cara pakainya lewat chat WhatsApp setelah pembayaran dikonfirmasi." },
+    { cat: "Penggunaan", q: "Aku bingung cara pakainya, gimana?", a: "Tanya aja ke minveer lewat WhatsApp. Buat pasang sound di Alight Motion, ada tutorial lengkap di halaman Downloader." },
+    { cat: "Ketentuan", q: "Ada ketentuan pembelian yang perlu aku tau?", a: "Ketentuan seperti durasi aktif dan syarat lainnya dijelaskan minveer saat order, karena bisa beda tiap produk. Baca dulu sebelum bayar ya." },
+    { cat: "Ketentuan", q: "Kalau ada kendala setelah order?", a: "Langsung hubungi minveer lewat WhatsApp dan sertakan detail pesananmu biar cepat dibantu." }
+  ];
 
   /* ============ DATA ULASAN / TESTIMONI (EDIT DI SINI) ============
      name: nama pelanggan (boleh disingkat, contoh "Rafi A.")
@@ -555,6 +767,8 @@ section[id]{scroll-margin-top:92px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const isExternal = href => /^https?:\/\//i.test(href);
 
   /* ---------- Logo gambar ---------- */
   if (CONFIG.logo) {
@@ -591,26 +805,60 @@ section[id]{scroll-margin-top:92px}
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  /* ---------- Navbar & menu ---------- */
-  const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
+  /* ---------- Navbar, menu & indikator kaca cair ---------- */
+  const nav = $("#nav"), menu = $("#menu"), burger = $("#burger"), ind = $("#menuInd");
   const navOffset = () => nav.offsetHeight + 24;
+  let iPos = null, activeLink = $('.menu a[href="#home"]'), lockUntil = 0;
+
+  // Geser indikator ke link tujuan. Saat bergerak, indikator "melar" menutupi posisi lama & baru, lalu mengecil ke posisi baru.
+  function placeInd(link, animate) {
+    if (!ind || !link || !menu.getClientRects().length) return;
+    const mr = menu.getBoundingClientRect(), lr = link.getBoundingClientRect();
+    const to = { x: lr.left - mr.left, y: lr.top - mr.top, w: lr.width, h: lr.height };
+    const from = iPos;
+    iPos = to;
+    ind.style.width = to.w + "px";
+    ind.style.height = to.h + "px";
+    ind.style.transform = "translate3d(" + to.x + "px," + to.y + "px,0)";
+    ind.classList.add("ready");
+    if (!animate || !from || reduced || !ind.animate) return;
+    const x0 = Math.min(from.x, to.x), y0 = Math.min(from.y, to.y);
+    const w1 = Math.max(from.x + from.w, to.x + to.w) - x0;
+    const h1 = Math.max(from.y + from.h, to.y + to.h) - y0;
+    ind.classList.add("moving");
+    const a = ind.animate([
+      { transform: "translate3d(" + from.x + "px," + from.y + "px,0)", width: from.w + "px", height: from.h + "px" },
+      { transform: "translate3d(" + x0 + "px," + y0 + "px,0)", width: w1 + "px", height: h1 + "px", offset: .45 },
+      { transform: "translate3d(" + to.x + "px," + to.y + "px,0)", width: to.w + "px", height: to.h + "px" }
+    ], { duration: 520, easing: "cubic-bezier(.3,.9,.3,1)" });
+    a.onfinish = a.oncancel = () => ind.classList.remove("moving");
+  }
+
+  function activateNav(href, animate) {
+    const link = $('.menu a[href="' + href + '"]');
+    if (!link) return;
+    $$(".menu a").forEach(a => a.classList.toggle("active", a === link));
+    if (link === activeLink && iPos) return;
+    activeLink = link;
+    placeInd(link, animate);
+  }
+
   const closeMenu = () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
   burger.addEventListener("click", () => {
     const open = menu.classList.toggle("open");
     burger.setAttribute("aria-expanded", String(open));
+    if (open) placeInd(activeLink, false);
   });
+  window.addEventListener("resize", () => placeInd(activeLink, false));
+  placeInd(activeLink, false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeInd(activeLink, false));
 
   /* ---------- Router sederhana: Beranda <-> Halaman Downloader ---------- */
   const pageHome = $("#page-home"), pageDl = $("#page-downloader");
   const TITLE_HOME = document.title, TITLE_DL = "Downloader TikTok — XVEER STORE";
   let current = "home", homeAnimated = false, dlAnimated = false;
 
-  const setActiveNav = page => {
-    $$(".menu a").forEach(a => {
-      const href = a.getAttribute("href");
-      a.classList.toggle("active", page === "downloader" ? href === "#downloader" : href === "#home");
-    });
-  };
+  const setActiveNav = page => activateNav(page === "downloader" ? "#downloader" : "#home", true);
 
   const scrollToTarget = (id, instant) => {
     const t = id && id !== "home" ? document.getElementById(id) : null;
@@ -654,8 +902,12 @@ section[id]{scroll-margin-top:92px}
   function navigate(id, push) {
     const page = id === "downloader" ? "downloader" : "home";
     const changed = page !== current;
+    const target = document.getElementById(id);
+    const href = id === "downloader" ? "#downloader" : (target && target.dataset.nav) || "#" + id;
     closeMenu();
+    lockUntil = performance.now() + 1500;
     switchPage(page);
+    activateNav(page === "downloader" ? "#downloader" : (id === "home" ? "#home" : href), true);
     if (push) {
       const method = location.hash === "#" + id ? "replaceState" : "pushState";
       history[method]({}, "", "#" + id);
@@ -678,19 +930,19 @@ section[id]{scroll-margin-top:92px}
   });
   window.addEventListener("popstate", () => navigate(location.hash.slice(1) || "home", false));
 
-  // Highlight menu aktif saat scroll di beranda
+  // Indikator menu mengikuti bagian yang sedang dilihat saat scroll di beranda
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting && current === "home") {
-          $$(".menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-        }
+        if (!en.isIntersecting || current !== "home" || performance.now() < lockUntil) return;
+        activateNav(en.target.dataset.nav || "#" + en.target.id, true);
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("#page-home section[id]").forEach(s => io.observe(s));
   }
 
   /* ---------- Micro-interactions (Motion) ----------
+     Hover ringan (scale 1.03) dan tekan (scale 0.94, 150ms) untuk semua tombol .btn.
      Motion hanya dipakai pada elemen yang TIDAK dianimasikan GSAP (card dalam, tombol, arrow). */
   function bindMotion(root) {
     if (!motionAnimate || reduced) return;
@@ -699,36 +951,71 @@ section[id]{scroll-margin-top:92px}
       el._bound = true;
       const type = el.dataset.motion;
       const target = type === "row" ? $(".arr", el) : el;
-      const enter = type === "btn" ? { scale: 1.05 } : type === "row" ? { x: 6 } : { y: -5 };
+      const enter = type === "btn" ? { scale: 1.03 } : type === "row" ? { x: 6 } : { y: -5 };
       const rest = type === "btn" ? { scale: 1 } : type === "row" ? { x: 0 } : { y: 0 };
       const play = (to, d) => { try { motionAnimate(target, to, { duration: d, ease: "easeOut" }); } catch (e) {} };
       if (canHover) {
         el.addEventListener("pointerenter", () => play(enter, .25));
-        el.addEventListener("pointerleave", () => play(rest, .3));
+        el.addEventListener("pointerleave", () => play(rest, .25));
       }
       if (type === "btn") {
-        el.addEventListener("pointerdown", () => play({ scale: .96 }, .12));
+        el.addEventListener("pointerdown", () => play({ scale: .94 }, .15));
         el.addEventListener("pointerup", () => play(canHover ? enter : rest, .2));
         el.addEventListener("pointercancel", () => play(rest, .2));
       }
     });
   }
 
-  /* ---------- Katalog ---------- */
-  const grid = $("#grid"), emptyEl = $("#empty"), filtersEl = $("#filters"), searchEl = $("#search");
-  let activeCat = "All", query = "";
-
-  filtersEl.innerHTML = CATEGORIES.map(c => '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === "All") + '">' + c + "</button>").join("");
-
+  /* ---------- Helper produk (dipakai katalog & produk unggulan) ---------- */
+  const hasPrice = p => typeof p.price === "number";
+  function hrefOf(p) {
+    if (p.link) return p.link;
+    const t = hasPrice(p) ? rupiah(p.price) + (p.period ? " / " + p.period : "") : "";
+    return waLink("Halo minveer, aku mau order " + p.name + (t ? " (" + t + ")" : "") + ". Masih ready?");
+  }
   function fallbackHTML(p) {
     return '<span class="fb" role="img" aria-label="' + esc(p.name) + '"><b>' + esc(initials(p.name)) + "</b><small>" + esc(p.category) + "</small></span>";
   }
+  const mediaOf = p => p.image
+    ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="800" height="600" loading="lazy" decoding="async">'
+    : fallbackHTML(p);
+  const priceOf = p => hasPrice(p)
+    ? '<strong class="price">' + rupiah(p.price) + (p.period ? "<small>/" + esc(p.period) + "</small>" : "") + "</strong>"
+    : '<strong class="price ask">Tanya harga</strong>';
+  const badgeOf = p => p.badge ? '<span class="badge b-' + esc(slug(p.badge)) + '">' + esc(p.badge) + "</span>" : "";
+  const orderBtn = p => '<a class="btn btn-sm order-btn" href="' + esc(hrefOf(p)) + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a>';
+
   function showFallback(img, p) {
     const media = img.parentElement;
     if (!media || media.querySelector(".fb")) return;
     img.remove();
     media.insertAdjacentHTML("afterbegin", fallbackHTML(p));
   }
+  function wireImages(lis, list) {
+    lis.forEach((li, i) => {
+      const img = $(".media img", li);
+      if (!img) return;
+      const p = list[i];
+      img.addEventListener("error", () => showFallback(img, p));
+      if (img.complete && img.naturalWidth === 0) showFallback(img, p);
+    });
+  }
+
+  // Micro-interaction tombol order: teks berubah sebentar setelah diklik
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".order-btn");
+    if (!b || b._busy) return;
+    b._busy = true;
+    const old = b.textContent;
+    b.textContent = "Membuka WA...";
+    setTimeout(() => { b.textContent = old; b._busy = false; }, 1200);
+  });
+
+  /* ---------- Katalog ---------- */
+  const grid = $("#grid"), emptyEl = $("#empty"), filtersEl = $("#filters"), searchEl = $("#search");
+  let activeCat = "All", query = "";
+
+  filtersEl.innerHTML = CATEGORIES.map(c => '<button type="button" class="press" data-cat="' + c + '" aria-pressed="' + (c === "All") + '">' + c + "</button>").join("");
 
   function render(animateIn) {
     const q = query.trim().toLowerCase();
@@ -736,33 +1023,14 @@ section[id]{scroll-margin-top:92px}
       (activeCat === "All" || p.category === activeCat) &&
       (!q || (p.name + " " + p.desc + " " + p.category).toLowerCase().includes(q))
     );
-    grid.innerHTML = list.map(p => {
-      const hasPrice = typeof p.price === "number";
-      const priceText = hasPrice ? rupiah(p.price) + (p.period ? " / " + p.period : "") : "";
-      const msg = "Halo minveer, aku mau order " + p.name + (priceText ? " (" + priceText + ")" : "") + ". Masih ready?";
-      const href = p.link || waLink(msg);
-      const media = p.image
-        ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="800" height="600" loading="lazy" decoding="async">'
-        : fallbackHTML(p);
-      const priceHTML = hasPrice
-        ? '<strong class="price">' + rupiah(p.price) + (p.period ? "<small>/" + esc(p.period) + "</small>" : "") + "</strong>"
-        : '<strong class="price ask">Tanya harga</strong>';
-      return '<li class="item"><article class="card glass" data-motion="card">' +
-        '<div class="media">' + media + '<span class="tag">' + esc(p.category) + "</span></div>" +
+    grid.innerHTML = list.map(p =>
+      '<li class="item"><article class="card glass" data-motion="card">' +
+        '<div class="media">' + mediaOf(p) + '<span class="tag">' + esc(p.category) + "</span>" + badgeOf(p) + "</div>" +
         '<div class="card-body"><h3>' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
-        '<div class="card-bot">' + priceHTML +
-        '<a class="btn btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a></div></div>' +
-        "</article></li>";
-    }).join("");
-
-    $$(".item", grid).forEach((li, i) => {
-      const img = $(".media img", li);
-      if (!img) return;
-      const p = list[i];
-      img.addEventListener("error", () => showFallback(img, p));
-      if (img.complete && img.naturalWidth === 0) showFallback(img, p);
-    });
-
+        '<div class="card-bot">' + priceOf(p) + orderBtn(p) + "</div></div>" +
+      "</article></li>"
+    ).join("");
+    wireImages($$(".item", grid), list);
     emptyEl.hidden = list.length > 0;
     bindMotion(grid);
     if (animateIn && canAnimate && list.length) {
@@ -784,7 +1052,78 @@ section[id]{scroll-margin-top:92px}
   });
 
   render(false);
-  bindMotion(document);
+
+  /* ---------- Produk unggulan (diambil dari PRODUCTS yang punya badge, bukan katalog baru) ---------- */
+  const hlRow = $("#hlRow");
+  const featured = PRODUCTS.filter(p => p.badge);
+  if (!featured.length) {
+    $("#unggulan").hidden = true;
+  } else {
+    hlRow.innerHTML = featured.map(p =>
+      '<li class="hl-item"><article class="card glass hl-card" data-motion="card">' +
+        '<div class="media">' + mediaOf(p) + badgeOf(p) + "</div>" +
+        '<div class="card-body"><h3>' + esc(p.name) + '</h3><div class="card-bot">' + priceOf(p) + orderBtn(p) + "</div></div>" +
+      "</article></li>"
+    ).join("");
+    wireImages($$(".hl-item", hlRow), featured);
+  }
+
+  /* ---------- Banner promo ---------- */
+  (function () {
+    const box = $("#promoBox"), track = $("#promoTrack"), dots = $("#promoDots");
+    const prev = $("#promoPrev"), next = $("#promoNext");
+    if (!PROMOS.length) { $("#promo").hidden = true; return; }
+    const n = PROMOS.length;
+    let idx = 0, timer = null, paused = false, startX = null;
+
+    track.innerHTML = PROMOS.map((p, i) => {
+      const ext = isExternal(p.href || "");
+      const cta = p.cta ? '<a class="btn btn-sm btn-light" data-motion="btn" href="' + esc(p.href || "#catalog") + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(p.cta) + "</a>" : "";
+      return '<div class="promo-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " dari " + n + '">' +
+        '<span class="promo-tag">' + esc(p.tag || "Info") + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.text) + "</p>" + cta + "</div>";
+    }).join("");
+    dots.innerHTML = PROMOS.map((p, i) => '<button type="button" class="promo-dot" data-i="' + i + '" aria-label="Promo ' + (i + 1) + '"></button>').join("");
+    bindMotion(box);
+
+    function go(i) {
+      idx = (i + n) % n;
+      track.style.transform = "translate3d(" + (-idx * 100) + "%,0,0)";
+      $$(".promo-slide", track).forEach((s, k) => {
+        const on = k === idx;
+        s.setAttribute("aria-hidden", String(!on));
+        if (on) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+      });
+      $$(".promo-dot", dots).forEach((d, k) => d.setAttribute("aria-current", String(k === idx)));
+    }
+    function start() {
+      stop();
+      if (n < 2 || reduced) return;
+      timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 6500);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    prev.addEventListener("click", () => { go(idx - 1); start(); });
+    next.addEventListener("click", () => { go(idx + 1); start(); });
+    dots.addEventListener("click", e => {
+      const b = e.target.closest(".promo-dot");
+      if (b) { go(+b.dataset.i); start(); }
+    });
+    box.addEventListener("pointerenter", () => { paused = true; });
+    box.addEventListener("pointerleave", () => { paused = false; });
+    box.addEventListener("focusin", () => { paused = true; });
+    box.addEventListener("focusout", () => { paused = false; });
+    box.addEventListener("touchstart", e => { startX = e.touches[0].clientX; paused = true; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      paused = false;
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); start(); }
+    }, { passive: true });
+    if (n < 2) { prev.hidden = true; next.hidden = true; dots.hidden = true; }
+    go(0);
+    start();
+  })();
 
   /* ---------- Testimoni ---------- */
   const testiGrid = $("#testiGrid");
@@ -797,6 +1136,79 @@ section[id]{scroll-margin-top:92px}
       '<span class="testi-stars" aria-label="Rating ' + r + ' dari 5">' + stars + '</span>' +
       '<p class="testi-text">' + esc(t.text) + '</p></div>';
   }).join("");
+
+  /* ---------- FAQ (accordion) ---------- */
+  const faqList = $("#faqList"), faqFilters = $("#faqFilters");
+  const FAQ_CATS = ["Semua"].concat(Array.from(new Set(FAQ.map(f => f.cat))));
+  let faqCat = "Semua";
+  faqFilters.innerHTML = FAQ_CATS.map(c => '<button type="button" class="press" data-faqcat="' + esc(c) + '" aria-pressed="' + (c === faqCat) + '">' + esc(c) + "</button>").join("");
+
+  function renderFaq(animateIn) {
+    const items = FAQ.filter(f => faqCat === "Semua" || f.cat === faqCat);
+    faqList.innerHTML = items.map((f, i) =>
+      '<li class="faq-item soft"><h3><button type="button" class="faq-q" id="faq-q' + i + '" aria-expanded="false" aria-controls="faq-a' + i + '">' +
+      '<span class="faq-cat">' + esc(f.cat) + '</span><span class="faq-text">' + esc(f.q) + '</span><span class="faq-ico" aria-hidden="true"></span></button></h3>' +
+      '<div class="faq-a" id="faq-a' + i + '" role="region" aria-labelledby="faq-q' + i + '"><div><p>' + esc(f.a) + "</p></div></div></li>"
+    ).join("");
+    if (animateIn && canAnimate && items.length) {
+      gsap.from(faqList.children, { y: 14, opacity: 0, duration: .4, stagger: .05, ease: "power3.out", clearProps: "transform,opacity" });
+    }
+  }
+  faqFilters.addEventListener("click", e => {
+    const b = e.target.closest("button[data-faqcat]");
+    if (!b) return;
+    faqCat = b.dataset.faqcat;
+    $$("button", faqFilters).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderFaq(true);
+  });
+  faqList.addEventListener("click", e => {
+    const b = e.target.closest(".faq-q");
+    if (!b) return;
+    const li = b.closest(".faq-item");
+    const open = !li.classList.contains("open");
+    $$(".faq-item.open", faqList).forEach(x => {
+      x.classList.remove("open");
+      $(".faq-q", x).setAttribute("aria-expanded", "false");
+    });
+    if (open) {
+      li.classList.add("open");
+      b.setAttribute("aria-expanded", "true");
+    }
+    setTimeout(() => { if (hasGSAP) ScrollTrigger.refresh(); if (lenis) lenis.resize(); }, 360);
+  });
+  renderFaq(false);
+
+  /* ---------- Notifikasi sederhana (sekali per pengunjung) ---------- */
+  (function () {
+    const n = NOTIFICATIONS[0];
+    const el = $("#toast");
+    if (!n || !el) return;
+    let seen = "";
+    try { seen = localStorage.getItem("xveer_notif") || ""; } catch (e) {}
+    if (seen === n.id) return;
+    const ext = isExternal(n.href || "");
+    el.innerHTML = (n.href
+      ? '<a href="' + esc(n.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">"
+      : "<div>") +
+      "<strong>" + esc(n.title) + "</strong><p>" + esc(n.text) + "</p>" +
+      (n.href ? "</a>" : "</div>") +
+      '<button type="button" class="toast-x press" aria-label="Tutup notifikasi">×</button>';
+    let hideTimer = null;
+    function hide() {
+      clearTimeout(hideTimer);
+      el.classList.remove("show");
+      setTimeout(() => { el.hidden = true; }, 380);
+      try { localStorage.setItem("xveer_notif", n.id); } catch (e) {}
+    }
+    el.addEventListener("click", e => {
+      if (e.target.closest(".toast-x") || e.target.closest("a")) hide();
+    });
+    setTimeout(() => {
+      el.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("show")));
+      hideTimer = setTimeout(hide, 9000);
+    }, 3500);
+  })();
 
   /* ---------- Musik latar ----------
      Browser tidak mengizinkan lagu berbunyi otomatis, jadi pengunjung harus menekan tombol dulu. */
@@ -922,6 +1334,8 @@ section[id]{scroll-margin-top:92px}
     try { sessionStorage.setItem("bubbleClosed", "1"); } catch (e) {}
   });
 
+  bindMotion(document);
+
   /* ---------- Animasi GSAP (beranda) ---------- */
   function animateHome() {
     if (homeAnimated || !canAnimate) return;
@@ -935,19 +1349,19 @@ section[id]{scroll-margin-top:92px}
       .from(".hero-cta > span", { y: 18, opacity: 0, duration: .6, stagger: .1, clearProps: "transform,opacity" }, "-=.45")
       .from(".hero-visual", { opacity: 0, scale: .94, duration: 1.2, ease: "power2.out", clearProps: "transform,opacity" }, 0.3);
 
-    // Reveal judul section
+    // Reveal judul section & banner
     $$("#page-home [data-reveal]").forEach(el => {
       gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
 
-    // Stagger About points, Contact rows, dan Testimoni
+    // Stagger produk unggulan, testimoni, About, FAQ, dan Contact
     $$("#page-home [data-stagger]").forEach(group => {
       gsap.from(group.children, { y: 26, opacity: 0, duration: .7, stagger: .1, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: group, start: "top 88%", once: true } });
     });
 
-    // Produk muncul stagger saat katalog masuk viewport
+    // Produk katalog muncul stagger saat katalog masuk viewport
     gsap.set(grid.children, { autoAlpha: 0, y: 28 });
     ScrollTrigger.create({
       trigger: grid, start: "top 88%", once: true,
@@ -1087,9 +1501,14 @@ section[id]{scroll-margin-top:92px}
   })();
 
   /* ---------- Mulai ---------- */
-  if (location.hash.slice(1) === "downloader") navigate("downloader", false);
-  else animateHome();
+  if (location.hash.slice(1) === "downloader") {
+    activeLink = $('.menu a[href="#downloader"]');
+    placeInd(activeLink, false);
+    navigate("downloader", false);
+  } else {
+    animateHome();
+  }
 })();
 </script>
 </body>
-</html>
+  </html>
