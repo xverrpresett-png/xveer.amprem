@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XVEER STORE — Upgrade your digital game.</title>
 <meta name="description" content="XVEER STORE: apps premium, jasa edit, dan downloader TikTok. Pilih, chat minveer, gas!">
-<meta name="theme-color" content="#02050F">
+<meta name="theme-color" content="#02050F" id="metaTheme">
+<script>
+/* Pasang tema tersimpan sebelum halaman tampil (anti kedip) */
+try{if(localStorage.getItem("xveer_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -53,11 +57,14 @@ section[id]{scroll-margin-top:92px}
 .press:active{transform:scale(.94)}
 @media (hover:hover){.press:hover{opacity:.92}}
 
+/* PROGRESS SCROLL */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--blue),var(--blue-soft));transform:scaleX(0);transform-origin:left;pointer-events:none}
+
 /* NAVBAR */
 .nav{position:sticky;top:10px;z-index:50;width:min(1120px,100% - 24px);margin:10px auto 0}
-.bar{height:var(--nav-h);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px}
-.logo{font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px;font-size:1rem}
-.logo .mark{width:30px;height:30px;border-radius:10px;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center;font-size:.85rem;overflow:hidden;flex:none}
+.bar{height:var(--nav-h);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;gap:8px}
+.logo{font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:10px;font-size:1rem;white-space:nowrap}
+.logo .mark{width:30px;height:30px;border-radius:10px;background:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center;font-size:.85rem;overflow:hidden;flex:none;color:#fff}
 .logo .mark.has-img{border-radius:50%;background:none;border:1px solid var(--stroke);box-shadow:none}
 [data-logo] img{width:100%;height:100%;object-fit:cover;display:block}
 .logo b{font-weight:500;color:var(--blue-soft)}
@@ -75,6 +82,8 @@ section[id]{scroll-margin-top:92px}
 .menu-ind.ready{opacity:1}
 .menu-ind::before{content:"";position:absolute;left:12%;right:12%;top:2px;height:36%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
 .menu-ind.moving{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(127,162,255,.3),0 10px 24px rgba(43,107,255,.4)}
+.acts{display:flex;align-items:center;gap:6px;flex:none}
+.ibtn{position:relative;background:rgba(255,255,255,.1);border:1px solid var(--stroke);width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;flex:none;display:grid;place-items:center;font-size:1.05rem;padding:0}
 .burger{display:none;background:rgba(255,255,255,.1);border:1px solid var(--stroke);width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;flex:none}
 .burger span{display:block;width:16px;height:2px;border-radius:2px;background:#fff;margin:4px auto;transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
@@ -125,7 +134,7 @@ section[id]{scroll-margin-top:92px}
 .promo-track{display:flex;transition:transform .55s cubic-bezier(.3,.9,.3,1);will-change:transform}
 .promo-slide{flex:0 0 100%;position:relative;padding:28px 24px 74px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .promo-slide::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(143,176,255,.5),rgba(43,107,255,.25) 55%,rgba(43,107,255,0) 70%);pointer-events:none}
-.promo-tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--blue);border:1px solid rgba(255,255,255,.4);position:relative;z-index:1}
+.promo-tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--blue);border:1px solid rgba(255,255,255,.4);position:relative;z-index:1;color:#fff}
 .promo-slide h3{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.12;letter-spacing:-.02em;max-width:480px;position:relative;z-index:1}
 .promo-slide p{color:var(--txt);max-width:480px;font-size:.95rem;position:relative;z-index:1}
 .promo-slide .btn{margin-top:6px;position:relative;z-index:1}
@@ -162,6 +171,9 @@ section[id]{scroll-margin-top:92px}
 .search input::placeholder{color:rgba(255,255,255,.5)}
 .search input:focus{outline:none;border-color:var(--blue-soft)}
 .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;z-index:1;opacity:.7}
+.sort{border-radius:999px;padding:13px 18px;font:inherit;font-weight:500;color:#fff;width:100%;cursor:pointer}
+.sort:focus{outline:none;border-color:var(--blue-soft)}
+.sort option{color:#02050F}
 .filters{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .filters::-webkit-scrollbar{display:none}
 .filters button{flex:none;border:1px solid var(--stroke);background:rgba(255,255,255,.07);border-radius:999px;padding:8px 20px;font:inherit;font-weight:500;font-size:.9rem;cursor:pointer;color:var(--txt)}
@@ -174,11 +186,11 @@ section[id]{scroll-margin-top:92px}
 .media .fb{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;background:radial-gradient(circle at 30% 25%,rgba(127,162,255,.35),rgba(43,107,255,.12) 60%)}
 .media .fb b{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.6rem,10vw,3.4rem);letter-spacing:-.02em;color:#fff;line-height:1}
 .media .fb small{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--txt)}
-.tag{position:absolute;top:10px;left:10px;font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(10,18,48,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--stroke);z-index:1}
+.tag{position:absolute;top:10px;left:10px;font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(10,18,48,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--stroke);z-index:1;color:#fff}
 .card-body{display:flex;flex-direction:column;gap:10px;padding:16px 10px 8px;flex:1}
 .card h3{font-size:1.35rem;letter-spacing:-.015em;line-height:1.15}
 .card p{font-size:.93rem;color:var(--txt);flex:1}
-.card-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;margin-top:2px;border-top:1px solid var(--stroke)}
+.card-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 12px;padding-top:14px;margin-top:2px;border-top:1px solid var(--stroke)}
 .price{font-size:1.2rem;font-weight:700;white-space:nowrap}
 .price small{font-size:.72rem;font-weight:500;margin-left:3px;color:var(--txt)}
 .price.ask{font-size:.9rem;color:var(--blue-soft)}
@@ -195,7 +207,7 @@ section[id]{scroll-margin-top:92px}
 .testi-grid{display:grid;gap:16px;margin-top:30px}
 .testi-card{border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .testi-head{display:flex;align-items:center;gap:12px}
-.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#4079ff,#1634a0);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.9rem;flex:none}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#4079ff,#1634a0);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.9rem;flex:none;color:#fff}
 .testi-name{font-weight:700;font-size:.95rem}
 .testi-role{font-size:.78rem;color:var(--txt)}
 .testi-stars{font-size:.85rem;letter-spacing:2px;color:#FFD23F}
@@ -213,7 +225,7 @@ section[id]{scroll-margin-top:92px}
 .faq-cat{grid-area:cat;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-soft);font-weight:700}
 .faq-text{grid-area:txt;font-weight:500;font-size:1rem}
 .faq-ico{grid-area:ico;position:relative;width:20px;height:20px;justify-self:end;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.faq-ico::before,.faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:#fff}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:currentColor}
 .faq-ico::after{transform:rotate(90deg)}
 .faq-item.open .faq-ico{transform:rotate(135deg)}
 .faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s ease,opacity .3s,visibility 0s .32s}
@@ -244,7 +256,7 @@ section[id]{scroll-margin-top:92px}
 .tut{padding-top:36px}
 .steps{display:grid;gap:12px;margin-top:30px}
 .step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;border-radius:22px;padding:16px 18px}
-.step b{font-family:"Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;background:rgba(43,107,255,.9);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:.9rem}
+.step b{font-family:"Space Grotesk",sans-serif;width:40px;height:40px;border-radius:50%;background:rgba(43,107,255,.9);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:.9rem;color:#fff}
 .step p{padding-top:6px;font-size:.98rem}
 .step strong{color:var(--blue-soft);font-weight:600}
 .step-fig{display:block;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--stroke);background:rgba(255,255,255,.06);width:fit-content;max-width:100%}
@@ -260,7 +272,7 @@ section[id]{scroll-margin-top:92px}
 .about-lead{margin-top:20px;color:var(--txt);max-width:470px}
 .points{display:grid;gap:14px;align-content:start}
 .panel{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border-radius:22px;padding:18px}
-.panel b{font-family:"Space Grotesk",sans-serif;width:44px;height:44px;border-radius:50%;background:rgba(43,107,255,.9);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:.95rem}
+.panel b{font-family:"Space Grotesk",sans-serif;width:44px;height:44px;border-radius:50%;background:rgba(43,107,255,.9);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:.95rem;color:#fff}
 .panel h3{font-size:1.15rem;margin-bottom:2px}
 .panel p{color:var(--txt);font-size:.93rem}
 
@@ -272,6 +284,17 @@ section[id]{scroll-margin-top:92px}
 .rows small{display:block;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
 .rows strong{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.25rem,5vw,1.7rem);font-weight:600;letter-spacing:-.01em}
 .arr{font-size:1.5rem;display:inline-block;will-change:transform}
+
+/* GESER ORDER (liquid glass) */
+.slide{position:relative;height:64px;border-radius:999px;padding:6px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.slide-fill{position:absolute;left:0;top:0;bottom:0;width:58px;border-radius:999px;background:linear-gradient(90deg,rgba(43,107,255,.6),rgba(127,162,255,.2))}
+.slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:52px;font-weight:500;color:var(--txt);pointer-events:none}
+.slide-knob{position:relative;z-index:1;width:50px;height:50px;border-radius:50%;cursor:grab;touch-action:none;display:grid;place-items:center;color:#fff;font-size:1.5rem;padding:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.15) 55%,rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 12px rgba(127,162,255,.3),0 8px 20px rgba(43,107,255,.4);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);will-change:transform}
+.slide-knob.drag{cursor:grabbing;box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px rgba(127,162,255,.5),0 12px 28px rgba(43,107,255,.6)}
+.slide.back .slide-knob,.slide.back .slide-fill{transition:transform .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1)}
 
 /* FOOTER */
 .footer{padding:56px 0 110px;color:var(--txt);border-top:1px solid var(--stroke);font-size:.92rem}
@@ -291,8 +314,11 @@ section[id]{scroll-margin-top:92px}
 /* WHATSAPP MENGAMBANG */
 .wa-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#4079ff,#1634a0);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(43,107,255,.4)}
 .wa-fab svg{width:26px;height:26px}
-.wa-fab::after{content:attr(data-tip);position:absolute;right:66px;top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;font-size:.8rem;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(10,18,48,.85);border:1px solid var(--stroke);transition:opacity .2s,transform .2s}
+.wa-fab::after{content:attr(data-tip);position:absolute;right:66px;top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;font-size:.8rem;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(10,18,48,.85);border:1px solid var(--stroke);transition:opacity .2s,transform .2s;color:#fff}
 @media (hover:hover){.wa-fab:hover::after{opacity:1;transform:translate(0,-50%)}}
+
+/* TOMBOL KE ATAS */
+.totop{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.1rem;cursor:pointer;padding:0}
 
 /* NOTIFIKASI */
 .toast{position:fixed;top:80px;left:50%;z-index:60;width:min(92vw,380px);padding:14px 44px 14px 16px;border-radius:22px;transform:translate(-50%,-14px);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -318,6 +344,39 @@ section[id]{scroll-margin-top:92px}
 .music.on .eq i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{50%{transform:scaleY(1)}}
 
+/* TEMA TERANG */
+html[data-theme="light"]{--blue-soft:#2B6BFF;--txt:rgba(10,18,48,.72);--stroke:rgba(10,18,48,.14)}
+html[data-theme="light"] body{color:#0A1230;background:#eef3ff}
+html[data-theme="light"] .bg{background:#eef3ff}
+html[data-theme="light"] .aura{opacity:.45}
+html[data-theme="light"] .vignette{display:none}
+html[data-theme="light"] .glass{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.46));box-shadow:inset 0 1px 0 #fff,0 12px 32px rgba(40,70,160,.16)}
+html[data-theme="light"] .soft{background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff}
+html[data-theme="light"] .menu a:hover,html[data-theme="light"] .menu a.active,html[data-theme="light"] .back:hover,html[data-theme="light"] .f-col a:hover{color:#0A1230}
+html[data-theme="light"] .menu-ind{background:linear-gradient(160deg,rgba(43,107,255,.2),rgba(43,107,255,.08));border-color:rgba(43,107,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(43,107,255,.2)}
+html[data-theme="light"] .menu-ind::before{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+html[data-theme="light"] .ibtn,html[data-theme="light"] .burger,html[data-theme="light"] .promo-btn,html[data-theme="light"] .toast-x,html[data-theme="light"] .bubble button,html[data-theme="light"] .totop,html[data-theme="light"] .music,html[data-theme="light"] .f-social a,html[data-theme="light"] .search input,html[data-theme="light"] .sort,html[data-theme="light"] .dl-form input,html[data-theme="light"] .faq-q,html[data-theme="light"] .f-col h4{color:#0A1230}
+html[data-theme="light"] .ibtn,html[data-theme="light"] .burger,html[data-theme="light"] .promo-btn{background:rgba(10,18,48,.06)}
+html[data-theme="light"] .burger span{background:#0A1230}
+html[data-theme="light"] .search input::placeholder,html[data-theme="light"] .dl-form input::placeholder{color:rgba(10,18,48,.45)}
+html[data-theme="light"] .dl-form input,html[data-theme="light"] .dl-result,html[data-theme="light"] .back,html[data-theme="light"] .filters button,html[data-theme="light"] .kicker{background:rgba(255,255,255,.6)}
+html[data-theme="light"] .dl-note{color:var(--txt)}
+html[data-theme="light"] .dl-status.err{color:#c62828}
+html[data-theme="light"] .btn-light{background:#0A1230;color:#fff;border-color:#0A1230}
+html[data-theme="light"] .btn-light:hover{background:#1a2a5c}
+html[data-theme="light"] .btn-glass{background:rgba(255,255,255,.65);color:#0A1230;border-color:rgba(10,18,48,.18)}
+html[data-theme="light"] .btn-glass:hover{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .filters button[aria-pressed="true"]{background:#0A1230;color:#fff;border-color:#0A1230}
+html[data-theme="light"] .faq-item.open{background:rgba(255,255,255,.85)}
+html[data-theme="light"] .promo-dot::after{background:rgba(10,18,48,.25)}
+html[data-theme="light"] .promo-dot[aria-current="true"]::after{background:#0A1230}
+html[data-theme="light"] .media .fb b{color:#0A1230}
+html[data-theme="light"] .slab{background:rgba(10,18,48,.88)}
+html[data-theme="light"] .slide-knob{color:#fff;background:linear-gradient(160deg,#6f9bff,#2B6BFF 60%,#1f55d6);border-color:rgba(255,255,255,.7)}
+html[data-theme="light"] .menu{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .f-social a:hover{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .rows a:hover{background:rgba(255,255,255,.95)}
+
 /* RESPONSIVE */
 @media (max-width:859px){
   .burger{display:block}
@@ -330,6 +389,9 @@ section[id]{scroll-margin-top:92px}
   .dl-form{grid-template-columns:1fr auto}
   .dl-result{grid-template-columns:200px 1fr;align-items:center}
   .dl-cover{aspect-ratio:3/4}
+  .tools{grid-template-columns:1fr auto}
+  .tools .filters{grid-column:1/-1}
+  .sort{width:auto}
 }
 @media (min-width:760px){
   .hero{padding:80px 0 96px}
@@ -347,6 +409,8 @@ section[id]{scroll-margin-top:92px}
 </style>
 </head>
 <body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="bg" aria-hidden="true">
   <span class="aura a1"></span><span class="aura a2"></span><span class="aura a3"></span>
@@ -368,7 +432,10 @@ section[id]{scroll-margin-top:92px}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="burger press" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="acts">
+      <button class="ibtn press" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">☾</button>
+      <button class="burger press" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -443,13 +510,18 @@ section[id]{scroll-margin-top:92px}
       <div data-reveal>
         <span class="kicker">Catalog</span>
         <h2>Pick your stuff.</h2>
-        <p class="sub">Tinggal pilih, klik order, chat minveer. Gampang banget, cuss!</p>
+        <p class="sub">Tinggal pilih, klik order, chat minveer. Cuss!</p>
       </div>
       <div class="tools" data-reveal>
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
           <input class="glass" type="search" id="search" placeholder="Cari yang kamu mau..." aria-label="Cari produk" autocomplete="off">
         </label>
+        <select class="sort glass" id="sort" aria-label="Urutkan produk">
+          <option value="">Urutan default</option>
+          <option value="asc">Termurah</option>
+          <option value="desc">Termahal</option>
+        </select>
         <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
       </div>
       <ul class="grid" id="grid"></ul>
@@ -518,9 +590,16 @@ section[id]{scroll-margin-top:92px}
       <div data-reveal>
         <span class="kicker">Contact</span>
         <h2>Ada yang mau<br>ditanyain?</h2>
-        <p class="sub">Chat minveer aja, atau mampir ke TikTok kami. Fast respon, gas!</p>
+        <p class="sub">Geser tombol kaca di samping, atau mampir ke TikTok kami. Fast respon, gas!</p>
       </div>
       <ul class="rows" data-stagger>
+        <li>
+          <div class="slide glass" id="slide">
+            <span class="slide-fill" id="slideFill"></span>
+            <span class="slide-label" id="slideLabel">Geser untuk chat minveer</span>
+            <button type="button" class="slide-knob" id="slideKnob" aria-label="Geser untuk chat minveer lewat WhatsApp">›</button>
+          </div>
+        </li>
         <li><a class="glass" href="#" data-link="whatsapp" target="_blank" rel="noopener" data-motion="row"><span><small>Chat</small><strong>WhatsApp Minveer</strong></span><span class="arr">↗</span></a></li>
         <li><a class="glass" href="#" data-link="tiktok" target="_blank" rel="noopener" data-motion="row"><span><small>Video</small><strong>TikTok</strong></span><span class="arr">↗</span></a></li>
       </ul>
@@ -633,6 +712,9 @@ section[id]{scroll-margin-top:92px}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 10c.3 1.8 1.7 3.4 3.7 4l1.1-1.1 1.7.9c-.2 1-1 1.7-2 1.6C10.7 15.2 8.3 12.6 8.1 10c0-.9.6-1.6 1.4-1.8z"/></svg>
 </a>
 
+<!-- TOMBOL KE ATAS -->
+<button class="totop glass press" id="toTop" type="button" aria-label="Kembali ke atas" hidden>↑</button>
+
 <!-- TOMBOL MUSIK (muncul otomatis kalau file lagu ada) -->
 <button class="music glass" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar atau jeda musik" data-motion="btn" hidden>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -661,13 +743,13 @@ section[id]{scroll-margin-top:92px}
 
   /* ============ KONFIGURASI (EDIT DI SINI) ============ */
   const CONFIG = {
-    // Nomor WhatsApp minveer untuk bertanya & order Paid Edit (format 62..., tanpa + dan tanpa 0 di depan)
+    // Nomor WhatsApp minveer untuk bertanya, order Paid Edit (format 62..., tanpa + dan tanpa 0 di depan)
     whatsapp: "6285286739124",
     // Link TikTok
     tiktok: "https://www.tiktok.com/@xverprstcuy?_r=1&_t=ZS-9BrNdIISunM",
     // Link saluran WhatsApp
     channel: "https://whatsapp.com/channel/0029Vb7cZhTFi8xcql65al3u",
-    // Pesan pembuka saat klik tombol WhatsApp di Contact & tombol WhatsApp mengambang
+    // Pesan pembuka saat klik tombol WhatsApp di Contact, geser order, & tombol WhatsApp mengambang
     contactMessage: "Halo minveer, aku mau tanya-tanya dulu.",
     // Logo (foto profil). Taruh file-nya di folder images/. Kosongkan ("") kalau mau pakai huruf X.
     logo: "images/logo.jpg",
@@ -769,6 +851,23 @@ section[id]{scroll-margin-top:92px}
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const isExternal = href => /^https?:\/\//i.test(href);
+
+  /* ---------- Tema terang / gelap ---------- */
+  (function () {
+    const root = document.documentElement, btn = $("#themeBtn"), meta = $("#metaTheme");
+    const apply = light => {
+      if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+      btn.textContent = light ? "☀" : "☾";
+      btn.setAttribute("aria-label", light ? "Ganti ke tema gelap" : "Ganti ke tema terang");
+      if (meta) meta.setAttribute("content", light ? "#EEF3FF" : "#02050F");
+    };
+    apply(root.getAttribute("data-theme") === "light");
+    btn.addEventListener("click", () => {
+      const light = root.getAttribute("data-theme") !== "light";
+      apply(light);
+      try { localStorage.setItem("xveer_theme", light ? "light" : "dark"); } catch (e) {}
+    });
+  })();
 
   /* ---------- Logo gambar ---------- */
   if (CONFIG.logo) {
@@ -984,6 +1083,7 @@ section[id]{scroll-margin-top:92px}
     : '<strong class="price ask">Tanya harga</strong>';
   const badgeOf = p => p.badge ? '<span class="badge b-' + esc(slug(p.badge)) + '">' + esc(p.badge) + "</span>" : "";
   const orderBtn = p => '<a class="btn btn-sm order-btn" href="' + esc(hrefOf(p)) + '" target="_blank" rel="noopener" data-motion="btn" aria-label="Order ' + esc(p.name) + ' lewat WhatsApp">ORDER NOW</a>';
+  const actionsOf = orderBtn;
 
   function showFallback(img, p) {
     const media = img.parentElement;
@@ -1011,9 +1111,9 @@ section[id]{scroll-margin-top:92px}
     setTimeout(() => { b.textContent = old; b._busy = false; }, 1200);
   });
 
-  /* ---------- Katalog ---------- */
+  /* ---------- Katalog (cari + filter + urutkan) ---------- */
   const grid = $("#grid"), emptyEl = $("#empty"), filtersEl = $("#filters"), searchEl = $("#search");
-  let activeCat = "All", query = "";
+  let activeCat = "All", query = "", sortBy = "";
 
   filtersEl.innerHTML = CATEGORIES.map(c => '<button type="button" class="press" data-cat="' + c + '" aria-pressed="' + (c === "All") + '">' + c + "</button>").join("");
 
@@ -1022,12 +1122,17 @@ section[id]{scroll-margin-top:92px}
     const list = PRODUCTS.filter(p =>
       (activeCat === "All" || p.category === activeCat) &&
       (!q || (p.name + " " + p.desc + " " + p.category).toLowerCase().includes(q))
-    );
+    ).sort((a, b) => {
+      if (!sortBy) return 0;
+      const na = !hasPrice(a), nb = !hasPrice(b);
+      if (na || nb) return na - nb; // "Tanya harga" selalu di bawah
+      return sortBy === "asc" ? a.price - b.price : b.price - a.price;
+    });
     grid.innerHTML = list.map(p =>
       '<li class="item"><article class="card glass" data-motion="card">' +
         '<div class="media">' + mediaOf(p) + '<span class="tag">' + esc(p.category) + "</span>" + badgeOf(p) + "</div>" +
         '<div class="card-body"><h3>' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
-        '<div class="card-bot">' + priceOf(p) + orderBtn(p) + "</div></div>" +
+        '<div class="card-bot">' + priceOf(p) + actionsOf(p) + "</div></div>" +
       "</article></li>"
     ).join("");
     wireImages($$(".item", grid), list);
@@ -1050,6 +1155,7 @@ section[id]{scroll-margin-top:92px}
     clearTimeout(st);
     st = setTimeout(() => { query = searchEl.value; render(true); }, 120);
   });
+  $("#sort").addEventListener("change", e => { sortBy = e.target.value; render(true); });
 
   render(false);
 
@@ -1062,10 +1168,11 @@ section[id]{scroll-margin-top:92px}
     hlRow.innerHTML = featured.map(p =>
       '<li class="hl-item"><article class="card glass hl-card" data-motion="card">' +
         '<div class="media">' + mediaOf(p) + badgeOf(p) + "</div>" +
-        '<div class="card-body"><h3>' + esc(p.name) + '</h3><div class="card-bot">' + priceOf(p) + orderBtn(p) + "</div></div>" +
+        '<div class="card-body"><h3>' + esc(p.name) + '</h3><div class="card-bot">' + priceOf(p) + actionsOf(p) + "</div></div>" +
       "</article></li>"
     ).join("");
     wireImages($$(".hl-item", hlRow), featured);
+    bindMotion(hlRow);
   }
 
   /* ---------- Banner promo ---------- */
@@ -1336,6 +1443,55 @@ section[id]{scroll-margin-top:92px}
 
   bindMotion(document);
 
+  /* ---------- Progress scroll + tombol ke atas ---------- */
+  (function () {
+    const bar = $("#progress"), up = $("#toTop");
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+      up.hidden = window.scrollY < 600;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    up.addEventListener("click", () => scrollToTarget(null, false));
+    onScroll();
+  })();
+
+  /* ---------- Geser liquid glass: slide to chat ---------- */
+  (function () {
+    const box = $("#slide"), knob = $("#slideKnob"), fill = $("#slideFill"), label = $("#slideLabel");
+    if (!box || !knob) return;
+    let x = 0, max = 0, startX = 0, dragging = false;
+    const set = v => {
+      x = Math.max(0, Math.min(max, v));
+      knob.style.transform = "translate3d(" + x + "px,0,0)";
+      fill.style.width = (x + 58) + "px";
+      label.style.opacity = String(Math.max(0, 1 - (max ? x / max : 0) * 1.3));
+    };
+    const reset = () => { box.classList.add("back"); set(0); setTimeout(() => box.classList.remove("back"), 500); };
+    const done = () => {
+      if (navigator.vibrate) navigator.vibrate(20);
+      window.open(links.whatsapp, "_blank", "noopener");
+      setTimeout(reset, 600);
+    };
+    knob.addEventListener("pointerdown", e => {
+      dragging = true; max = box.clientWidth - knob.offsetWidth - 12;
+      startX = e.clientX - x; box.classList.remove("back");
+      knob.classList.add("drag"); knob.setPointerCapture(e.pointerId);
+    });
+    knob.addEventListener("pointermove", e => { if (dragging) set(e.clientX - startX); });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; knob.classList.remove("drag");
+      if (x > max * .85) { box.classList.add("back"); set(max); done(); } else reset();
+    };
+    knob.addEventListener("pointerup", end);
+    knob.addEventListener("pointercancel", end);
+    knob.addEventListener("keydown", e => { // aksesibilitas keyboard
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") { e.preventDefault(); done(); }
+    });
+  })();
+
   /* ---------- Animasi GSAP (beranda) ---------- */
   function animateHome() {
     if (homeAnimated || !canAnimate) return;
@@ -1511,4 +1667,4 @@ section[id]{scroll-margin-top:92px}
 })();
 </script>
 </body>
-  </html>
+</html>
