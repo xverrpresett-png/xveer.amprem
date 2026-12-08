@@ -340,7 +340,7 @@ html[data-theme="light"] .dl-status.err{color:#c62828}
 
 /* ===== ASISTEN AI + CHIBI (XEVION) ===== */
 .ai{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:45}
-.chibi-btn{display:block;width:70px;background:none;border:0;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;will-change:transform}
+.chibi-btn{display:block;width:52px;background:none;border:0;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;will-change:transform}
 .chibi-btn.dragging{cursor:grabbing}
 .chibi-tilt,.chibi-float{display:block;will-change:transform}
 .chibi-img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));transition:filter .25s}
@@ -349,11 +349,11 @@ html[data-theme="light"] .chibi-img{filter:drop-shadow(0 8px 10px rgba(30,60,160
 html[data-theme="light"] .chibi-img.is-light{display:block}
 html[data-theme="light"] .chibi-img.is-dark{display:none}
 .chibi-btn.dragging .chibi-img{filter:drop-shadow(0 22px 18px rgba(0,0,0,.35))}
-.ai-hello{position:absolute;right:76px;bottom:96px;width:max-content;max-width:176px;font-size:.82rem;line-height:1.35;padding:10px 14px;border-radius:18px 18px 4px 18px;cursor:pointer;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .35s,transform .35s}
+.ai-hello{position:absolute;right:58px;bottom:72px;width:max-content;max-width:176px;font-size:.82rem;line-height:1.35;padding:10px 14px;border-radius:18px 18px 4px 18px;cursor:pointer;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .35s,transform .35s}
 .ai-hello.show{opacity:1;transform:none;pointer-events:auto}
-.ai-panel{position:fixed;right:12px;bottom:calc(178px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 262px));min-height:300px;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;z-index:46;background:var(--panel)}
-.ai-panel:not([hidden]){animation:pop .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.ai-page{padding-top:44px;padding-bottom:20px}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:360px;margin-top:22px;border-radius:26px;overflow:hidden;background:var(--panel)}
+body.on-ai .ai,body.on-ai .channel,body.on-ai .footer{display:none}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--stroke)}
 .ai-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#4079ff,#1634a0);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;flex:none}
 .ai-head strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:.98rem;line-height:1.2}
@@ -639,6 +639,27 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
   </section>
 </main>
 
+<!-- ===================== HALAMAN AI (XEVION) ===================== -->
+<main id="page-ai" hidden>
+  <section class="sec page-top ai-page" id="xevion">
+    <div class="wrap">
+      <a class="back press" href="#home" data-enter>← Balik ke toko</a>
+      <div class="chat glass" data-enter>
+        <div class="ai-head">
+          <span class="ai-ava" aria-hidden="true">X</span>
+          <div><strong>Xevion</strong><small>Asisten AI XVEER STORE</small></div>
+        </div>
+        <div class="ai-msgs" id="aiMsgs" data-lenis-prevent aria-live="polite"></div>
+        <div class="ai-chips" id="aiChips"></div>
+        <form class="ai-form" id="aiForm" autocomplete="off">
+          <input type="text" id="aiInput" maxlength="300" placeholder="Tanya apa aja..." aria-label="Pesan untuk asisten AI">
+          <button class="btn btn-sm" type="submit">Kirim</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer class="footer" id="footer">
   <div class="wrap">
     <div class="f-grid">
@@ -697,20 +718,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
 <!-- ASISTEN AI: XEVION (CHIBI) -->
 <div class="ai" id="ai">
   <p class="ai-hello glass" id="aiHello">Ada yang mau ditanyain? Tanya aku aja!</p>
-  <section class="ai-panel glass" id="aiPanel" role="dialog" aria-label="Tanya AI" hidden>
-    <div class="ai-head">
-      <span class="ai-ava" aria-hidden="true">X</span>
-      <div><strong>Xevion</strong><small>Asisten AI XVEER STORE</small></div>
-      <button type="button" class="ai-x" id="aiClose" aria-label="Tutup chat">×</button>
-    </div>
-    <div class="ai-msgs" id="aiMsgs" data-lenis-prevent aria-live="polite"></div>
-    <div class="ai-chips" id="aiChips"></div>
-    <form class="ai-form" id="aiForm" autocomplete="off">
-      <input type="text" id="aiInput" maxlength="300" placeholder="Tanya apa aja..." aria-label="Pesan untuk asisten AI">
-      <button class="btn btn-sm" type="submit">Kirim</button>
-    </form>
-  </section>
-  <button class="chibi-btn" id="aiBtn" type="button" aria-label="Tanya AI (tarik untuk memindahkan)" aria-expanded="false" aria-controls="aiPanel">
+  <button class="chibi-btn" id="aiBtn" type="button" aria-label="Tanya AI (tarik untuk memindahkan)">
     <span class="chibi-tilt" id="chibiTilt"><span class="chibi-float" id="chibiFloat">
       <img class="chibi-img is-dark" src="images/chibi-dark.png" alt="" width="206" height="480" draggable="false" decoding="async">
       <img class="chibi-img is-light" src="images/chibi-light.png" alt="" width="206" height="480" draggable="false" decoding="async">
@@ -739,7 +747,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     downloaderApiBase: "https://www.tikwm.com",
     // ASISTEN AI: isi dengan URL Cloudflare Worker (proxy) kamu, contoh "https://xveer-ai.namamu.workers.dev"
     // JANGAN taruh API key di file ini. Kalau kosong / error, Xevion menjawab pakai data toko (mode offline).
-    aiEndpoint: ""
+    aiEndpoint: "https://xevion-liart.vercel.app/api/chat"
   };
 
   /* ============ DATA PRODUK ============ */
@@ -897,8 +905,9 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeInd(activeLink, false));
 
   /* ---------- Router ---------- */
-  const pageHome = $("#page-home"), pageDl = $("#page-downloader");
-  const TITLE_HOME = document.title, TITLE_DL = "Downloader TikTok — XVEER STORE";
+  const pageHome = $("#page-home"), pageDl = $("#page-downloader"), pageAi = $("#page-ai");
+  let onAiEnter = () => {};
+  const TITLE_HOME = document.title, TITLE_DL = "Downloader TikTok — XVEER STORE", TITLE_AI = "Xevion, Asisten AI — XVEER STORE";
   let current = "home", homeAnimated = false, dlAnimated = false;
 
   const setActiveNav = page => activateNav(page === "downloader" ? "#downloader" : "#home", true);
@@ -929,21 +938,29 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     });
   }
 
+  function enterAi() {
+    if (canAnimate) gsap.from("#page-ai [data-enter]", { y: 24, opacity: 0, duration: .6, stagger: .08, ease: "power3.out", clearProps: "transform,opacity" });
+    onAiEnter();
+  }
+
   function switchPage(page) {
     if (page === current) return;
     current = page;
     pageHome.hidden = page !== "home";
     pageDl.hidden = page !== "downloader";
-    document.title = page === "downloader" ? TITLE_DL : TITLE_HOME;
+    pageAi.hidden = page !== "ai";
+    document.body.classList.toggle("on-ai", page === "ai");
+    document.title = page === "downloader" ? TITLE_DL : page === "ai" ? TITLE_AI : TITLE_HOME;
     setActiveNav(page);
     if (page === "home") animateHome();
     if (hasGSAP) ScrollTrigger.refresh();
     if (lenis) lenis.resize();
     if (page === "downloader") enterDownloader();
+    if (page === "ai") enterAi();
   }
 
   function navigate(id, push) {
-    const page = id === "downloader" ? "downloader" : "home";
+    const page = id === "downloader" ? "downloader" : id === "xevion" ? "ai" : "home";
     const changed = page !== current;
     const target = document.getElementById(id);
     const href = id === "downloader" ? "#downloader" : (target && target.dataset.nav) || "#" + id;
@@ -956,7 +973,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
       history[method]({}, "", "#" + id);
     }
     requestAnimationFrame(() => {
-      if (page === "downloader") scrollToTarget(null, true);
+      if (page !== "home") scrollToTarget(null, true);
       else scrollToTarget(id, changed);
     });
   }
@@ -1371,7 +1388,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
 
   /* ============ ASISTEN AI (XEVION) ============ */
   (function () {
-    const btn = $("#aiBtn"), panel = $("#aiPanel"), msgs = $("#aiMsgs"), form = $("#aiForm");
+    const btn = $("#aiBtn"), msgs = $("#aiMsgs"), form = $("#aiForm");
     const input = $("#aiInput"), hello = $("#aiHello"), chips = $("#aiChips");
     const hist = [];
     let busy = false, greeted = false, last = 0;
@@ -1379,7 +1396,11 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     const SUGGEST = ["Apa aja yang dijual?", "Cara order gimana?", "Cara pasang sound di Alight Motion"];
     chips.innerHTML = SUGGEST.map(s => '<button type="button">' + esc(s) + "</button>").join("");
 
-    const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, m => {
+      const tail = (m.match(/[.,!?)]+$/) || [""])[0];
+      const u = tail ? m.slice(0, -tail.length) : m;
+      return '<a href="' + u + '" target="_blank" rel="noopener">' + (/wa\.me/.test(u) ? "Chat minveer di WhatsApp" : u) + "</a>" + tail;
+    });
     function addMsg(role, text) {
       const d = document.createElement("div");
       d.className = "msg " + role;
@@ -1398,6 +1419,10 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     // Jawaban offline: dipakai kalau aiEndpoint kosong atau server error
     function localAnswer(q) {
       const t = q.toLowerCase();
+      if (/^\s*(h+a+l+o+|h+a+i+|h+i+|hey|hei|p+|test|tes|permisi|assalamu|selamat\s+(pagi|siang|sore|malam)|woi|oy|bang|kak|min)\b/.test(t) && t.length < 40)
+        return "Halo juga! Ada yang bisa aku bantu? Tanya soal produk, harga, atau cara order ya.";
+      if (/makasih|terima\s*kasih|thanks|thx|tengkyu/.test(t))
+        return "Sama-sama! Kalau mau order, tinggal klik ORDER NOW di katalog ya.";
       const hit = PRODUCTS.find(p => p.name.toLowerCase().split(/\s+/).some(w => w.length > 3 && w !== "premium" && t.includes(w)));
       if (hit) return hit.name + ": " + hit.desc + "\nHarga: " + priceText(hit) + "\nMau order? Chat minveer di sini: " + hrefOf(hit);
       if (/harga|murah|list|katalog|produk|jual|dijual|ada apa/.test(t))
@@ -1424,11 +1449,15 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
       try {
         const r = await fetch(CONFIG.aiEndpoint, {
           method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
-          body: JSON.stringify({ messages: hist, context: context() })
+          body: JSON.stringify({ messages: hist, message: hist.length ? hist[hist.length - 1].content : "", context: context() })
         });
         if (!r.ok) throw new Error("http");
         const j = await r.json();
-        const out = (j.reply || "").trim();
+        const c = j.choices && j.choices[0];
+        const out = String(j.reply || j.message || j.text || j.response || j.answer || j.output ||
+          (c && (c.message ? c.message.content : c.text)) ||
+          (Array.isArray(j.content) && j.content[0] && j.content[0].text) ||
+          (typeof j.content === "string" ? j.content : "") || "").trim();
         if (!out) throw new Error("empty");
         return out;
       } finally { clearTimeout(to); }
@@ -1459,22 +1488,19 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
       busy = false;
     }
 
-    function setOpen(open) {
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", String(open));
-      hello.classList.remove("show");
-      if (open) {
-        if (!greeted) {
-          greeted = true;
-          addMsg("bot", "Halo! Aku Xevion, asisten XVEER STORE. Mau tanya produk, harga, atau cara order? Tanya aja!");
-        }
-        setTimeout(() => input.focus(), 50);
-      }
+    function greet() {
+      if (greeted) return;
+      greeted = true;
+      addMsg("bot", "Halo! Aku Xevion, asisten XVEER STORE. Mau tanya produk, harga, atau cara order? Tanya aja!");
     }
-    btn.addEventListener("click", () => setOpen(panel.hidden));
-    hello.addEventListener("click", () => setOpen(true));
-    $("#aiClose").addEventListener("click", () => { setOpen(false); btn.focus(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+    onAiEnter = () => {
+      greet();
+      msgs.scrollTop = msgs.scrollHeight;
+      if (canHover) setTimeout(() => input.focus(), 50);
+    };
+    const openChat = () => { hello.classList.remove("show"); navigate("xevion", true); };
+    btn.addEventListener("click", openChat);
+    hello.addEventListener("click", openChat);
     chips.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (b) ask(b.textContent);
@@ -1487,7 +1513,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
       ask(v);
     });
 
-    setTimeout(() => { if (panel.hidden) hello.classList.add("show"); }, 2500);
+    setTimeout(() => { if (current === "home") hello.classList.add("show"); }, 2500);
     setTimeout(() => hello.classList.remove("show"), 11000);
   })();
 
@@ -1573,6 +1599,7 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     btn.addEventListener("click", e => { if (justDragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
     addEventListener("resize", () => {
+      if (getComputedStyle(host).display === "none") return;
       measure();
       const p = pos();
       gsap.set(btn, { x: clamp(p.x, B.minX, B.maxX), y: clamp(p.y, B.minY, B.maxY) });
@@ -1686,6 +1713,8 @@ html[data-theme="light"] .chibi-img.is-dark{display:none}
     activeLink = $('.menu a[href="#downloader"]');
     placeInd(activeLink, false);
     navigate("downloader", false);
+  } else if (location.hash.slice(1) === "xevion") {
+    navigate("xevion", false);
   } else {
     animateHome();
   }
