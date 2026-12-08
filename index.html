@@ -606,7 +606,7 @@ html[data-theme="light"]{--bg1:#FFFFFF;--bg2:#FFFFFF}
         <h2>Produk andalan.</h2>
         <p class="sub">Yang paling sering dicari. Klik order, langsung chat minveer.</p>
       </div>
-      <ul class="hl-row" id="hlRow" data-stagger></ul>
+      <ul class="hl-row" id="hlRow"></ul>
     </div>
   </section>
 
@@ -1147,7 +1147,7 @@ html[data-theme="light"]{--bg1:#FFFFFF;--bg2:#FFFFFF}
     return '<span class="fb" role="img" aria-label="' + esc(p.name) + '"><b>' + esc(initials(p.name)) + "</b><small>" + esc(p.category) + "</small></span>";
   }
   const mediaOf = p => p.image
-    ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="800" height="600" loading="lazy" decoding="async">'
+    ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="800" height="600" loading="eager" decoding="async">'
     : fallbackHTML(p);
   const priceOf = p => hasPrice(p)
     ? '<strong class="price">' + rupiah(p.price) + (p.period ? "<small>/" + esc(p.period) + "</small>" : "") + "</strong>"
@@ -1635,7 +1635,7 @@ html[data-theme="light"]{--bg1:#FFFFFF;--bg2:#FFFFFF}
     setTimeout(() => hello.classList.remove("show"), 11000);
   })();
 
-  /* ---------- Chibi Xevion: idle melayang + drag ---------- */
+/* ---------- Chibi Xevion: idle melayang + drag ---------- */
   (function () {
     const btn = $("#aiBtn"), tilt = $("#chibiTilt"), flt = $("#chibiFloat"), hello = $("#aiHello"), host = $("#ai");
     if (!btn || !tilt || !flt || !window.gsap) return;
@@ -1705,4 +1705,140 @@ html[data-theme="light"]{--bg1:#FFFFFF;--bg2:#FFFFFF}
       gsap.killTweensOf(tilt);
       const y = pos().y, dist = Math.max(0, B.maxY - y), dur = Math.min(1.1, .45 + dist / 900);
       gsap.to(btn, { scale: 1, duration: .3, ease: "power2.out" });
-      gsap.to(btn, { y: B.maxY,
+      gsap.to(btn, { y: B.maxY, duration: dur, ease: "bounce.out" }); // jatuh + memantul
+      gsap.to(tilt, { rotation: 0, duration: .9, ease: "elastic.out(1,.4)" });
+      gsap.delayedCall(dist > 4 ? dur * .36 : 0, () =>
+        gsap.fromTo(tilt, { scaleX: 1.07, scaleY: .91 }, { scaleX: 1, scaleY: 1, duration: .5, ease: "elastic.out(1,.4)" }));
+    }
+    btn.addEventListener("pointerup", end);
+    btn.addEventListener("pointercancel", end);
+
+    // Cegah klik (buka chat) tepat setelah drag
+    btn.addEventListener("click", e => { if (justDragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
+    addEventListener("resize", () => {
+      if (getComputedStyle(host).display === "none") return;
+      measure();
+      const p = pos();
+      gsap.set(btn, { x: clamp(p.x, B.minX, B.maxX), y: clamp(p.y, B.minY, B.maxY) });
+    });
+  })();
+
+  bindMotion(document);
+  setTimeout(() => {
+    $$("#grid .item, #hlRow .hl-item").forEach(el => {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || +cs.opacity < 0.05) { el.style.visibility = "visible"; el.style.opacity = "1"; el.style.transform = "none"; }
+    });
+  }, 4000);
+
+  /* ---------- Animasi GSAP (beranda) ---------- */
+  function animateHome() {
+    if (homeAnimated || !canAnimate) return;
+    homeAnimated = true;
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(".eyebrow", { y: 14, opacity: 0, duration: .6, clearProps: "transform,opacity" })
+      .from(".hero h1 .w > span", { yPercent: 115, opacity: 0, duration: 1, stagger: .1, ease: "power4.out" }, "-=.3")
+      .from(".hero-copy p", { y: 18, opacity: 0, duration: .7 }, "-=.55")
+      .from(".hero-cta > span", { y: 18, opacity: 0, duration: .6, stagger: .1, clearProps: "transform,opacity" }, "-=.45")
+      .from(".hero-visual", { opacity: 0, scale: .94, duration: 1.2, ease: "power2.out", clearProps: "transform,opacity" }, 0.3);
+
+    $$("#page-home [data-reveal]").forEach(el => {
+      gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+
+    $$("#page-home [data-stagger]").forEach(group => {
+      gsap.from(group.children, { y: 26, opacity: 0, duration: .7, stagger: .1, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: group, start: "top 88%", once: true } });
+    });
+
+    gsap.from([].concat(Array.from($("#hlRow").children), Array.from(grid.children)), { y: 24, opacity: 0, duration: .6, stagger: .07, delay: .15, ease: "power3.out", clearProps: "transform,opacity,visibility" });
+  }
+
+  if (canAnimate) {
+    gsap.from("#channel", { y: 30, opacity: 0, delay: 1.6, duration: .7, ease: "power3.out", clearProps: "transform,opacity" });
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+
+  /* ---------- Latar: kelopak/daun halus melayang (tanpa petir) ---------- */
+  (function () {
+    const cv = $("#fx");
+    if (!cv || reduced || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    const DARK = ["127,162,255", "70,120,255", "150,180,255", "43,107,255"];
+    const LIGHT = ["52,120,255", "169,215,255", "184,164,255", "108,162,255"];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let W = 0, H = 0, leaves = [], last = performance.now();
+
+    function makeLeaf(anywhere) {
+      return {
+        bx: rand(-20, W + 20), y: anywhere ? rand(-H, H) : rand(-60, -10),
+        s: rand(6, 14), vy: rand(22, 52), wind: rand(-4, 10),
+        amp: rand(18, 50), freq: rand(.4, 1), ph: rand(0, 6.28),
+        rot: rand(0, 6.28), vr: rand(-.9, .9), flip: rand(.8, 1.8),
+        a: rand(.18, .42), ci: (Math.random() * 4) | 0, t: rand(0, 10)
+      };
+    }
+
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const count = Math.max(8, Math.min(20, Math.round(W / 48)));
+      leaves = Array.from({ length: count }, () => makeLeaf(true));
+    }
+
+    function drawLeaf(l, pal) {
+      const x = l.bx + Math.sin(l.t * l.freq + l.ph) * l.amp;
+      const sx = Math.max(.18, Math.abs(Math.cos(l.t * l.flip + l.ph)));
+      ctx.save();
+      ctx.translate(x, l.y);
+      ctx.rotate(l.rot);
+      ctx.scale(sx, 1);
+      ctx.fillStyle = "rgba(" + pal[l.ci] + "," + l.a + ")";
+      ctx.beginPath();
+      ctx.moveTo(0, -l.s);
+      ctx.quadraticCurveTo(l.s * .85, -l.s * .15, 0, l.s);
+      ctx.quadraticCurveTo(-l.s * .85, -l.s * .15, 0, -l.s);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000 || .016);
+      last = now;
+      const pal = root.getAttribute("data-theme") === "light" ? LIGHT : DARK;
+      ctx.clearRect(0, 0, W, H);
+      if (!document.hidden) {
+        leaves.forEach((l, i) => {
+          l.t += dt; l.y += l.vy * dt; l.bx += l.wind * dt; l.rot += l.vr * dt;
+          if (l.y > H + 30) leaves[i] = makeLeaf(false);
+          else drawLeaf(l, pal);
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+
+    let rt;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 200); });
+    resize();
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- Mulai ---------- */
+  if (location.hash.slice(1) === "downloader") {
+    activeLink = $('.menu a[href="#downloader"]');
+    placeInd(activeLink, false);
+    navigate("downloader", false);
+  } else if (location.hash.slice(1) === "xevion") {
+    navigate("xevion", false);
+  } else {
+    animateHome();
+  }
+})();
+</script>
+</body>
+</html>
