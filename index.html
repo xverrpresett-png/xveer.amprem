@@ -817,23 +817,29 @@ const CONFIG = {
   }
 
   /* ----- Logo aplikasi ----- */
-  function renderLogos() {
-    const navSrc = (CONFIG.navLogo || "").trim();
-    if (navSrc) {
-      const nimg = new Image();
-      nimg.alt = "";
-      nimg.decoding = "async";
-      nimg.onload = () => { $("#navLogo").replaceChildren(nimg); }; // jika gagal, huruf X tetap tampil
-      nimg.src = navSrc;
-    }
-    $$("[data-logo]").forEach((el) => {
-      const src = ((CONFIG.logos || {})[el.dataset.logo] || "").trim();
-      if (!src) return;
+  // Coba nama file persis dulu, lalu ekstensi lain (png, jpg, jpeg, webp) bila gagal.
+  function loadImage(src, onOk) {
+    const base = src.replace(/\.[a-z0-9]+$/i, "");
+    const exts = ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
+    const tries = [src, ...exts.map((e) => `${base}.${e}`)].filter((v, i, a) => a.indexOf(v) === i);
+    (function next(i) {
+      if (i >= tries.length) return; // semua gagal: placeholder tetap tampil
       const img = new Image();
       img.alt = "";
       img.decoding = "async";
-      img.onload = () => { el.classList.add("has-img"); el.replaceChildren(img); };
-      img.src = src; // jika gagal dimuat, placeholder tetap tampil
+      img.onload = () => onOk(img);
+      img.onerror = () => next(i + 1);
+      img.src = tries[i];
+    })(0);
+  }
+
+  function renderLogos() {
+    const navSrc = (CONFIG.navLogo || "").trim();
+    if (navSrc) loadImage(navSrc, (img) => $("#navLogo").replaceChildren(img)); // gagal: huruf X tetap tampil
+    $$("[data-logo]").forEach((el) => {
+      const src = ((CONFIG.logos || {})[el.dataset.logo] || "").trim();
+      if (!src) return;
+      loadImage(src, (img) => { el.classList.add("has-img"); el.replaceChildren(img); });
     });
   }
 
