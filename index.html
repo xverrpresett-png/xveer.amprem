@@ -340,6 +340,12 @@ img, svg { display: block; max-width: 100%; }
   box-shadow: 0 30px 70px rgba(46, 14, 18, .35);
 }
 .modal__art { width: 96px; height: 80px; margin: 2px auto 8px; }
+.modal__avatar {
+  width: 88px; height: 88px; margin: 2px auto 12px;
+  border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--tint);
+  box-shadow: 0 8px 20px rgba(139, 0, 0, .25);
+}
 .modal__title { font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--crimson); }
 .modal__text { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .modal__sub { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
@@ -363,6 +369,43 @@ img, svg { display: block; max-width: 100%; }
 #chromeModal .chrome__steps li::before { width: 17px; height: 17px; font-size: 10px; }
 #chromeModal .modal__actions { margin-top: 12px; }
 #chromeModal .modal__actions .btn { padding: 9px 12px; font-size: 12.5px; }
+
+/* ---------- Halaman 2: Paid Edit ---------- */
+.page[hidden] { display: none; }
+.pe { padding: 78px 0 56px; min-height: 70vh; }
+.pe__wrap { width: min(100% - 32px, 560px); margin-inline: auto; }
+.pe__back {
+  display: inline-block; margin: 8px 0 18px; padding: 9px 16px;
+  border-radius: 999px; background: var(--white); border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 700; color: var(--maroon);
+  transition: transform .2s var(--ease), background-color .25s;
+}
+.pe__back:active { transform: scale(.95); }
+@media (hover: hover) { .pe__back:hover { background: var(--tint); } }
+.pe__panel {
+  position: relative; overflow: hidden;
+  padding: 26px 22px 24px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+.pe__panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--crimson), var(--muted));
+}
+.pe__title { font-size: clamp(24px, 6vw, 30px); font-weight: 800; letter-spacing: -.02em; color: var(--maroon); }
+.pe__lead { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.pe__prices { display: grid; gap: 10px; margin: 20px 0 14px; }
+.pe__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-radius: 16px; background: var(--soft);
+}
+.pe__row span { font-size: 13px; font-weight: 600; color: var(--ink); }
+.pe__row strong { font-size: 15px; font-weight: 800; color: var(--crimson); text-align: right; white-space: nowrap; }
+.pe__note {
+  padding: 12px 14px; border-radius: 14px; background: var(--tint);
+  font-size: 12.5px; line-height: 1.5; color: var(--maroon);
+}
+.pe__btn { margin-top: 20px; padding: 14px 16px; font-size: 13px; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -480,6 +523,9 @@ img, svg { display: block; max-width: 100%; }
     </nav>
   </div>
 
+  <!-- HALAMAN 1: Beranda / katalog -->
+  <div id="pageHome" class="page">
+
   <!-- Header -->
   <header class="header">
     <div class="container header__row">
@@ -580,9 +626,7 @@ img, svg { display: block; max-width: 100%; }
               <div class="card__logo" data-logo="paid-edit" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
               <h4 class="card__title">Paid Edit Murah</h4>
               <div class="card__price">
-                <p class="price"><strong>Rp10.000</strong> <span>/ Video untuk durasi di bawah 1 menit.</span></p>
-              <p class="price"><strong>Tambahan Rp5.000</strong> <span>untuk setiap menit durasi video.</span></p>
-              <p class="card__note">Harga mulai Rp10.000/video untuk durasi di bawah 1 menit. Jika durasi video mencapai hitungan menit, dikenakan tambahan Rp5.000/menit.</p>
+                <p class="price"><span>Mulai</span> <strong>Rp10.000</strong></p>
               </div>
               <a class="btn btn--primary btn--block" href="#" data-order="paid-edit">ORDER SEKARANG</a>
             </article>
@@ -635,6 +679,26 @@ img, svg { display: block; max-width: 100%; }
       </div>
     </section>
   </main>
+  </div>
+
+  <!-- HALAMAN 2: Detail Paid Edit (alamat: #paid-edit) -->
+  <div id="pagePaid" class="page" hidden>
+    <section class="pe" aria-labelledby="pe-title">
+      <div class="pe__wrap">
+        <a class="pe__back" href="#" data-scroll="#katalog">&larr; Kembali ke katalog</a>
+        <div class="pe__panel">
+          <h1 id="pe-title" class="pe__title">Paid Edit Murah</h1>
+          <p class="pe__lead">Jasa edit video dengan harga terjangkau.</p>
+          <div class="pe__prices">
+            <div class="pe__row"><span>Durasi di bawah 1 menit</span><strong>Rp10.000 / video</strong></div>
+            <div class="pe__row"><span>Tambahan tiap menit durasi</span><strong>+ Rp5.000 / menit</strong></div>
+          </div>
+          <p class="pe__note">Harga mulai Rp10.000/video untuk durasi di bawah 1 menit. Jika durasi video mencapai hitungan menit, dikenakan tambahan Rp5.000/menit.</p>
+          <a class="btn btn--primary btn--block pe__btn" href="#" data-order="paid-edit-wa">ORDER VIA WHATSAPP</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -700,7 +764,7 @@ img, svg { display: block; max-width: 100%; }
       <p class="modal__sub">jangan lupa follow!!</p>
       <div class="modal__actions">
         <a class="btn btn--primary btn--block" href="#" data-link="channel" data-close>Okeyy Minveer</a>
-        <button class="btn btn--ghost btn--block" type="button" data-close>Nanti Aja Lah</button>
+        <button class="btn btn--ghost btn--block" type="button" data-close>Sudahh Minn</button>
       </div>
     </div>
   </div>
@@ -725,6 +789,10 @@ const CONFIG = {
   // Logo bulat di navbar. Isi path gambar, contoh: "logo.png".
   // Kosong = tampil huruf "X".
   navLogo: "logo.jpg",
+
+  // Foto bulat di pop-up saluran (terpisah dari logo navbar).
+  // Kosong atau gagal dimuat = tampil ikon bubble.
+  welcomeLogo: "pp.jpg",
 
   // WhatsApp admin. Boleh nomor (628xxxxxxxxxx, tanpa + dan spasi)
   // atau link lengkap (misalnya link wa.me kamu).
@@ -753,7 +821,10 @@ const CONFIG = {
     "capcut-pro-v1": "https://xveer.ampremm.com",
     "capcut-pro-v2": "https://xverr.elleshome.com",
     "aplikasi-lainnya": "",
-    "paid-edit": "https://wa.me/6285286739124?text=bang+xverr+mau+order+paid+edit+dong"
+    // Paid Edit: tombol di katalog membuka halaman 2 (penjelasan) di web yang sama
+    "paid-edit": "#paid-edit",
+    // Tombol order WhatsApp di halaman 2 Paid Edit
+    "paid-edit-wa": "https://wa.me/6285286739124?text=bang+xverr+mau+order+paid+edit+dong"
   }
 };
 
@@ -806,8 +877,10 @@ const CONFIG = {
       const url = resolveLink(el);
       if (url) {
         el.href = url;
-        el.target = "_blank";
-        el.rel = "noopener noreferrer";
+        if (/^https?:\/\//i.test(url)) { // link luar: tab baru. Halaman sendiri: tab yang sama
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        }
         delete el.dataset.missing;
       } else {
         el.href = "#";
@@ -836,6 +909,13 @@ const CONFIG = {
   function renderLogos() {
     const navSrc = (CONFIG.navLogo || "").trim();
     if (navSrc) loadImage(navSrc, (img) => $("#navLogo").replaceChildren(img)); // gagal: huruf X tetap tampil
+    const welcomeSrc = (CONFIG.welcomeLogo || "").trim();
+    if (welcomeSrc) loadImage(welcomeSrc, (img) => { // gagal: ikon bubble tetap tampil
+      const art = $("#welcome .modal__art");
+      if (!art) return;
+      img.className = "modal__avatar";
+      art.replaceWith(img);
+    });
     $$("[data-logo]").forEach((el) => {
       const src = ((CONFIG.logos || {})[el.dataset.logo] || "").trim();
       if (!src) return;
@@ -876,6 +956,12 @@ const CONFIG = {
   }
 
   function scrollToTarget(sel) {
+    if (pagePaid && !pagePaid.hidden) { // sedang di halaman 2: pindah ke halaman 1 dulu
+      history.replaceState(null, "", location.pathname + location.search);
+      showPage("home");
+      requestAnimationFrame(() => scrollToTarget(sel));
+      return;
+    }
     const target = $(sel);
     if (!target) return;
     if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.2 });
@@ -1059,9 +1145,34 @@ const CONFIG = {
     setTimeout(() => sk.remove(), 650);
   }
 
+  /* ----- Dua halaman dalam satu web (Beranda / Paid Edit) ----- */
+  const pageHome = $("#pageHome");
+  const pagePaid = $("#pagePaid");
+  const TITLE_HOME = document.title;
+
+  function showPage(name) {
+    const paid = name === "paid-edit";
+    pageHome.hidden = paid;
+    pagePaid.hidden = !paid;
+    document.title = paid ? "Paid Edit Murah | XveerStore" : TITLE_HOME;
+    window.scrollTo(0, 0);
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    expandNav();
+    const page = paid ? pagePaid : pageHome;
+    if (animate) {
+      gsap.fromTo(page, { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: .4, ease: "power2.out", clearProps: "transform,opacity" });
+    }
+    if (hasST) ScrollTrigger.refresh();
+  }
+
+  function route() { showPage(location.hash === "#paid-edit" ? "paid-edit" : "home"); }
+  window.addEventListener("hashchange", route);
+
   /* ----- Start ----- */
   function start() {
     wireLinks();
+    route();
     renderLogos();
     setNavState(true);
     prepareScrollAnimations();
