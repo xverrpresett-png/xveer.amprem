@@ -790,10 +790,6 @@ const CONFIG = {
   // Kosong = tampil huruf "X".
   navLogo: "logo.jpg",
 
-  // Foto bulat di pop-up saluran (terpisah dari logo navbar).
-  // Kosong atau gagal dimuat = tampil ikon bubble.
-  welcomeLogo: "pp.jpg",
-
   // WhatsApp admin. Boleh nomor (628xxxxxxxxxx, tanpa + dan spasi)
   // atau link lengkap (misalnya link wa.me kamu).
   adminWhatsApp: "6285286739124",
@@ -908,13 +904,14 @@ const CONFIG = {
 
   function renderLogos() {
     const navSrc = (CONFIG.navLogo || "").trim();
-    if (navSrc) loadImage(navSrc, (img) => $("#navLogo").replaceChildren(img)); // gagal: huruf X tetap tampil
-    const welcomeSrc = (CONFIG.welcomeLogo || "").trim();
-    if (welcomeSrc) loadImage(welcomeSrc, (img) => { // gagal: ikon bubble tetap tampil
-      const art = $("#welcome .modal__art");
-      if (!art) return;
-      img.className = "modal__avatar";
-      art.replaceWith(img);
+    if (navSrc) loadImage(navSrc, (img) => { // gagal: huruf X dan ikon bubble tetap tampil
+      $("#navLogo").replaceChildren(img);
+      const art = $("#welcome .modal__art"); // gambar yang sama dipakai di pop-up saluran
+      if (art) {
+        const avatar = img.cloneNode();
+        avatar.className = "modal__avatar";
+        art.replaceWith(avatar);
+      }
     });
     $$("[data-logo]").forEach((el) => {
       const src = ((CONFIG.logos || {})[el.dataset.logo] || "").trim();
