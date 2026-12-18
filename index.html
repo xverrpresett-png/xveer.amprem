@@ -407,6 +407,53 @@ img, svg { display: block; max-width: 100%; }
 }
 .pe__btn { margin-top: 20px; padding: 14px 16px; font-size: 13px; }
 
+/* ---------- Halaman Preset & Admin ---------- */
+.pr { padding: 78px 0 56px; min-height: 70vh; }
+.pr__status { font-size: 14px; color: var(--ink-2); }
+.pr-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 700px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pr-card {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.pr-video iframe { width: 100%; height: 600px; border: 0; border-radius: 14px; background: var(--soft); }
+.pr-card__title { font-size: 15px; font-weight: 800; color: var(--maroon); }
+.pr-card__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pr-card .btn { padding: 11px 8px; font-size: 11.5px; }
+
+.ad-form { display: grid; gap: 14px; margin-top: 18px; }
+.ad-form label { display: grid; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--maroon); }
+.ad-form input {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--soft); color: var(--ink); font: 500 14px "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.ad-form .btn { padding: 13px 16px; font-size: 13px; }
+.ad-form .btn[disabled] { opacity: .6; }
+.ad-list { display: grid; gap: 8px; margin-top: 22px; }
+.ad-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; background: var(--soft); font-size: 12.5px;
+}
+.ad-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-item button {
+  flex: none; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer;
+  background: var(--crimson); color: var(--white); font: 700 11.5px "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.banner-section--top { padding: 12px 0 0; }
+.pr-card[hidden] { display: none; }
+.pr__search { margin-bottom: 18px; }
+.pr__search input {
+  width: 100%; max-width: 420px; padding: 12px 18px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--white); color: var(--ink);
+  font: 500 14px "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: var(--shadow);
+}
+.pr__search input:focus { outline: 3px solid rgba(196, 75, 85, .35); outline-offset: 1px; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 95;
@@ -516,6 +563,7 @@ img, svg { display: block; max-width: 100%; }
       <div id="navLinks" class="nav__links">
         <ul id="navLinksInner" class="nav__links-inner">
           <li><a href="#katalog" data-scroll="#katalog">App Premium</a></li>
+          <li><a href="#preset">Preset</a></li>
           <li><a href="#kenapa" data-scroll="#kenapa">Kenapa XveerStore?</a></li>
           <li><a href="#" data-link="admin">Tanyaveer!</a></li>
         </ul>
@@ -539,6 +587,19 @@ img, svg { display: block; max-width: 100%; }
   </header>
 
   <main id="top">
+    <!-- Banner menuju halaman Preset -->
+    <section class="banner-section banner-section--top" aria-labelledby="preset-cta-title">
+      <div class="container">
+        <div class="banner" data-reveal>
+          <div class="banner__text">
+            <h2 id="preset-cta-title" class="banner__title">Koleksi Preset Alight Motion</h2>
+            <p class="banner__sub">Lihat video preview, lalu langsung ambil preset dan XML-nya.</p>
+          </div>
+          <a class="btn btn--white banner__btn" href="#preset">LIHAT PRESET</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Katalog -->
     <section id="katalog" class="section" aria-labelledby="katalog-title">
       <div class="container">
@@ -700,6 +761,35 @@ img, svg { display: block; max-width: 100%; }
     </section>
   </div>
 
+  <!-- HALAMAN 3: Preset (alamat: #preset) -->
+  <div id="pagePreset" class="page" hidden>
+    <section class="pr" aria-labelledby="pr-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="pr-title" class="section__title">Preset</h2>
+          <a class="btn btn--ghost" style="padding:9px 16px;font-size:12.5px" href="#" data-scroll="#katalog">&larr; Katalog</a>
+        </div>
+        <div class="pr__search"><input id="prSearch" type="search" placeholder="Cari preset..." aria-label="Cari preset" autocomplete="off"></div>
+        <p id="prStatus" class="pr__status">Memuat preset...</p>
+        <div id="prGrid" class="pr-grid"></div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- HALAMAN 4: Admin tambah preset (alamat: #admin, tidak ada link menuju ke sini) -->
+  <div id="pageAdmin" class="page" hidden>
+    <section class="pr">
+      <div class="pe__wrap">
+        <a class="pe__back" href="#" data-scroll="#katalog">&larr; Kembali</a>
+        <div class="pe__panel">
+          <h1 class="pe__title">Admin Preset</h1>
+          <div id="adminBody"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
@@ -774,6 +864,7 @@ img, svg { display: block; max-width: 100%; }
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script type="module">
 /* ==========================================================================
    XveerStore - script.js
@@ -789,6 +880,24 @@ const CONFIG = {
   // Logo bulat di navbar. Isi path gambar, contoh: "logo.png".
   // Kosong = tampil huruf "X".
   navLogo: "logo.jpg",
+
+  // Penyimpanan preset (Supabase). Isi dari Supabase: Project Settings > API.
+  // Pakai kunci "anon public" saja. JANGAN isi kunci service_role.
+  // Kalau kosong, halaman Preset memakai daftar "presets" di bawah.
+  supabaseUrl: "https://jqrlqivrqxhilywekzlg.supabase.co",
+  supabaseAnonKey: "sb_publishable_NRY5l8vkcaDA7EPoutxD4Q_ZnteMAIU",
+
+  // (Cadangan, dipakai hanya bila Supabase kosong) Daftar preset untuk halaman Preset. Satu blok { ... } = satu preset.
+  //   tiktok : link video TikTok (vt.tiktok.com atau link panjang), videonya tampil di web
+  //   alight : link Alight Motion, dibuka saat tombol "5MB" ditekan
+  //   xml    : link Google Drive, dibuka saat tombol "XML" ditekan
+  //   title  : judul (boleh dikosongkan)
+  // Preset terbaru taruh paling atas. Contoh:
+  //   { title: "Preset Glitch", tiktok: "https://vt.tiktok.com/ZSxxxxxx/",
+  //     alight: "https://alightcreative.com/am/shared/xxxxx",
+  //     xml: "https://drive.google.com/file/d/xxxxx/view" },
+  presets: [
+  ],
 
   // WhatsApp admin. Boleh nomor (628xxxxxxxxxx, tanpa + dan spasi)
   // atau link lengkap (misalnya link wa.me kamu).
@@ -953,7 +1062,7 @@ const CONFIG = {
   }
 
   function scrollToTarget(sel) {
-    if (pagePaid && !pagePaid.hidden) { // sedang di halaman 2: pindah ke halaman 1 dulu
+    if (pageHome && pageHome.hidden) { // sedang di halaman lain: pindah ke beranda dulu
       history.replaceState(null, "", location.pathname + location.search);
       showPage("home");
       requestAnimationFrame(() => scrollToTarget(sel));
@@ -1143,27 +1252,204 @@ const CONFIG = {
   }
 
   /* ----- Dua halaman dalam satu web (Beranda / Paid Edit) ----- */
+  /* ----- Halaman Preset: data dari CONFIG.presets ----- */
+  function mk(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // Ambil ID video: dari link panjang langsung, dari link pendek (vt.tiktok.com) lewat oEmbed TikTok.
+  const idCache = {};
+  async function getTikTokId(url) {
+    const m = url.match(/\/video\/(\d+)/);
+    if (m) return m[1];
+    if (url in idCache) return idCache[url];
+    let id = null;
+    try {
+      const r = await fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url));
+      const j = await r.json();
+      const m2 = /data-video-id="(\d+)"/.exec(j.html || "");
+      if (m2) id = m2[1];
+    } catch (e) { /* tidak terbaca: tampil tombol "Tonton di TikTok" */ }
+    idCache[url] = id;
+    return id;
+  }
+
+  function linkBtn(text, href, cls) {
+    const a = mk("a", "btn " + cls, text);
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function presetCard(p) {
+    const card = mk("article", "pr-card");
+    card.dataset.title = (p.title || "").toLowerCase();
+    const tt = (p.tiktok || "").trim();
+    if (tt) {
+      const box = mk("div", "pr-video");
+      card.append(box);
+      (p.tiktok_id ? Promise.resolve(p.tiktok_id) : getTikTokId(tt)).then((id) => {
+        if (id) {
+          const f = document.createElement("iframe");
+          f.src = "https://www.tiktok.com/embed/v2/" + id;
+          f.loading = "lazy";
+          f.allow = "encrypted-media; fullscreen";
+          f.allowFullscreen = true;
+          f.title = p.title || "Video TikTok";
+          box.append(f);
+        } else {
+          box.replaceWith(linkBtn("Tonton di TikTok", tt, "btn--ghost btn--block"));
+        }
+      });
+    }
+    if (p.title) card.append(mk("h3", "pr-card__title", p.title));
+    const row = mk("div", "pr-card__btns");
+    if ((p.alight || "").trim()) row.append(linkBtn("5MB", p.alight.trim(), "btn--primary"));
+    if ((p.xml || "").trim()) row.append(linkBtn("XML", p.xml.trim(), "btn--ghost"));
+    if (row.children.length) card.append(row);
+    return card;
+  }
+
+  const sb = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase)
+    ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
+
+  function filterPresets() {
+    const q = ($("#prSearch").value || "").trim().toLowerCase();
+    const cards = $$("#prGrid .pr-card");
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = !q || (c.dataset.title || "").includes(q);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    $("#prStatus").textContent = !cards.length ? "Belum ada preset." : (shown ? "" : "Preset tidak ditemukan.");
+  }
+  $("#prSearch").addEventListener("input", filterPresets);
+
+  async function loadPresets() {
+    const status = $("#prStatus"), grid = $("#prGrid");
+    $("#prSearch").value = "";
+    grid.replaceChildren();
+    let list = Array.isArray(CONFIG.presets) ? CONFIG.presets : [];
+    if (sb) {
+      status.textContent = "Memuat preset...";
+      const { data, error } = await sb.from("presets").select("*").order("created_at", { ascending: false });
+      if (error) { status.textContent = "Gagal memuat preset."; return; }
+      list = data.map((r) => ({ title: r.title, tiktok: r.tiktok_url, tiktok_id: r.tiktok_id, alight: r.alight_url, xml: r.xml_url }));
+    }
+    list.forEach((p) => grid.append(presetCard(p)));
+    filterPresets();
+  }
+
+  /* ----- Halaman admin (#admin): login lalu tambah / hapus preset ----- */
+  const LOGIN_HTML = `
+    <form id="loginForm" class="ad-form">
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn btn--primary btn--block" type="submit">MASUK</button>
+    </form>`;
+  const ADD_HTML = `
+    <form id="addForm" class="ad-form">
+      <label>Judul preset (dipakai untuk pencarian)<input type="text" name="title" maxlength="80" required></label>
+      <label>Link TikTok<input type="url" name="tiktok" placeholder="https://vt.tiktok.com/..." required></label>
+      <label>Link Alight Motion (tombol 5MB)<input type="url" name="alight" required></label>
+      <label>Link Google Drive (tombol XML)<input type="url" name="xml" required></label>
+      <button class="btn btn--primary btn--block" type="submit">SIMPAN PRESET</button>
+      <button class="btn btn--ghost btn--block" type="button" id="logoutBtn">Keluar</button>
+    </form>
+    <div id="adminList" class="ad-list"></div>`;
+
+  async function loadAdminList() {
+    const box = $("#adminList");
+    if (!box) return;
+    const { data } = await sb.from("presets").select("*").order("created_at", { ascending: false });
+    box.replaceChildren();
+    (data || []).forEach((r) => {
+      const row = mk("div", "ad-item");
+      row.append(mk("span", "", r.title || r.tiktok_url));
+      const del = mk("button", "", "Hapus");
+      del.type = "button";
+      del.addEventListener("click", async () => {
+        if (!confirm("Hapus preset ini?")) return;
+        const { error } = await sb.from("presets").delete().eq("id", r.id);
+        toast(error ? "Gagal menghapus." : "Preset dihapus.");
+        loadAdminList();
+      });
+      row.append(del);
+      box.append(row);
+    });
+  }
+
+  async function renderAdmin() {
+    const body = $("#adminBody");
+    if (!sb) { body.textContent = "Isi supabaseUrl dan supabaseAnonKey di CONFIG dulu."; return; }
+    const { data } = await sb.auth.getSession();
+    if (!data.session) {
+      body.innerHTML = LOGIN_HTML;
+      $("#loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const { error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
+        if (error) toast("Login gagal. Cek email dan password."); else renderAdmin();
+      });
+      return;
+    }
+    body.innerHTML = ADD_HTML;
+    loadAdminList();
+    $("#logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); renderAdmin(); });
+    $("#addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target, f = new FormData(form), btn = $("button[type=submit]", form);
+      const url = String(f.get("tiktok")).trim();
+      btn.disabled = true; btn.textContent = "MENYIMPAN...";
+      try {
+        const tid = await getTikTokId(url);
+        const { error } = await sb.from("presets").insert({
+          title: String(f.get("title")).trim() || null, tiktok_url: url, tiktok_id: tid,
+          alight_url: String(f.get("alight")).trim(), xml_url: String(f.get("xml")).trim()
+        });
+        if (error) throw error;
+        form.reset();
+        toast(tid ? "Preset tersimpan." : "Tersimpan. Video tampil sebagai tombol (ID tidak terbaca).");
+        loadAdminList();
+      } catch (err) {
+        toast("Gagal menyimpan: " + (err.message || "coba lagi"));
+      } finally {
+        btn.disabled = false; btn.textContent = "SIMPAN PRESET";
+      }
+    });
+  }
+
+  /* ----- Beberapa halaman dalam satu web ----- */
   const pageHome = $("#pageHome");
   const pagePaid = $("#pagePaid");
+  const pagePreset = $("#pagePreset");
+  const pageAdmin = $("#pageAdmin");
   const TITLE_HOME = document.title;
+  const PAGES = { "home": pageHome, "paid-edit": pagePaid, "preset": pagePreset, "admin": pageAdmin };
+  const TITLES = { "paid-edit": "Paid Edit Murah | XveerStore", "preset": "Preset | XveerStore", "admin": "Admin | XveerStore" };
 
   function showPage(name) {
-    const paid = name === "paid-edit";
-    pageHome.hidden = paid;
-    pagePaid.hidden = !paid;
-    document.title = paid ? "Paid Edit Murah | XveerStore" : TITLE_HOME;
+    Object.keys(PAGES).forEach((k) => { PAGES[k].hidden = k !== name; });
+    document.title = TITLES[name] || TITLE_HOME;
     window.scrollTo(0, 0);
     if (lenis) lenis.scrollTo(0, { immediate: true });
     expandNav();
-    const page = paid ? pagePaid : pageHome;
     if (animate) {
-      gsap.fromTo(page, { opacity: 0, y: 14 },
+      gsap.fromTo(PAGES[name], { opacity: 0, y: 14 },
         { opacity: 1, y: 0, duration: .4, ease: "power2.out", clearProps: "transform,opacity" });
     }
+    if (name === "preset") loadPresets();
+    if (name === "admin") renderAdmin();
     if (hasST) ScrollTrigger.refresh();
   }
 
-  function route() { showPage(location.hash === "#paid-edit" ? "paid-edit" : "home"); }
+  function route() {
+    const h = location.hash.slice(1);
+    showPage(["paid-edit", "preset", "admin"].includes(h) ? h : "home");
+  }
   window.addEventListener("hashchange", route);
 
   /* ----- Start ----- */
