@@ -454,6 +454,38 @@ img, svg { display: block; max-width: 100%; }
 }
 .pr__search input:focus { outline: 3px solid rgba(196, 75, 85, .35); outline-offset: 1px; }
 
+/* ---------- Halaman Feed (gaya For You) ---------- */
+.feed { position: fixed; inset: 0; z-index: 70; background: #120608; color: var(--white); }
+.feed__list {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch;
+}
+.feed__item {
+  position: relative; height: 100%;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  display: grid; place-items: center; padding: 56px 12px 112px;
+}
+.feed__video { width: min(100%, 340px); height: 100%; max-height: 640px; display: grid; place-items: center; }
+.feed__video iframe { width: 100%; height: 100%; border: 0; border-radius: 16px; background: #000; }
+.feed__info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; justify-items: center; gap: 10px;
+  padding: 26px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, rgba(18, 6, 8, .96) 30%, rgba(18, 6, 8, 0));
+}
+.feed__title { font-size: 15px; font-weight: 800; text-align: center; }
+.feed__info .btn { width: min(100%, 340px); padding: 13px 16px; font-size: 13px; }
+.feed__close {
+  position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 12px; z-index: 2;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(255, 255, 255, .16); color: var(--white);
+  font-size: 26px; line-height: 1;
+}
+.feed__status {
+  position: absolute; top: 50%; left: 0; right: 0; text-align: center;
+  font-size: 14px; color: rgba(255, 255, 255, .8); pointer-events: none;
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 95;
@@ -767,7 +799,10 @@ img, svg { display: block; max-width: 100%; }
       <div class="container">
         <div class="section__head">
           <h2 id="pr-title" class="section__title">Preset</h2>
-          <a class="btn btn--ghost" style="padding:9px 16px;font-size:12.5px" href="#" data-scroll="#katalog">&larr; Katalog</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn--primary" style="padding:9px 16px;font-size:12.5px" href="#feed">&#9654; MODE VIDEO</a>
+            <a class="btn btn--ghost" style="padding:9px 16px;font-size:12.5px" href="#" data-scroll="#katalog">&larr; Katalog</a>
+          </div>
         </div>
         <div class="pr__search"><input id="prSearch" type="search" placeholder="Cari preset..." aria-label="Cari preset" autocomplete="off"></div>
         <p id="prStatus" class="pr__status">Memuat preset...</p>
@@ -788,6 +823,15 @@ img, svg { display: block; max-width: 100%; }
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- HALAMAN 5: Feed video gaya For You (alamat: #feed) -->
+  <div id="pageFeed" class="page" hidden>
+    <div class="feed">
+      <a class="feed__close" href="#preset" aria-label="Tutup">&times;</a>
+      <div id="feedList" class="feed__list"></div>
+      <p id="feedStatus" class="feed__status"></p>
+    </div>
   </div>
 
   <!-- Footer -->
@@ -855,6 +899,19 @@ img, svg { display: block; max-width: 100%; }
       <div class="modal__actions">
         <a class="btn btn--primary btn--block" href="#" data-link="channel" data-close>Okeyy Minveer</a>
         <button class="btn btn--ghost btn--block" type="button" data-close>Sudahh Minn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up pilihan: 5MB atau XML -->
+  <div id="pickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pickTitle" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__panel">
+      <h2 id="pickTitle" class="modal__title modal__title--sm">Ambil Preset</h2>
+      <p id="pickName" class="modal__sub"></p>
+      <div id="pickLinks" class="modal__actions"></div>
+      <div class="modal__actions" style="margin-top:10px">
+        <button class="btn btn--ghost btn--block" type="button" data-close>Tutup</button>
       </div>
     </div>
   </div>
@@ -1134,6 +1191,7 @@ const CONFIG = {
   /* ----- Pop-up: "Buka di Chrome" sekali saja, "Saluran" setiap refresh ----- */
   const chromeModal = $("#chromeModal");
   const welcomeModal = $("#welcome");
+  const pickModal = $("#pickModal");
   const CHROME_KEY = "xveerstore_chrome_tip_seen";
   const hasSeen = (k) => { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } };
   const markSeen = (k) => { try { localStorage.setItem(k, "1"); } catch (e) { /* abaikan */ } };
@@ -1171,12 +1229,12 @@ const CONFIG = {
     } else done();
   }
 
-  [chromeModal, welcomeModal].forEach((m) =>
+  [chromeModal, welcomeModal, pickModal].forEach((m) =>
     m.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(m); })
   );
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    const open = [chromeModal, welcomeModal].find((m) => !m.hidden);
+    const open = [chromeModal, welcomeModal, pickModal].find((m) => !m.hidden);
     if (open) closeModal(open);
   });
 
@@ -1267,12 +1325,16 @@ const CONFIG = {
     if (m) return m[1];
     if (url in idCache) return idCache[url];
     let id = null;
-    try {
-      const r = await fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url));
-      const j = await r.json();
-      const m2 = /data-video-id="(\d+)"/.exec(j.html || "");
-      if (m2) id = m2[1];
-    } catch (e) { /* tidak terbaca: tampil tombol "Tonton di TikTok" */ }
+    const direct = "https://www.tiktok.com/oembed?url=" + encodeURIComponent(url);
+    // Coba langsung dulu. Kalau diblokir browser, coba lewat perantara (proxy) publik.
+    for (const endpoint of [direct, "https://api.allorigins.win/raw?url=" + encodeURIComponent(direct)]) {
+      try {
+        const r = await fetch(endpoint);
+        const j = await r.json();
+        const m2 = /data-video-id="(\d+)"/.exec(j.html || "");
+        if (m2) { id = m2[1]; break; }
+      } catch (e) { /* coba cara berikutnya */ }
+    }
     idCache[url] = id;
     return id;
   }
@@ -1305,15 +1367,36 @@ const CONFIG = {
       });
     }
     if (p.title) card.append(mk("h3", "pr-card__title", p.title));
-    const row = mk("div", "pr-card__btns");
-    if ((p.alight || "").trim()) row.append(linkBtn("5MB", p.alight.trim(), "btn--primary"));
-    if ((p.xml || "").trim()) row.append(linkBtn("XML", p.xml.trim(), "btn--ghost"));
-    if (row.children.length) card.append(row);
+    if ((p.alight || "").trim() || (p.xml || "").trim()) card.append(pickButton(p));
     return card;
   }
 
   const sb = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase)
     ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
+
+  function pickButton(p) {
+    const b = mk("button", "btn btn--primary btn--block", "AMBIL PRESET");
+    b.type = "button";
+    b.addEventListener("click", () => openPick(p));
+    return b;
+  }
+
+  function openPick(p) {
+    $("#pickName").textContent = p.title || "";
+    const box = $("#pickLinks");
+    box.replaceChildren();
+    if ((p.alight || "").trim()) box.append(linkBtn("5MB (Alight Motion)", p.alight.trim(), "btn--primary btn--block"));
+    if ((p.xml || "").trim()) box.append(linkBtn("XML (Google Drive)", p.xml.trim(), "btn--ghost btn--block"));
+    openModal(pickModal);
+  }
+
+  // Ambil daftar preset (Supabase kalau sudah diisi, kalau tidak dari CONFIG.presets). null = gagal.
+  async function fetchPresets() {
+    if (!sb) return Array.isArray(CONFIG.presets) ? CONFIG.presets : [];
+    const { data, error } = await sb.from("presets").select("*").order("created_at", { ascending: false });
+    if (error) return null;
+    return data.map((r) => ({ title: r.title, tiktok: r.tiktok_url, tiktok_id: r.tiktok_id, alight: r.alight_url, xml: r.xml_url }));
+  }
 
   function filterPresets() {
     const q = ($("#prSearch").value || "").trim().toLowerCase();
@@ -1332,15 +1415,55 @@ const CONFIG = {
     const status = $("#prStatus"), grid = $("#prGrid");
     $("#prSearch").value = "";
     grid.replaceChildren();
-    let list = Array.isArray(CONFIG.presets) ? CONFIG.presets : [];
-    if (sb) {
-      status.textContent = "Memuat preset...";
-      const { data, error } = await sb.from("presets").select("*").order("created_at", { ascending: false });
-      if (error) { status.textContent = "Gagal memuat preset."; return; }
-      list = data.map((r) => ({ title: r.title, tiktok: r.tiktok_url, tiktok_id: r.tiktok_id, alight: r.alight_url, xml: r.xml_url }));
-    }
+    status.textContent = "Memuat preset...";
+    const list = await fetchPresets();
+    if (!list) { status.textContent = "Gagal memuat preset."; return; }
     list.forEach((p) => grid.append(presetCard(p)));
     filterPresets();
+  }
+
+  /* ----- Feed video gaya For You: satu video per layar, geser ke bawah ----- */
+  function feedItem(p, io) {
+    const item = mk("section", "feed__item");
+    const box = mk("div", "feed__video");
+    item.append(box);
+    const tt = (p.tiktok || "").trim();
+    if (tt) {
+      (p.tiktok_id ? Promise.resolve(p.tiktok_id) : getTikTokId(tt)).then((id) => {
+        if (id) { box.dataset.src = "https://www.tiktok.com/embed/v2/" + id; io.observe(box); }
+        else box.replaceWith(linkBtn("Tonton di TikTok", tt, "btn--ghost"));
+      });
+    }
+    const info = mk("div", "feed__info");
+    if (p.title) info.append(mk("h3", "feed__title", p.title));
+    if ((p.alight || "").trim() || (p.xml || "").trim()) info.append(pickButton(p));
+    item.append(info);
+    return item;
+  }
+
+  async function loadFeed() {
+    const status = $("#feedStatus"), list = $("#feedList");
+    list.replaceChildren();
+    status.textContent = "Memuat...";
+    const items = await fetchPresets();
+    if (!items) { status.textContent = "Gagal memuat preset."; return; }
+    if (!items.length) { status.textContent = "Belum ada preset."; return; }
+    status.textContent = "";
+    // Iframe baru dimuat saat videonya hampir kelihatan, supaya hemat kuota.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting || !e.target.dataset.src) return;
+        const f = document.createElement("iframe");
+        f.src = e.target.dataset.src;
+        f.allow = "encrypted-media; fullscreen";
+        f.allowFullscreen = true;
+        f.title = "Video TikTok";
+        e.target.append(f);
+        delete e.target.dataset.src;
+        io.unobserve(e.target);
+      });
+    }, { root: list, rootMargin: "100% 0px" });
+    items.forEach((p) => list.append(feedItem(p, io)));
   }
 
   /* ----- Halaman admin (#admin): login lalu tambah / hapus preset ----- */
@@ -1427,9 +1550,10 @@ const CONFIG = {
   const pagePaid = $("#pagePaid");
   const pagePreset = $("#pagePreset");
   const pageAdmin = $("#pageAdmin");
+  const pageFeed = $("#pageFeed");
   const TITLE_HOME = document.title;
-  const PAGES = { "home": pageHome, "paid-edit": pagePaid, "preset": pagePreset, "admin": pageAdmin };
-  const TITLES = { "paid-edit": "Paid Edit Murah | XveerStore", "preset": "Preset | XveerStore", "admin": "Admin | XveerStore" };
+  const PAGES = { "home": pageHome, "paid-edit": pagePaid, "preset": pagePreset, "admin": pageAdmin, "feed": pageFeed };
+  const TITLES = { "paid-edit": "Paid Edit Murah | XveerStore", "preset": "Preset | XveerStore", "admin": "Admin | XveerStore", "feed": "Preset | XveerStore" };
 
   function showPage(name) {
     Object.keys(PAGES).forEach((k) => { PAGES[k].hidden = k !== name; });
@@ -1438,17 +1562,25 @@ const CONFIG = {
     if (lenis) lenis.scrollTo(0, { immediate: true });
     expandNav();
     if (animate) {
-      gsap.fromTo(PAGES[name], { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: .4, ease: "power2.out", clearProps: "transform,opacity" });
+      if (name === "feed") { // tanpa transform, supaya posisi fixed tidak bergeser
+        gsap.fromTo(PAGES[name], { opacity: 0 }, { opacity: 1, duration: .3, clearProps: "opacity" });
+      } else {
+        gsap.fromTo(PAGES[name], { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: .4, ease: "power2.out", clearProps: "transform,opacity" });
+      }
     }
     if (name === "preset") loadPresets();
     if (name === "admin") renderAdmin();
+    if (name === "feed") loadFeed();
+    const locked = name === "feed"; // feed memenuhi layar: kunci scroll halaman di belakangnya
+    document.documentElement.classList.toggle("modal-open", locked);
+    if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
     if (hasST) ScrollTrigger.refresh();
   }
 
   function route() {
     const h = location.hash.slice(1);
-    showPage(["paid-edit", "preset", "admin"].includes(h) ? h : "home");
+    showPage(["paid-edit", "preset", "admin", "feed"].includes(h) ? h : "home");
   }
   window.addEventListener("hashchange", route);
 
