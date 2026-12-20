@@ -6,6 +6,14 @@
   <title>XveerStore | Affordable Digital Products & Creative Services</title>
   <meta name="description" content="XveerStore: produk digital dan layanan kreatif dengan harga terjangkau. Pemesanan mudah lewat WhatsApp.">
   <meta name="theme-color" content="#FFFFFF">
+  <script>
+    /* Mode gelap: pakai pilihan yang tersimpan, kalau belum ada ikuti pengaturan HP */
+    try {
+      var t = localStorage.getItem("xveerstore_theme");
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238B0000'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EX%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +35,7 @@
   --ink-2: #6E5A5D;
   --line: rgba(139, 0, 0, .09);
   --tint: #FBE9EB;
+  --surface: #FFFFFF;
 
   --radius: 20px;
   --shadow: 0 6px 22px rgba(92, 16, 24, .07);
@@ -48,7 +57,7 @@ html.modal-open { overflow: hidden; }
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   line-height: 1.5;
   overflow-x: clip;
@@ -81,7 +90,7 @@ img, svg { display: block; max-width: 100%; }
   box-shadow: 0 6px 16px rgba(139, 0, 0, .25);
 }
 .btn--ghost {
-  background: var(--white); color: var(--crimson);
+  background: var(--surface); color: var(--crimson);
   border: 1.5px solid var(--crimson);
 }
 .btn--block { width: 100%; }
@@ -195,7 +204,7 @@ img, svg { display: block; max-width: 100%; }
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
   padding: 16px 14px 14px;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
@@ -218,7 +227,7 @@ img, svg { display: block; max-width: 100%; }
   transition: border-color .3s, color .3s;
 }
 .card__logo .icon { width: 22px; height: 22px; }
-.card__logo.has-img { background: var(--white); border: 1px solid var(--line); }
+.card__logo.has-img { background: var(--surface); border: 1px solid var(--line); }
 .card__logo img { width: 100%; height: 100%; object-fit: cover; }
 .card__title { font-size: 14px; line-height: 1.3; font-weight: 700; color: var(--maroon); }
 .card__price { flex: 1; display: grid; align-content: start; gap: 4px; margin: 10px 0 14px; }
@@ -273,7 +282,7 @@ img, svg { display: block; max-width: 100%; }
 @media (min-width: 768px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 .feature {
   padding: 24px 22px;
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
 }
@@ -319,7 +328,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--white); border-top: 1px solid var(--line); padding: 36px 0 40px; }
+.footer { background: var(--surface); border-top: 1px solid var(--line); padding: 36px 0 40px; }
 .footer__inner { text-align: center; display: grid; justify-items: center; gap: 6px; }
 .footer__brand { font-size: 22px; font-weight: 800; color: var(--crimson); letter-spacing: -.02em; }
 .footer__tag { font-size: 14px; color: var(--ink-2); }
@@ -335,7 +344,7 @@ img, svg { display: block; max-width: 100%; }
 .modal__panel {
   position: relative; width: min(100%, 360px);
   padding: 22px 22px 24px; text-align: center;
-  background: var(--white); border-radius: 28px;
+  background: var(--surface); border-radius: 28px;
   border-top: 5px solid var(--crimson);
   box-shadow: 0 30px 70px rgba(46, 14, 18, .35);
 }
@@ -376,7 +385,7 @@ img, svg { display: block; max-width: 100%; }
 .pe__wrap { width: min(100% - 32px, 560px); margin-inline: auto; }
 .pe__back {
   display: inline-block; margin: 8px 0 18px; padding: 9px 16px;
-  border-radius: 999px; background: var(--white); border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
   font-size: 12.5px; font-weight: 700; color: var(--maroon);
   transition: transform .2s var(--ease), background-color .25s;
 }
@@ -385,7 +394,7 @@ img, svg { display: block; max-width: 100%; }
 .pe__panel {
   position: relative; overflow: hidden;
   padding: 26px 22px 24px;
-  background: var(--white); border: 1px solid var(--line); border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
   box-shadow: var(--shadow);
 }
 .pe__panel::before {
@@ -415,7 +424,7 @@ img, svg { display: block; max-width: 100%; }
 @media (min-width: 1000px) { .pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pr-card {
   display: flex; flex-direction: column; gap: 12px; padding: 14px;
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 .pr-video iframe { width: 100%; height: 600px; border: 0; border-radius: 14px; background: var(--soft); }
@@ -448,7 +457,7 @@ img, svg { display: block; max-width: 100%; }
 .pr__search input {
   width: 100%; max-width: 420px; padding: 12px 18px;
   border: 1px solid var(--line); border-radius: 999px;
-  background: var(--white); color: var(--ink);
+  background: var(--surface); color: var(--ink);
   font: 500 14px "Plus Jakarta Sans", system-ui, sans-serif;
   box-shadow: var(--shadow);
 }
@@ -638,22 +647,305 @@ body {
 @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .card__price { justify-items: center; }
 .price--contact { justify-self: center; }
-.card[data-app="alight-motion"] {
+.card[data-app="yanzstore"] {
   background: radial-gradient(circle at 100% 0%, rgba(196, 75, 85, .24), transparent 55%), linear-gradient(165deg, #FFFFFF 0%, #FDE8EC 100%);
 }
-.card[data-app="wink"] {
+.card[data-app="elleshome"] {
   background: radial-gradient(circle at 100% 0%, rgba(255, 150, 80, .26), transparent 55%), linear-gradient(165deg, #FFFFFF 0%, #FFEDDC 100%);
 }
-.card[data-app="capcut"] {
+.card[data-app="cydzpedia"] {
   background: radial-gradient(circle at 100% 0%, rgba(140, 100, 225, .22), transparent 55%), linear-gradient(165deg, #FFFFFF 0%, #EFE7FC 100%);
 }
-.card[data-app="aplikasi-lainnya"] {
-  background: radial-gradient(circle at 100% 0%, rgba(50, 170, 140, .22), transparent 55%), linear-gradient(165deg, #FFFFFF 0%, #E3F5EE 100%);
-}
-.card[data-app="paid-edit"] {
-  background: radial-gradient(circle at 100% 0%, rgba(230, 175, 40, .26), transparent 55%), linear-gradient(165deg, #FFFFFF 0%, #FFF3D4 100%);
-}
 @media (prefers-reduced-motion: reduce) { .stars { display: none; } }
+
+/* ---------- Navbar atas: tombol garis tiga + menu lengkap ---------- */
+.nav__burger {
+  position: relative; z-index: 1; flex: none; width: 34px; height: 34px; margin-left: 2px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(139, 0, 0, .09); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: transform .2s var(--ease), background-color .25s;
+}
+.nav__burger:active { transform: scale(.9); }
+.nav__burger span {
+  position: absolute; left: 10px; right: 10px; height: 2px; border-radius: 2px; background: var(--maroon);
+  transition: transform .3s var(--ease), opacity .2s, top .3s var(--ease);
+}
+.nav__burger span:nth-child(1) { top: 11px; }
+.nav__burger span:nth-child(2) { top: 16px; }
+.nav__burger span:nth-child(3) { top: 21px; }
+.nav__burger[aria-expanded="true"] span:nth-child(1) { top: 16px; transform: rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded="true"] span:nth-child(3) { top: 16px; transform: rotate(-45deg); }
+@media (max-width: 479px) {
+  .nav__links-inner { gap: 0; }
+  .nav__links a { padding: 8px 8px; }
+}
+.nav-menu {
+  position: absolute; top: 60px; left: 0; right: 0; margin-inline: auto;
+  width: min(calc(100% - 24px), 300px); padding: 8px; pointer-events: auto;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .68));
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 16px 40px rgba(92, 16, 24, .2), 0 0 0 1px rgba(139, 0, 0, .06);
+}
+.nav-menu[hidden] { display: none; }
+.nav-menu ul { display: grid; gap: 2px; }
+.nav-menu a {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+  font-size: 13.5px; font-weight: 700; color: var(--maroon);
+  transition: background-color .25s, transform .2s var(--ease);
+}
+.nav-menu a .icon { width: 18px; height: 18px; color: var(--crimson); }
+.nav-menu a:active { transform: scale(.97); background: var(--tint); }
+@media (hover: hover) { .nav-menu a:hover { background: var(--tint); } }
+
+/* Saat di-scroll ke bawah, navbar tinggal logo: tombol garis tiga ikut menghilang */
+.nav__burger {
+  overflow: hidden;
+  transition: transform .35s var(--ease), width .5s var(--ease), margin .5s var(--ease), opacity .25s, background-color .25s;
+}
+.nav.is-collapsed .nav__burger { width: 0; margin-left: 0; opacity: 0; transform: scale(.4); pointer-events: none; }
+
+/* ---------- Navbar bawah ---------- */
+.bnav {
+  position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  transform: translateX(-50%); display: flex; gap: 4px; padding: 6px;
+  width: min(calc(100% - 24px), 360px); border-radius: 999px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .5));
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 8px 28px rgba(92, 16, 24, .16), 0 0 0 1px rgba(139, 0, 0, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(139, 0, 0, .05);
+}
+.bnav::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, .28) 100%);
+}
+.bnav__item {
+  position: relative; z-index: 1; flex: 1; display: grid; justify-items: center; gap: 2px;
+  padding: 8px 4px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; color: var(--ink-2);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s var(--ease), color .3s, box-shadow .3s, transform .2s var(--ease);
+}
+.bnav__item .icon { width: 20px; height: 20px; }
+.bnav__item:active { transform: scale(.94); }
+.bnav__item.is-active { background: var(--crimson); color: var(--white); box-shadow: 0 6px 14px rgba(139, 0, 0, .3); }
+.footer { padding-bottom: calc(40px + 88px + env(safe-area-inset-bottom, 0px)); }
+.toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- FAQ ---------- */
+.faq__list { display: grid; gap: 10px; max-width: 640px; margin-bottom: 22px; }
+.faq__item {
+  overflow: hidden; background: rgba(255, 255, 255, .86); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: var(--shadow);
+  transition: border-color .3s, box-shadow .3s;
+}
+.faq__item[open] { border-color: rgba(196, 75, 85, .45); box-shadow: var(--shadow-hover); }
+.faq__item summary {
+  position: relative; list-style: none; cursor: pointer; padding: 16px 52px 16px 16px;
+  font-size: 14px; font-weight: 800; color: var(--maroon); -webkit-tap-highlight-color: transparent;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+"; position: absolute; right: 14px; top: 50%; width: 28px; height: 28px; margin-top: -14px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--tint); color: var(--crimson); font-size: 18px; line-height: 1;
+  transition: background-color .25s, color .25s;
+}
+.faq__item[open] summary::after { content: "\2212"; background: var(--crimson); color: var(--white); }
+.faq__a { padding: 0 16px 16px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.faq__ask { max-width: 420px; padding: 14px 16px; font-size: 13px; }
+
+/* ---------- Halaman Preset gaya profil TikTok ---------- */
+.pf { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.pf__avatar {
+  flex: none; width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; background: var(--crimson); color: var(--white);
+  font-size: 36px; font-weight: 800; border: 3px solid var(--surface);
+  box-shadow: 0 10px 24px rgba(139, 0, 0, .25);
+}
+.pf__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pf__name { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--maroon); }
+.pf__sub { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+.pf__stats { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+.pf__stats b { font-size: 17px; font-weight: 800; color: var(--maroon); }
+.pf__actions { margin-top: 10px; }
+.pf__actions .btn { padding: 8px 16px; font-size: 12px; }
+
+.tt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+@media (min-width: 700px) { .tt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+@media (min-width: 1000px) { .tt-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tt-tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0;
+  border-radius: 12px; overflow: hidden; cursor: pointer; color: var(--white); text-align: left;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(196, 75, 85, .55), transparent 55%),
+    linear-gradient(160deg, var(--crimson), #1b0508);
+  box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent;
+  animation: prIn .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 50ms);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.tt-tile[hidden] { display: none; }
+.tt-tile:active { transform: scale(.96); }
+@media (hover: hover) { .tt-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); } }
+.tt-tile__img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .4s; }
+.tt-tile.has-thumb .tt-tile__img { opacity: 1; }
+.tt-tile__play {
+  position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .2); border: 1.5px solid rgba(255, 255, 255, .5);
+}
+.tt-tile__play .icon { width: 18px; height: 18px; margin-left: 2px; }
+.tt-tile.has-thumb .tt-tile__play { display: none; }
+.tt-tile__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 8px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0));
+  font-size: 11.5px; font-weight: 700; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tt-tile__new {
+  position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+  background: var(--crimson); font-size: 9px; font-weight: 800; letter-spacing: .08em;
+}
+
+/* Pop-up pilihan 5MB / XML tampil seperti lembar dari bawah */
+#pickModal { place-items: end center; padding: 0; }
+#pickModal .modal__panel {
+  width: min(100%, 480px); border-radius: 28px 28px 0 0;
+  padding: 20px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+#pickModal .modal__panel::before {
+  content: ""; display: block; width: 40px; height: 4px; margin: -6px auto 14px;
+  border-radius: 4px; background: rgba(139, 0, 0, .2);
+}
+
+/* ---------- Katalog 3 toko ---------- */
+.section__sub { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+.catalog { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.catalog .card { padding: 20px 18px 18px; }
+.catalog .card__title { font-size: 19px; }
+.catalog .card .btn { padding: 13px 10px; font-size: 12.5px; }
+.card__preview { font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+
+/* ---------- Halaman daftar aplikasi toko ---------- */
+.st { max-width: 720px; }
+.st-hero { display: flex; align-items: center; gap: 16px; margin: 6px 0 14px; }
+.st-hero__icon {
+  flex: none; width: 72px; height: 72px; border-radius: 22px; overflow: hidden;
+  display: grid; place-items: center; background: var(--tint); color: var(--crimson);
+  border: 1.5px dashed rgba(196, 75, 85, .55); box-shadow: 0 10px 20px rgba(139, 0, 0, .16);
+  animation: floatY 3.8s ease-in-out infinite;
+}
+.st-hero__icon .icon { width: 30px; height: 30px; }
+.st-hero__icon img { width: 100%; height: 100%; object-fit: cover; }
+.st-hero__icon.has-img { background: var(--surface); border: 1px solid var(--line); }
+.st-title { font-size: clamp(26px, 7vw, 34px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--maroon); }
+.st-domain { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); word-break: break-all; }
+.st-count {
+  display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--tint); color: var(--crimson); font-size: 11px; font-weight: 800; letter-spacing: .04em;
+}
+.st-intro { margin-bottom: 16px; font-size: 14px; color: var(--ink-2); }
+.st-order { max-width: 460px; margin: 0 0 20px; padding: 14px 16px; font-size: 13px; }
+.st-group { margin-bottom: 18px; }
+.st-group[hidden] { display: none; }
+.st-group__title {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--crimson);
+}
+.st-group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.st-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 600px) { .st-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.st-app {
+  display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  font-size: 13px; font-weight: 700; color: var(--maroon);
+  animation: prIn .45s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 25ms);
+}
+.st-app[hidden] { display: none; }
+.st-app::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson), var(--muted));
+}
+
+/* ---------- Tombol mode gelap ---------- */
+.header__actions { display: flex; align-items: center; gap: 8px; }
+.theme-btn {
+  flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--surface); color: var(--crimson); border: 1.5px solid var(--crimson);
+  -webkit-tap-highlight-color: transparent; transition: transform .2s var(--ease), background-color .25s;
+}
+.theme-btn:active { transform: scale(.9); }
+.theme-btn .icon { width: 18px; height: 18px; }
+.t-sun { display: none; }
+.nav-menu button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px;
+  border: 0; border-radius: 16px; background: transparent; text-align: left; cursor: pointer;
+  font: 700 13.5px "Plus Jakarta Sans", system-ui, sans-serif; color: var(--maroon);
+  transition: background-color .25s, transform .2s var(--ease);
+}
+.nav-menu button .icon { width: 18px; height: 18px; color: var(--crimson); }
+.nav-menu button:active { transform: scale(.97); background: var(--tint); }
+@media (hover: hover) { .nav-menu button:hover { background: var(--tint); } }
+.sw { position: relative; flex: none; width: 36px; height: 20px; margin-left: auto; border-radius: 999px; background: rgba(139, 0, 0, .2); transition: background-color .25s; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); }
+
+/* ---------- Tema gelap ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --crimson: #D63A4A; --maroon: #FFC9CF; --muted: #E5707C;
+  --surface: #1F1013; --soft: #190C0F; --tint: #3A161B;
+  --ink: #F6E9EB; --ink-2: #C7A7AC; --line: rgba(255, 160, 170, .14);
+  --shadow: 0 6px 22px rgba(0, 0, 0, .35); --shadow-hover: 0 16px 36px rgba(0, 0, 0, .5);
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(640px 440px at 100% 0%, rgba(214, 58, 74, .16), transparent 70%),
+    radial-gradient(560px 420px at 0% 40%, rgba(214, 58, 74, .08), transparent 70%),
+    radial-gradient(rgba(255, 170, 180, .07) 1.2px, transparent 1.5px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #120709 0%, #170A0D 60%, #1B0C10 100%);
+}
+html[data-theme="dark"] .t-moon { display: none; }
+html[data-theme="dark"] .t-sun { display: block; }
+html[data-theme="dark"] .sw { background: var(--crimson); }
+html[data-theme="dark"] .sw::after { transform: translateX(16px); }
+html[data-theme="dark"] .section--soft { background: rgba(255, 255, 255, .03); }
+html[data-theme="dark"] .footer { background: rgba(18, 7, 9, .72); }
+html[data-theme="dark"] .nav,
+html[data-theme="dark"] .bnav,
+html[data-theme="dark"] .nav-menu {
+  background: linear-gradient(135deg, rgba(52, 22, 28, .82), rgba(28, 12, 15, .62));
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .04), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+html[data-theme="dark"] .nav::before,
+html[data-theme="dark"] .bnav::before {
+  background: linear-gradient(115deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, .06) 100%);
+}
+html[data-theme="dark"] .nav__burger { background: rgba(255, 255, 255, .1); }
+@media (hover: hover) {
+  html[data-theme="dark"] .nav__links a:hover { background: rgba(255, 255, 255, .08); }
+  html[data-theme="dark"] .btn--primary:hover { background: #B52C3B; }
+}
+html[data-theme="dark"] .banner { background: linear-gradient(135deg, #A82233 0%, #4B0F17 100%); }
+html[data-theme="dark"] .toast { background: #2C1318; border: 1px solid rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .sk {
+  background: linear-gradient(90deg, #2A1519 0%, #3A1D22 50%, #2A1519 100%); background-size: 220% 100%;
+}
+html[data-theme="dark"] .pr__status:not(:empty) { background: rgba(255, 255, 255, .04); }
+html[data-theme="dark"] .faq__item { background: rgba(34, 16, 20, .86); }
+html[data-theme="dark"] .card[data-app="yanzstore"] {
+  background: radial-gradient(circle at 100% 0%, rgba(214, 58, 74, .32), transparent 55%), linear-gradient(165deg, #241014 0%, #33151B 100%);
+}
+html[data-theme="dark"] .card[data-app="elleshome"] {
+  background: radial-gradient(circle at 100% 0%, rgba(255, 150, 80, .26), transparent 55%), linear-gradient(165deg, #271510 0%, #3A1F14 100%);
+}
+html[data-theme="dark"] .card[data-app="cydzpedia"] {
+  background: radial-gradient(circle at 100% 0%, rgba(140, 100, 225, .30), transparent 55%), linear-gradient(165deg, #1D1428 0%, #2B1D40 100%);
+}
 
 /* ---------- Toast ---------- */
 .toast {
@@ -690,7 +982,7 @@ body {
 .sk-tabs { width: 190px; height: 42px; border-radius: 999px; margin: -6px 0 22px; }
 .sk-title--b { margin-top: 40px; width: 190px; }
 .sk-card, .sk-feature {
-  background: var(--white); border-radius: var(--radius); padding: 16px 14px 14px;
+  background: var(--surface); border-radius: var(--radius); padding: 16px 14px 14px;
   display: grid; gap: 10px; align-content: start;
 }
 .sk-card { min-height: 190px; }
@@ -724,6 +1016,10 @@ body {
     <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></g></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 12.3l2.3 2.3 4.7-4.8"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 019.8 4a8.3 8.3 0 1010.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 001 1h3v-6h4v6h3a1 1 0 001-1v-9"/></g></symbol>
+    <symbol id="i-faq" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.1"/><path d="M12 16.8v.01"/></g></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></g></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></g></symbol>
@@ -771,11 +1067,28 @@ body {
         <ul id="navLinksInner" class="nav__links-inner">
           <li><a href="#katalog" data-scroll="#katalog">App Premium</a></li>
           <li><a href="#preset">Preset</a></li>
-          <li><a href="#kenapa" data-scroll="#kenapa">Kenapa XveerStore?</a></li>
           <li><a href="#" data-link="admin">Tanyaveer!</a></li>
         </ul>
       </div>
+      <button id="navBurger" class="nav__burger" type="button" aria-label="Buka menu lengkap" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     </nav>
+    <div id="navMenu" class="nav-menu" hidden>
+      <ul>
+        <li><a href="#" data-scroll="body"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a></li>
+        <li><a href="#katalog" data-scroll="#katalog"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>App Premium</a></li>
+        <li><a href="#preset"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Kumpulan Preset</a></li>
+        <li><a href="#faq"><svg class="icon" aria-hidden="true"><use href="#i-faq"/></svg>FAQ</a></li>
+        <li><a href="#kenapa" data-scroll="#kenapa"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Kenapa XveerStore?</a></li>
+        <li><a href="#" data-link="admin"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Tanyaveer!</a></li>
+        <li><a href="#paid-edit"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Jasa Paid Edit</a></li>
+        <li><a href="#" data-link="channel"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Saluran WhatsApp</a></li>
+        <li><button type="button" data-theme-toggle aria-pressed="false">
+          <svg class="icon t-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon t-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          Mode Gelap<span class="sw" aria-hidden="true"></span>
+        </button></li>
+      </ul>
+    </div>
   </div>
 
   <!-- HALAMAN 1: Beranda / katalog -->
@@ -785,10 +1098,16 @@ body {
   <header class="header">
     <div class="container header__row">
       <a class="logo" href="#top" aria-label="XveerStore">XveerStore</a>
-      <a class="btn btn--primary cta" href="#" data-link="channel">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-        JOIN SALURAN WHATSAPP
-      </a>
+      <div class="header__actions">
+        <a class="btn btn--primary cta" href="#" data-link="channel">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          JOIN SALURAN WHATSAPP
+        </a>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Ganti mode gelap" aria-pressed="false">
+          <svg class="icon t-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon t-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
     </div>
 
   </header>
@@ -811,96 +1130,12 @@ body {
     <section id="katalog" class="section" aria-labelledby="katalog-title">
       <div class="container">
         <div class="section__head" data-reveal>
-          <h2 id="katalog-title" class="section__title">App Premium</h2>
-          <div class="tabs" role="group" aria-label="Filter versi produk">
-            <button class="tabs__btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
-            <button class="tabs__btn" type="button" data-filter="v1" aria-pressed="false">V1</button>
-            <button class="tabs__btn" type="button" data-filter="v2" aria-pressed="false">V2</button>
+          <div>
+            <h2 id="katalog-title" class="section__title">Pilih Toko Premium</h2>
+            <p class="section__sub">Ketuk toko untuk lihat aplikasi apa saja yang tersedia.</p>
           </div>
         </div>
-
-        <div id="productGroups">
-          <div class="group" data-group="v1">
-            <h3 class="group__title">Versi 1</h3>
-            <div class="grid">
-            <article class="card">
-              <div class="card__logo" data-logo="alight-motion" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></div>
-              <h4 class="card__title">Alight Motion Premium Murah V1</h4>
-              <div class="card__price">
-                <p class="price"><strong>Rp20.000</strong> <span>/ Tahun</span></p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="alight-motion-v1">ORDER SEKARANG</a>
-            </article>
-            <article class="card">
-              <div class="card__logo" data-logo="wink" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
-              <h4 class="card__title">Wink VIP Murah V1</h4>
-              <div class="card__price">
-                <p class="price price--contact">CONTACT ADMIN</p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="wink-vip-v1">ORDER SEKARANG</a>
-            </article>
-            <article class="card">
-              <div class="card__logo" data-logo="capcut" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
-              <h4 class="card__title">CapCut Pro Murah V1</h4>
-              <div class="card__price">
-                <p class="price price--contact">CONTACT ADMIN</p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="capcut-pro-v1">ORDER SEKARANG</a>
-            </article>
-            </div>
-          </div>
-          <div class="group" data-group="v2">
-            <h3 class="group__title">Versi 2</h3>
-            <div class="grid">
-            <article class="card">
-              <div class="card__logo" data-logo="alight-motion" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></div>
-              <h4 class="card__title">Alight Motion Premium Murah V2</h4>
-              <div class="card__price">
-                <p class="price"><strong>Rp10.000</strong> <span>/ Bulan</span></p>
-                <p class="price"><strong>Rp20.000</strong> <span>/ Tahun</span></p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="alight-motion-v2">ORDER SEKARANG</a>
-            </article>
-            <article class="card">
-              <div class="card__logo" data-logo="wink" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
-              <h4 class="card__title">Wink VIP Murah V2</h4>
-              <div class="card__price">
-                <p class="price price--contact">CONTACT ADMIN</p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="wink-vip-v2">ORDER SEKARANG</a>
-            </article>
-            <article class="card">
-              <div class="card__logo" data-logo="capcut" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
-              <h4 class="card__title">CapCut Pro Murah V2</h4>
-              <div class="card__price">
-                <p class="price price--contact">CONTACT ADMIN</p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="capcut-pro-v2">ORDER SEKARANG</a>
-            </article>
-            </div>
-          </div>
-          <div class="group" data-group="other">
-            <h3 class="group__title">Lainnya</h3>
-            <div class="grid">
-            <article class="card">
-              <div class="card__logo" data-logo="aplikasi-lainnya" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></div>
-              <h4 class="card__title">Aplikasi Premium Lainnya Murah</h4>
-              <div class="card__price">
-                <p class="price price--contact">CONTACT ADMIN</p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="aplikasi-lainnya">ORDER SEKARANG</a>
-            </article>
-            <article class="card">
-              <div class="card__logo" data-logo="paid-edit" aria-hidden="true"><svg class="icon"><use href="#i-film"/></svg></div>
-              <h4 class="card__title">Paid Edit Murah</h4>
-              <div class="card__price">
-                <p class="price"><span>Mulai</span> <strong>Rp10.000</strong></p>
-              </div>
-              <a class="btn btn--primary btn--block" href="#" data-order="paid-edit">ORDER SEKARANG</a>
-            </article>
-            </div>
-          </div>
-        </div>
+        <div id="catalog" class="catalog"></div>
       </div>
     </section>
 
@@ -972,21 +1207,20 @@ body {
   <div id="pagePreset" class="page" hidden>
     <section class="pr" aria-labelledby="pr-title">
       <div class="container">
-        <div class="pr-hero">
-          <span class="pr-hero__tag"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>KOLEKSI XVEERSTORE</span>
-          <h2 id="pr-title" class="pr-hero__title">Preset <span>Pilihan</span></h2>
-          <p class="pr-hero__sub">Tonton preview videonya, lalu ambil preset 5MB atau XML-nya.</p>
-          <div class="pr-hero__actions">
-            <a class="btn btn--primary" href="#feed"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>MODE VIDEO</a>
-            <a class="btn btn--ghost" href="#" data-scroll="#katalog">&larr; Katalog</a>
+        <div class="pf">
+          <div id="pfAvatar" class="pf__avatar"><span>X</span></div>
+          <div class="pf__info">
+            <h2 id="pr-title" class="pf__name">XveerStore</h2>
+            <p class="pf__sub">Kumpulan preset Alight Motion</p>
+            <div class="pf__stats"><span><b id="pfCount">0</b> Preset</span></div>
+            <div class="pf__actions"><a class="btn btn--ghost" href="#" data-scroll="#katalog">&larr; Katalog</a></div>
           </div>
         </div>
         <div class="pr__bar">
           <label class="pr__search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="prSearch" type="search" placeholder="Cari preset..." aria-label="Cari preset" autocomplete="off"></label>
-          <span id="prCount" class="pr__count" hidden></span>
         </div>
         <p id="prStatus" class="pr__status">Memuat preset...</p>
-        <div id="prGrid" class="pr-grid"></div>
+        <div id="prGrid" class="tt-grid"></div>
       </div>
     </section>
   </div>
@@ -1012,6 +1246,49 @@ body {
       <div id="feedList" class="feed__list"></div>
       <p id="feedStatus" class="feed__status"></p>
     </div>
+  </div>
+
+  <!-- HALAMAN 6: FAQ / tanya jawab (alamat: #faq) -->
+  <div id="pageFaq" class="page" hidden>
+    <section class="pr" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="pr-hero">
+          <span class="pr-hero__tag"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>BANTUAN</span>
+          <h2 id="faq-title" class="pr-hero__title">Tanya <span>Jawab</span></h2>
+          <p class="pr-hero__sub">Pertanyaan yang sering ditanyakan. Kalau belum ketemu jawabannya, tanya admin langsung.</p>
+        </div>
+        <div id="faqList" class="faq__list"></div>
+        <a class="btn btn--primary btn--block faq__ask" href="#" data-link="admin">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          TANYA ADMIN
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- HALAMAN 7: Daftar aplikasi sebuah toko (alamat: #toko-namatoko) -->
+  <div id="pageStore" class="page" hidden>
+    <section class="pr" aria-labelledby="stTitle">
+      <div class="container st">
+        <a class="pe__back" href="#" data-scroll="#katalog">&larr; Kembali ke katalog</a>
+        <div class="st-hero">
+          <div id="stIcon" class="st-hero__icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></div>
+          <div>
+            <h2 id="stTitle" class="st-title"></h2>
+            <p id="stDomain" class="st-domain"></p>
+            <span id="stCount" class="st-count"></span>
+          </div>
+        </div>
+        <p class="st-intro">Ini daftar aplikasi yang tersedia di toko ini. Kalau sudah ketemu yang kamu cari, lanjut order di web tokonya.</p>
+        <a class="btn btn--primary btn--block st-order" href="#"></a>
+        <div class="pr__bar">
+          <label class="pr__search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="stSearch" type="search" placeholder="Cari aplikasi..." aria-label="Cari aplikasi" autocomplete="off"></label>
+        </div>
+        <div id="stGroups"></div>
+        <p id="stEmpty" class="pr__status"></p>
+        <a class="btn btn--primary btn--block st-order" href="#"></a>
+      </div>
+    </section>
   </div>
 
   <!-- Footer -->
@@ -1083,11 +1360,18 @@ body {
     </div>
   </div>
 
+  <!-- Navbar bawah -->
+  <nav id="bottomNav" class="bnav" aria-label="Menu bawah">
+    <a class="bnav__item is-active" href="#" data-tab="home" data-scroll="body"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="bnav__item" href="#preset" data-tab="preset"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span>Preset</span></a>
+    <a class="bnav__item" href="#faq" data-tab="faq"><svg class="icon" aria-hidden="true"><use href="#i-faq"/></svg><span>FAQ</span></a>
+  </nav>
+
   <!-- Pop-up pilihan: 5MB atau XML -->
   <div id="pickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pickTitle" hidden>
     <div class="modal__overlay" data-close></div>
     <div class="modal__panel">
-      <h2 id="pickTitle" class="modal__title modal__title--sm">Ambil Preset</h2>
+      <h2 id="pickTitle" class="modal__title modal__title--sm">Gunakan Preset</h2>
       <p id="pickName" class="modal__sub"></p>
       <div id="pickLinks" class="modal__actions"></div>
       <div class="modal__actions" style="margin-top:10px">
@@ -1124,6 +1408,46 @@ const CONFIG = {
   supabaseUrl: "https://jqrlqivrqxhilywekzlg.supabase.co",
   supabaseAnonKey: "sb_publishable_NRY5l8vkcaDA7EPoutxD4Q_ZnteMAIU",
 
+  // Daftar toko di katalog. Tiap toko = satu kartu di halaman utama + satu halaman daftar aplikasi.
+  //   id     : nama pendek tanpa spasi (dipakai untuk alamat #toko-id)
+  //   url    : web tokonya, dibuka saat tombol order ditekan
+  //   groups : kelompok aplikasi. title boleh kosong "" kalau tidak perlu judul kelompok
+  stores: [
+    { id: "yanzstore", name: "YanzStore", url: "https://xveer.ampremm.com",
+      groups: [
+        { title: "", items: ["Alight Motion Premium", "CapCut", "Wink", "Canva", "Meitu", "YouTube Premium", "Viu"] }
+      ] },
+    { id: "elleshome", name: "Elle'sHome", url: "https://xverr.elleshome.com",
+      groups: [
+        { title: "", items: ["Alight Motion", "Apple Music", "AE Wink VIP", "Bstation", "Canva", "CapCut Pro", "ChatGPT",
+          "Disney Premium", "DramaBox", "Gemini", "GetContact", "HBO Max", "iQIYI", "Lightroom", "Amazon Prime", "Meitu",
+          "Loklok", "Netflix Premium", "Picsart", "Spotify", "Viu Premium", "WeTV", "YouTube Premium"] }
+      ] },
+    { id: "cydzpedia", name: "CydzPedia", url: "https://cydzpedia.web.id/xveerstore/reseller",
+      groups: [
+        { title: "Streaming", items: ["YouTube Premium", "YouTube Music", "Prime Video", "Vidio", "Loklok", "WeTV", "iQIYI",
+          "HBO Max", "Disney+", "DramaBox", "Melolo", "Youku", "Viu", "Netflix"] },
+        { title: "Musik", items: ["Spotify", "Apple Music"] },
+        { title: "Kreativitas", items: ["InShot", "Picsart", "Remini", "Meitu", "Polarr", "Alight Motion", "Wink", "CapCut",
+          "Canva", "Lightroom", "Grok AI", "Gemini", "Zoom", "ChatGPT"] },
+        { title: "Lainnya", items: ["Scribd", "Fizzo Novel"] }
+      ] }
+  ],
+
+  // Isi halaman FAQ. Tambah / ubah / hapus satu blok { q: "pertanyaan", a: "jawaban" }.
+  faq: [
+    { q: "Bagaimana cara order aplikasi premium?",
+      a: "Pilih salah satu toko di halaman utama, lihat daftar aplikasinya, lalu tekan tombol order untuk lanjut ke web toko tersebut." },
+    { q: "Apa bedanya YanzStore, Elle'sHome, dan CydzPedia?",
+      a: "Ketiganya toko yang berbeda dengan daftar aplikasi masing-masing. Buka daftarnya untuk melihat aplikasi yang kamu cari, atau tanya admin kalau bingung." },
+    { q: "Bagaimana cara ambil preset?",
+      a: "Buka menu Preset, tonton videonya, tekan AMBIL PRESET, lalu pilih 5MB (langsung ke Alight Motion) atau XML (Google Drive)." },
+    { q: "Videonya tidak muncul, kenapa?",
+      a: "Kadang TikTok membatasi tampilan video di web. Tekan tombol Tonton di TikTok untuk membukanya langsung di aplikasi TikTok." },
+    { q: "Mau tanya hal lain?",
+      a: "Tekan tombol TANYA ADMIN di bawah, kamu akan langsung masuk ke WhatsApp admin." }
+  ],
+
   // (Cadangan, dipakai hanya bila Supabase kosong) Daftar preset untuk halaman Preset. Satu blok { ... } = satu preset.
   //   tiktok : link video TikTok (vt.tiktok.com atau link panjang), videonya tampil di web
   //   alight : link Alight Motion, dibuka saat tombol "5MB" ditekan
@@ -1143,29 +1467,15 @@ const CONFIG = {
   // Pesan otomatis untuk menu "Tanyaveer!"
   askMessage: "Halo Minveer! Saya ingin bertanya mengenai produk XveerStore.",
 
-  // Logo aplikasi (satu logo dipakai V1 dan V2). Isi dengan path gambar,
-  // contoh: "img/alight.png". Kosong = tampil kotak placeholder.
+  // Logo tiap toko (path gambar, contoh "yanz.png"). Kosong = ikon placeholder.
   logos: {
-    "alight-motion": "alight.png",
-    "wink": "wink.png",
-    "capcut": "capcut.png",
-    "aplikasi-lainnya": "lainnya.png",
-    "paid-edit": "paidedit.png"
+    "yanzstore": "",
+    "elleshome": "",
+    "cydzpedia": ""
   },
 
-  // Link order per produk. Kosongkan ("") untuk memakai WhatsApp admin
-  // dengan pesan otomatis "Halo Minveer! Saya ingin order <nama produk>."
+  // Link order Paid Edit (WhatsApp), dipakai di halaman Paid Edit.
   orders: {
-    "alight-motion-v1": "https://xveer.ampremm.com",
-    "alight-motion-v2": "https://xverr.elleshome.com",
-    "wink-vip-v1": "https://wa.me/6285754788482?text=mau+order+wink+vip+xveer",
-    "wink-vip-v2": "https://xverr.elleshome.com",
-    "capcut-pro-v1": "https://xveer.ampremm.com",
-    "capcut-pro-v2": "https://xverr.elleshome.com",
-    "aplikasi-lainnya": "",
-    // Paid Edit: tombol di katalog membuka halaman 2 (penjelasan) di web yang sama
-    "paid-edit": "#paid-edit",
-    // Tombol order WhatsApp di halaman 2 Paid Edit
     "paid-edit-wa": "https://wa.me/6285286739124?text=bang+xverr+mau+order+paid+edit+dong"
   }
 };
@@ -1252,6 +1562,8 @@ const CONFIG = {
     const navSrc = (CONFIG.navLogo || "").trim();
     if (navSrc) loadImage(navSrc, (img) => { // gagal: huruf X dan ikon bubble tetap tampil
       $("#navLogo").replaceChildren(img);
+      const av = $("#pfAvatar"); // foto yang sama dipakai di profil halaman Preset
+      if (av) av.replaceChildren(img.cloneNode());
       const art = $("#welcome .modal__art"); // gambar yang sama dipakai di pop-up saluran
       if (art) {
         const avatar = img.cloneNode();
@@ -1334,6 +1646,7 @@ const CONFIG = {
     if (collapsed) return;
     collapsed = true;
     setNavState(false);
+    if (!navMenu.hidden) setMenu(false); // menu lengkap ikut menutup
     if (!animate) { navLinks.style.width = "0px"; navLinks.style.opacity = "0"; return; }
     gsap.killTweensOf(navLinks);
     gsap.to(navLinks, { opacity: 0, duration: .2, ease: "power1.out" });
@@ -1353,6 +1666,24 @@ const CONFIG = {
       onComplete: () => { navLinks.style.width = "auto"; }
     });
   }
+
+  /* ----- Menu garis tiga (daftar lengkap) ----- */
+  const burger = $("#navBurger");
+  const navMenu = $("#navMenu");
+  function setMenu(open) {
+    navMenu.hidden = !open;
+    burger.setAttribute("aria-expanded", String(open));
+    if (open && animate) {
+      gsap.fromTo(navMenu, { opacity: 0, y: -8, scale: .97 },
+        { opacity: 1, y: 0, scale: 1, duration: .25, ease: "power2.out", clearProps: "transform,opacity" });
+    }
+  }
+  burger.addEventListener("click", () => setMenu(navMenu.hidden));
+  navMenu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => {
+    if (!navMenu.hidden && !e.target.closest("#navMenu, #navBurger")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !navMenu.hidden) setMenu(false); });
 
   navLogo.addEventListener("click", () => {
     if (collapsed) expandNav();
@@ -1383,10 +1714,11 @@ const CONFIG = {
     if (lenis) lenis.stop();
     if (animate) {
       const corner = modal === chromeModal; // pop-up Chrome muncul dari kanan atas
+      const sheet = modal === pickModal;    // pilihan 5MB/XML naik dari bawah
       gsap.fromTo($(".modal__overlay", modal), { opacity: 0 }, { opacity: 1, duration: .3 });
       gsap.fromTo($(".modal__panel", modal),
-        { opacity: 0, scale: .9, y: corner ? -10 : 14, x: corner ? 10 : 0, transformOrigin: corner ? "top right" : "50% 50%" },
-        { opacity: 1, scale: 1, y: 0, x: 0, duration: .5, ease: "back.out(1.5)", clearProps: "transform" });
+        { opacity: 0, scale: sheet ? 1 : .9, y: corner ? -10 : (sheet ? 90 : 14), x: corner ? 10 : 0, transformOrigin: corner ? "top right" : "50% 50%" },
+        { opacity: 1, scale: 1, y: 0, x: 0, duration: sheet ? .4 : .5, ease: sheet ? "power3.out" : "back.out(1.5)", clearProps: "transform" });
     }
     $(".modal__actions .btn", modal)?.focus({ preventScroll: true });
   }
@@ -1427,28 +1759,6 @@ const CONFIG = {
       openModal(welcomeModal);
     }
   }
-
-  /* ----- Filter versi (Semua / V1 / V2) ----- */
-  const tabBtns = $$(".tabs__btn");
-  const groups = $$(".group");
-  function applyFilter(f) {
-    tabBtns.forEach((b) => {
-      const on = b.dataset.filter === f;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-    groups.forEach((g) => { g.hidden = !(f === "all" || g.dataset.group === f || g.dataset.group === "other"); });
-    const visible = $$(".group:not([hidden]) .card");
-    if (animate) {
-      gsap.killTweensOf(visible);
-      gsap.fromTo(visible, { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: .45, stagger: .06, ease: "power2.out", clearProps: "transform,opacity" });
-    }
-    if (hasST) ScrollTrigger.refresh();
-  }
-  tabBtns.forEach((b) => b.addEventListener("click", () => {
-    if (!b.classList.contains("is-active")) applyFilter(b.dataset.filter);
-  }));
 
   /* ----- Animasi masuk ----- */
   function prepareScrollAnimations() {
@@ -1498,32 +1808,41 @@ const CONFIG = {
     return e;
   }
 
-  // Ambil ID video: dari link panjang langsung, dari link pendek (vt.tiktok.com) lewat oEmbed TikTok.
-  const idCache = {};
-  async function getTikTokId(url) {
-    const m = url.match(/\/video\/(\d+)/);
-    if (m) return m[1];
-    if (url in idCache) return idCache[url];
-    let id = null;
-    // Cara 1: fungsi "resolve-tiktok" di Supabase (membaca link pendek dari sisi server).
+  // Info video TikTok: id video dan gambar sampul. Dicoba lewat fungsi Supabase, lalu oEmbed (langsung / proxy).
+  const infoCache = {};
+  function getTikTokInfo(url) {
+    if (!infoCache[url]) infoCache[url] = loadTikTokInfo(url);
+    return infoCache[url];
+  }
+  async function getTikTokId(url) { return (await getTikTokInfo(url)).id; }
+
+  async function loadTikTokInfo(url) {
+    const info = { id: (url.match(/\/video\/(\d+)/) || [])[1] || null, thumb: null };
+    const take = (o) => {
+      if (!o) return;
+      if (!info.id && o.id) info.id = String(o.id);
+      if (!info.thumb && o.thumb) info.thumb = String(o.thumb);
+    };
+    const done = () => info.id && info.thumb;
+    const save = () => { try { sessionStorage.setItem("tt:" + url, JSON.stringify(info)); } catch (e) { /* abaikan */ } return info; };
+    try { take(JSON.parse(sessionStorage.getItem("tt:" + url) || "null")); } catch (e) { /* abaikan */ }
+    if (done()) return info;
     if (sb) {
       try {
         const { data } = await sb.functions.invoke("resolve-tiktok", { body: { url } });
-        if (data && data.id) { idCache[url] = String(data.id); return idCache[url]; }
+        take(data);
       } catch (e) { /* fungsi belum dibuat: lanjut cara lain */ }
+      if (done()) return save();
     }
     const direct = "https://www.tiktok.com/oembed?url=" + encodeURIComponent(url);
-    // Coba langsung dulu. Kalau diblokir browser, coba lewat perantara (proxy) publik.
     for (const endpoint of [direct, "https://api.allorigins.win/raw?url=" + encodeURIComponent(direct)]) {
       try {
-        const r = await fetch(endpoint);
-        const j = await r.json();
-        const m2 = /data-video-id="(\d+)"/.exec(j.html || "");
-        if (m2) { id = m2[1]; break; }
+        const j = await (await fetch(endpoint)).json();
+        take({ id: (/data-video-id="(\d+)"/.exec(j.html || "") || [])[1], thumb: j.thumbnail_url });
       } catch (e) { /* coba cara berikutnya */ }
+      if (done()) break;
     }
-    idCache[url] = id;
-    return id;
+    return save();
   }
 
   function linkBtn(text, href, cls) {
@@ -1539,30 +1858,28 @@ const CONFIG = {
     return a;
   }
 
-  function presetCard(p) {
-    const card = mk("article", "pr-card");
-    card.dataset.title = (p.title || "").toLowerCase();
+  function presetTile(p, i) {
+    const t = mk("button", "tt-tile");
+    t.type = "button";
+    t.dataset.title = (p.title || "").toLowerCase();
+    t.style.setProperty("--i", Math.min(i, 12));
+    t.setAttribute("aria-label", p.title ? "Buka " + p.title : "Buka video preset");
+    const img = mk("div", "tt-tile__img");
+    const play = mk("span", "tt-tile__play");
+    play.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>';
+    t.append(img, play);
+    if (i === 0) t.append(mk("span", "tt-tile__new", "TERBARU"));
+    t.append(mk("span", "tt-tile__cap", p.title || "Preset"));
     const tt = (p.tiktok || "").trim();
     if (tt) {
-      const box = mk("div", "pr-video");
-      card.append(box);
-      (p.tiktok_id ? Promise.resolve(p.tiktok_id) : getTikTokId(tt)).then((id) => {
-        if (id) {
-          const f = document.createElement("iframe");
-          f.src = "https://www.tiktok.com/embed/v2/" + id;
-          f.loading = "lazy";
-          f.allow = "encrypted-media; fullscreen";
-          f.allowFullscreen = true;
-          f.title = p.title || "Video TikTok";
-          box.append(f);
-        } else {
-          box.replaceWith(watchTile(tt));
-        }
+      getTikTokInfo(tt).then((info) => {
+        if (!info.thumb) return;
+        img.style.backgroundImage = 'url("' + info.thumb.replace(/"/g, "%22") + '")';
+        t.classList.add("has-thumb");
       });
     }
-    if (p.title) card.append(mk("h3", "pr-card__title", p.title));
-    if ((p.alight || "").trim() || (p.xml || "").trim()) card.append(pickButton(p));
-    return card;
+    t.addEventListener("click", () => openFeedAt(i));
+    return t;
   }
 
   const sb = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase)
@@ -1570,7 +1887,7 @@ const CONFIG = {
 
   function pickButton(p) {
     const b = mk("button", "btn btn--primary btn--block");
-    b.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>AMBIL PRESET';
+    b.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>GUNAKAN PRESET';
     b.type = "button";
     b.addEventListener("click", () => openPick(p));
     return b;
@@ -1595,7 +1912,7 @@ const CONFIG = {
 
   function filterPresets() {
     const q = ($("#prSearch").value || "").trim().toLowerCase();
-    const cards = $$("#prGrid .pr-card");
+    const cards = $$("#prGrid .tt-tile");
     let shown = 0;
     cards.forEach((c) => {
       const ok = !q || (c.dataset.title || "").includes(q);
@@ -1603,9 +1920,7 @@ const CONFIG = {
       if (ok) shown++;
     });
     $("#prStatus").textContent = !cards.length ? "Belum ada preset." : (shown ? "" : "Preset tidak ditemukan.");
-    const cnt = $("#prCount");
-    cnt.hidden = !cards.length;
-    cnt.textContent = shown + " preset";
+    $("#pfCount").textContent = cards.length;
   }
   $("#prSearch").addEventListener("input", filterPresets);
 
@@ -1616,16 +1931,17 @@ const CONFIG = {
     status.textContent = "Memuat preset...";
     const list = await fetchPresets();
     if (!list) { status.textContent = "Gagal memuat preset."; return; }
-    list.forEach((p, i) => {
-      const c = presetCard(p);
-      c.style.setProperty("--i", Math.min(i, 8)); // kartu muncul bergantian
-      if (i === 0) c.querySelector(".pr-card__title")?.prepend(mk("span", "pr-badge", "TERBARU"));
-      grid.append(c);
-    });
+    list.forEach((p, i) => grid.append(presetTile(p, i)));
     filterPresets();
   }
 
   /* ----- Feed video gaya For You: satu video per layar, geser ke bawah ----- */
+  let feedStart = 0;
+  function openFeedAt(i) {
+    feedStart = i;
+    if (location.hash === "#feed") loadFeed(); else location.hash = "feed";
+  }
+
   function feedItem(p, io) {
     const item = mk("section", "feed__item");
     const box = mk("div", "feed__video");
@@ -1667,6 +1983,8 @@ const CONFIG = {
       });
     }, { root: list, rootMargin: "100% 0px" });
     items.forEach((p) => list.append(feedItem(p, io)));
+    list.scrollTop = feedStart * list.clientHeight; // mulai dari video yang diketuk
+    feedStart = 0;
   }
 
   /* ----- Halaman admin (#admin): login lalu tambah / hapus preset ----- */
@@ -1754,13 +2072,18 @@ const CONFIG = {
   const pagePreset = $("#pagePreset");
   const pageAdmin = $("#pageAdmin");
   const pageFeed = $("#pageFeed");
+  const pageFaq = $("#pageFaq");
+  const pageStore = $("#pageStore");
   const TITLE_HOME = document.title;
-  const PAGES = { "home": pageHome, "paid-edit": pagePaid, "preset": pagePreset, "admin": pageAdmin, "feed": pageFeed };
-  const TITLES = { "paid-edit": "Paid Edit Murah | XveerStore", "preset": "Preset | XveerStore", "admin": "Admin | XveerStore", "feed": "Preset | XveerStore" };
+  const PAGES = { "home": pageHome, "paid-edit": pagePaid, "preset": pagePreset, "admin": pageAdmin, "feed": pageFeed, "faq": pageFaq, "store": pageStore };
+  const TITLES = { "paid-edit": "Paid Edit Murah | XveerStore", "preset": "Preset | XveerStore", "admin": "Admin | XveerStore", "feed": "Preset | XveerStore", "faq": "FAQ | XveerStore", "store": "Toko | XveerStore" };
 
-  function showPage(name) {
+  function showPage(name, arg) {
     Object.keys(PAGES).forEach((k) => { PAGES[k].hidden = k !== name; });
     document.title = TITLES[name] || TITLE_HOME;
+    const tab = { "home": "home", "paid-edit": "home", "preset": "preset", "feed": "preset", "faq": "faq", "store": "home" }[name] || "";
+    $$(".bnav__item").forEach((a) => a.classList.toggle("is-active", a.dataset.tab === tab));
+    if (!navMenu.hidden) setMenu(false);
     window.scrollTo(0, 0);
     if (lenis) lenis.scrollTo(0, { immediate: true });
     expandNav();
@@ -1775,6 +2098,7 @@ const CONFIG = {
     if (name === "preset") loadPresets();
     if (name === "admin") renderAdmin();
     if (name === "feed") loadFeed();
+    if (name === "store") renderStore(arg);
     const locked = name === "feed"; // feed memenuhi layar: kunci scroll halaman di belakangnya
     document.documentElement.classList.toggle("modal-open", locked);
     if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
@@ -1783,9 +2107,129 @@ const CONFIG = {
 
   function route() {
     const h = location.hash.slice(1);
-    showPage(["paid-edit", "preset", "admin", "feed"].includes(h) ? h : "home");
+    if (h.startsWith("toko-") && (CONFIG.stores || []).some((x) => "toko-" + x.id === h)) {
+      showPage("store", h.slice(5));
+      return;
+    }
+    showPage(["paid-edit", "preset", "admin", "feed", "faq"].includes(h) ? h : "home");
   }
   window.addEventListener("hashchange", route);
+
+  function renderFaq() {
+    const box = $("#faqList");
+    if (!box) return;
+    (CONFIG.faq || []).forEach((f) => {
+      const d = mk("details", "faq__item");
+      d.append(mk("summary", "", f.q));
+      d.append(mk("p", "faq__a", f.a));
+      box.append(d);
+    });
+    // hanya satu jawaban yang terbuka
+    box.addEventListener("toggle", (e) => {
+      if (!e.target.open) return;
+      $$("details", box).forEach((x) => { if (x !== e.target) x.open = false; });
+    }, true);
+  }
+
+  /* ----- Mode gelap ----- */
+  const THEME_KEY = "xveerstore_theme";
+  const rootEl = document.documentElement;
+  const metaTheme = $('meta[name="theme-color"]');
+  function applyTheme(mode) {
+    const dark = mode === "dark";
+    if (dark) rootEl.setAttribute("data-theme", "dark"); else rootEl.removeAttribute("data-theme");
+    if (metaTheme) metaTheme.setAttribute("content", dark ? "#120709" : "#FFFFFF");
+    $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(dark)));
+  }
+  function toggleTheme() {
+    const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* abaikan */ }
+  }
+  $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", toggleTheme));
+  applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+  /* ----- Katalog 3 toko + halaman daftar aplikasi ----- */
+  const storeAppCount = (st) => (st.groups || []).reduce((n, g) => n + g.items.length, 0);
+  const storeHost = (st) => st.url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+
+  function renderCatalog() {
+    const box = $("#catalog");
+    if (!box) return;
+    (CONFIG.stores || []).forEach((st) => {
+      const card = mk("article", "card");
+      const logo = mk("div", "card__logo");
+      logo.dataset.logo = st.id;
+      logo.setAttribute("aria-hidden", "true");
+      logo.innerHTML = '<svg class="icon"><use href="#i-grid"/></svg>';
+      card.append(logo, mk("h4", "card__title", st.name));
+      const info = mk("div", "card__price");
+      const apps = (st.groups || []).flatMap((g) => g.items);
+      const rest = apps.length - 4;
+      info.append(
+        mk("p", "price", storeHost(st)),
+        mk("p", "price price--contact", apps.length + " APLIKASI"),
+        mk("p", "card__preview", apps.slice(0, 4).join(" · ") + (rest > 0 ? " +" + rest + " lainnya" : ""))
+      );
+      const btn = mk("a", "btn btn--primary btn--block", "LIHAT APLIKASI");
+      btn.href = "#toko-" + st.id;
+      card.append(info, btn);
+      box.append(card);
+    });
+  }
+
+  function filterStore() {
+    const q = ($("#stSearch").value || "").trim().toLowerCase();
+    let shown = 0;
+    $$("#stGroups .st-group").forEach((g) => {
+      let any = 0;
+      $$(".st-app", g).forEach((li) => {
+        const ok = !q || li.dataset.name.includes(q);
+        li.hidden = !ok;
+        if (ok) any++;
+      });
+      g.hidden = !any;
+      shown += any;
+    });
+    $("#stEmpty").textContent = shown ? "" : "Aplikasi tidak ditemukan.";
+  }
+  $("#stSearch").addEventListener("input", filterStore);
+
+  function renderStore(id) {
+    const st = (CONFIG.stores || []).find((x) => x.id === id);
+    if (!st) return;
+    document.title = st.name + " | XveerStore";
+    $("#stTitle").textContent = st.name;
+    $("#stDomain").textContent = storeHost(st);
+    $("#stCount").textContent = storeAppCount(st) + " aplikasi tersedia";
+    $$(".st-order").forEach((a) => {
+      a.textContent = "ORDER DI " + st.name.toUpperCase();
+      a.href = st.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    });
+    const icon = $("#stIcon");
+    icon.className = "st-hero__icon";
+    icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>';
+    const logoSrc = ((CONFIG.logos || {})[st.id] || "").trim();
+    if (logoSrc) loadImage(logoSrc, (img) => { icon.classList.add("has-img"); icon.replaceChildren(img); });
+    const box = $("#stGroups");
+    box.replaceChildren();
+    let n = 0;
+    (st.groups || []).forEach((g) => {
+      const wrap = mk("section", "st-group");
+      if (g.title) wrap.append(mk("h3", "st-group__title", g.title));
+      const ul = mk("ul", "st-list");
+      g.items.forEach((name) => {
+        const li = mk("li", "st-app", name);
+        li.dataset.name = name.toLowerCase();
+        li.style.setProperty("--i", Math.min(n++, 30));
+        ul.append(li);
+      });
+      wrap.append(ul);
+      box.append(wrap);
+    });
+    $("#stSearch").value = "";
+    filterStore();
+        }
 
   /* ----- Hiasan: bintang naik, kilatan kartu, ikon mengambang ----- */
   function decorate() {
@@ -1821,8 +2265,10 @@ const CONFIG = {
 
   /* ----- Start ----- */
   function start() {
+    renderCatalog();
     wireLinks();
     decorate();
+    renderFaq();
     route();
     renderLogos();
     setNavState(true);
