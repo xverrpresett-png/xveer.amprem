@@ -947,6 +947,135 @@ html[data-theme="dark"] .card[data-app="cydzpedia"] {
   background: radial-gradient(circle at 100% 0%, rgba(140, 100, 225, .30), transparent 55%), linear-gradient(165deg, #1D1428 0%, #2B1D40 100%);
 }
 
+/* ---------- Pemutar feed gaya TikTok (layar penuh, ketuk untuk jeda) ---------- */
+.feed__item { padding: 0; background: #000; overflow: hidden; }
+.feed__video { position: absolute; inset: 0; width: auto; height: auto; max-height: none; display: block; }
+.feed__video iframe { width: 100%; height: 100%; border: 0; border-radius: 0; background: #000; pointer-events: none; }
+.feed__close { z-index: 6; }
+.feed__tap { position: absolute; inset: 0; z-index: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.feed__pause {
+  position: absolute; top: 50%; left: 50%; z-index: 2; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  display: grid; place-items: center; color: var(--white); pointer-events: none;
+  opacity: 0; transform: scale(.7); transition: opacity .2s, transform .25s var(--ease);
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .55));
+}
+.feed__pause .icon { width: 84px; height: 84px; opacity: .92; }
+.feed__item.is-paused .feed__pause { opacity: 1; transform: scale(1); }
+.feed__sound {
+  position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 4;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: rgba(255, 255, 255, .16); color: var(--white);
+  -webkit-tap-highlight-color: transparent;
+}
+.feed__sound .icon { width: 20px; height: 20px; }
+.feed__sound.is-muted .t-vol { display: none; }
+.feed__sound:not(.is-muted) .t-mute { display: none; }
+.feed__side {
+  position: absolute; right: 10px; bottom: 190px; z-index: 3; pointer-events: none;
+  display: grid; justify-items: center; gap: 16px; color: var(--white);
+}
+.feed__avatar {
+  width: 46px; height: 46px; border-radius: 50%; overflow: hidden; border: 2px solid var(--white);
+  display: grid; place-items: center; background: var(--crimson); font-weight: 800;
+}
+.feed__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.feed__stat { display: grid; justify-items: center; gap: 3px; font-size: 12px; font-weight: 700; text-shadow: 0 1px 6px rgba(0, 0, 0, .65); }
+.feed__stat .icon { width: 34px; height: 34px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .5)); }
+.feed__stat--like .icon { color: #FE2C55; }
+.feed__stat--save .icon { color: #FFC93C; }
+.feed__info { z-index: 3; justify-items: stretch; pointer-events: none; padding: 32px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.feed__info .btn { pointer-events: auto; width: 100%; max-width: none; }
+.feed__title { text-align: left; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.feed__meta { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.feed__meta span { display: inline-flex; align-items: center; gap: 6px; }
+.feed__meta .icon { width: 15px; height: 15px; }
+.ad-hint { font-size: 12px; color: var(--ink-2); }
+.ad-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+/* ---------- Katalog toko: kartu horizontal, latar blur dari logo ---------- */
+.cat { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .cat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.cat-card {
+  position: relative; overflow: hidden; isolation: isolate; cursor: pointer;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 12px; align-items: center;
+  padding: 14px; border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .8), rgba(255, 244, 236, .62));
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 10px 28px rgba(92, 16, 24, .13), inset 0 1px 0 rgba(255, 255, 255, .9);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.cat-card::before { /* logo toko diperbesar dan diblur, memenuhi kartu */
+  content: ""; position: absolute; inset: -40%; z-index: -1;
+  background-image: var(--bg-logo, none); background-size: cover; background-position: center;
+  filter: blur(30px) saturate(1.6); opacity: .5; transform: scale(1.2);
+  transition: transform .8s var(--ease), opacity .4s;
+}
+.cat-card:not(.has-bg)::before { /* kalau logo belum ada: kabut merah */
+  inset: -20%; opacity: .85; filter: blur(22px); transform: none;
+  background-image:
+    radial-gradient(circle at 14% 30%, rgba(214, 58, 74, .5), transparent 55%),
+    radial-gradient(circle at 88% 72%, rgba(139, 0, 0, .38), transparent 55%);
+}
+.cat-card::after { /* lapisan tipis krem/putih supaya teks tetap terbaca */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 249, 243, .58), rgba(255, 255, 255, .22));
+}
+.cat-card:active { transform: scale(.985); }
+@media (hover: hover) {
+  .cat-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(139, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .9); }
+  .cat-card:hover::before { transform: scale(1.32); opacity: .62; }
+}
+.cat-logo {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: clamp(84px, 26vw, 104px); aspect-ratio: 1; border-radius: 26px;
+  background: linear-gradient(145deg, #E0102B, #8B0000 80%); color: var(--white);
+  border: 3px solid rgba(255, 255, 255, .78); font-size: 40px; font-weight: 800;
+  box-shadow: 0 12px 26px rgba(139, 0, 0, .35);
+  animation: floatY 3.8s ease-in-out infinite; animation-delay: var(--fd, 0s);
+}
+.cat-logo.has-img { background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .85); }
+.cat-logo img { width: 100%; height: 100%; object-fit: contain; }
+.cat-info { display: grid; gap: 5px; min-width: 0; justify-items: start; }
+.cat-name { font-size: 20px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--maroon); }
+.cat-domain { display: flex; align-items: center; gap: 6px; max-width: 100%; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.cat-domain .icon { width: 14px; height: 14px; flex: none; }
+.cat-domain span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-chip { padding: 4px 10px; border-radius: 999px; background: rgba(196, 75, 85, .17); color: var(--crimson); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.cat-apps { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.cat-app, .cat-more {
+  flex: none; display: grid; place-items: center; overflow: hidden;
+  width: 31px; height: 31px; border-radius: 10px;
+  background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 3px 8px rgba(92, 16, 24, .12);
+  font-size: 12px; font-weight: 800; color: var(--maroon);
+}
+.cat-app img { width: 100%; height: 100%; object-fit: cover; }
+.cat-app.has-img { background: transparent; border-color: rgba(255, 255, 255, .6); }
+.cat-more { width: auto; min-width: 34px; padding: 0 8px; background: rgba(196, 75, 85, .17); color: var(--crimson); box-shadow: none; border-color: transparent; }
+@media (min-width: 480px) { .cat-app, .cat-more { width: 34px; height: 34px; } .cat-more { width: auto; } }
+.cat-card .btn { grid-column: 1 / -1; padding: 13px 14px; font-size: 13.5px; letter-spacing: 0; }
+.cat-card .btn .icon { width: 18px; height: 18px; }
+@media (hover: hover) { .cat-card .btn:hover .icon { transform: translateX(3px); } }
+
+html[data-theme="dark"] .cat-card {
+  background: linear-gradient(135deg, rgba(52, 14, 20, .9), rgba(12, 5, 7, .84));
+  border-color: rgba(255, 255, 255, .1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+html[data-theme="dark"] .cat-card::before { opacity: .62; filter: blur(28px) saturate(1.5) brightness(.85); }
+html[data-theme="dark"] .cat-card:not(.has-bg)::before {
+  background-image:
+    radial-gradient(circle at 14% 30%, rgba(214, 58, 74, .5), transparent 55%),
+    radial-gradient(circle at 88% 72%, rgba(120, 0, 20, .5), transparent 55%);
+}
+html[data-theme="dark"] .cat-card::after { background: linear-gradient(120deg, rgba(10, 4, 6, .6), rgba(60, 10, 18, .2)); }
+html[data-theme="dark"] .cat-logo.has-img { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); }
+html[data-theme="dark"] .cat-app { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .16); box-shadow: none; }
+html[data-theme="dark"] .cat-app.has-img { background: transparent; }
+html[data-theme="dark"] .cat-more, html[data-theme="dark"] .cat-chip { background: rgba(214, 58, 74, .25); color: #FFB3BB; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 95;
@@ -1016,6 +1145,14 @@ html[data-theme="dark"] .card[data-app="cydzpedia"] {
     <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></g></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 12.3l2.3 2.3 4.7-4.8"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5 3 3.9 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.2-8.5 7.2 0 2.2 1.1 4.1 2.9 5.4L5.5 21l4.2-2.4c.7.1 1.5.2 2.3.2 4.7 0 8.5-3.2 8.5-7.2S16.7 3.5 12 3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4.5L5 21V4a1 1 0 011-1z" fill="currentColor"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4.2c-5 0-8.3 1.6-10.5 5.2.5-6 3.7-10.4 10.5-11V4z" fill="currentColor"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 019.8 4a8.3 8.3 0 1010.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 001 1h3v-6h4v6h3a1 1 0 001-1v-9"/></g></symbol>
@@ -1135,7 +1272,7 @@ html[data-theme="dark"] .card[data-app="cydzpedia"] {
             <p class="section__sub">Ketuk toko untuk lihat aplikasi apa saja yang tersedia.</p>
           </div>
         </div>
-        <div id="catalog" class="catalog"></div>
+        <div id="catalog" class="cat"></div>
       </div>
     </section>
 
@@ -1467,12 +1604,22 @@ const CONFIG = {
   // Pesan otomatis untuk menu "Tanyaveer!"
   askMessage: "Halo Minveer! Saya ingin bertanya mengenai produk XveerStore.",
 
-  // Logo tiap toko (path gambar, contoh "yanz.png"). Kosong = ikon placeholder.
+  // Logo tiap toko (taruh file gambarnya di folder yang sama dengan index.html).
+  // Dipakai untuk logo besar di kartu DAN untuk latar blur kartu. Belum ada file = tampil huruf awal toko.
   logos: {
-    "yanzstore": "",
-    "elleshome": "",
-    "cydzpedia": ""
+    "yanzstore": "yanzstore.png",
+    "elleshome": "elleshome.png",
+    "cydzpedia": "cydzpedia.png"
   },
+
+  // Logo aplikasi untuk preview di kartu. Nama file ditebak otomatis dari nama aplikasi
+  // (contoh: "Canva" -> canva.png, "Apple Music" -> apple-music.png, "YouTube Premium" -> youtube.png).
+  // Kalau nama file kamu beda, tulis di sini: "Nama Aplikasi": "namafile.png"
+  appLogos: {
+    "Alight Motion": "alight.png",
+    "Alight Motion Premium": "alight.png"
+  },
+
 
   // Link order Paid Edit (WhatsApp), dipakai di halaman Paid Edit.
   orders: {
@@ -1543,9 +1690,9 @@ const CONFIG = {
 
   /* ----- Logo aplikasi ----- */
   // Coba nama file persis dulu, lalu ekstensi lain (png, jpg, jpeg, webp) bila gagal.
-  function loadImage(src, onOk) {
+  function loadImage(src, onOk, extList) {
     const base = src.replace(/\.[a-z0-9]+$/i, "");
-    const exts = ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
+    const exts = extList || ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
     const tries = [src, ...exts.map((e) => `${base}.${e}`)].filter((v, i, a) => a.indexOf(v) === i);
     (function next(i) {
       if (i >= tries.length) return; // semua gagal: placeholder tetap tampil
@@ -1558,10 +1705,12 @@ const CONFIG = {
     })(0);
   }
 
+  let navLogoImg = null; // foto logo, dipakai juga di feed
   function renderLogos() {
     const navSrc = (CONFIG.navLogo || "").trim();
     if (navSrc) loadImage(navSrc, (img) => { // gagal: huruf X dan ikon bubble tetap tampil
       $("#navLogo").replaceChildren(img);
+      navLogoImg = img.cloneNode();
       const av = $("#pfAvatar"); // foto yang sama dipakai di profil halaman Preset
       if (av) av.replaceChildren(img.cloneNode());
       const art = $("#welcome .modal__art"); // gambar yang sama dipakai di pop-up saluran
@@ -1741,7 +1890,7 @@ const CONFIG = {
     } else done();
   }
 
-  [chromeModal, welcomeModal, pickModal].forEach((m) =>
+    [chromeModal, welcomeModal, pickModal].forEach((m) =>
     m.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(m); })
   );
   document.addEventListener("keydown", (e) => {
@@ -1772,7 +1921,7 @@ const CONFIG = {
       });
     });
 
-    [".card", ".feature"].forEach((sel) => {
+    [".card", ".cat-card", ".feature"].forEach((sel) => {
       gsap.set(sel, { opacity: 0, y: 28 });
       ScrollTrigger.batch(sel, {
         start: "top 92%", once: true,
@@ -1893,7 +2042,7 @@ const CONFIG = {
     return b;
   }
 
-  function openPick(p) {
+    function openPick(p) {
     $("#pickName").textContent = p.title || "";
     const box = $("#pickLinks");
     box.replaceChildren();
@@ -1907,7 +2056,8 @@ const CONFIG = {
     if (!sb) return Array.isArray(CONFIG.presets) ? CONFIG.presets : [];
     const { data, error } = await sb.from("presets").select("*").order("created_at", { ascending: false });
     if (error) return null;
-    return data.map((r) => ({ title: r.title, tiktok: r.tiktok_url, tiktok_id: r.tiktok_id, alight: r.alight_url, xml: r.xml_url }));
+    return data.map((r) => ({ title: r.title, tiktok: r.tiktok_url, tiktok_id: r.tiktok_id, alight: r.alight_url, xml: r.xml_url,
+      views: r.views, likes: r.likes, comments: r.comments, saves: r.saves, shares: r.shares }));
   }
 
   function filterPresets() {
@@ -1942,6 +2092,124 @@ const CONFIG = {
     if (location.hash === "#feed") loadFeed(); else location.hash = "feed";
   }
 
+  const fmtNum = (v) => {
+    const n = Number(v);
+    if (!isFinite(n)) return "";
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+    return String(n);
+  };
+  const hasNum = (v) => v !== null && v !== undefined && v !== "" && isFinite(Number(v));
+
+  // Pemutar resmi TikTok (player/v1): bisa diputar, dijeda, dan dibisukan lewat postMessage.
+  const playerByWin = new Map();
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!d || typeof d !== "object" || !d["x-tiktok-player"]) return;
+    const c = playerByWin.get(e.source);
+    if (c) c.onMessage(d);
+  });
+
+  function makePlayer(item, box, id) {
+    let frame = null, everPlayed = false, muted = true, timer = null;
+    const tap = mk("div", "feed__tap");
+    const pauseIco = mk("span", "feed__pause");
+    pauseIco.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>';
+    const snd = mk("button", "feed__sound is-muted");
+    snd.type = "button";
+    snd.setAttribute("aria-label", "Nyalakan atau matikan suara");
+    snd.innerHTML = '<svg class="icon t-vol" aria-hidden="true"><use href="#i-vol"/></svg><svg class="icon t-mute" aria-hidden="true"><use href="#i-mute"/></svg>';
+    item.append(tap, pauseIco, snd);
+
+    const src = "https://www.tiktok.com/player/v1/" + id +
+      "?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0" +
+      "&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0";
+    const post = (type, value) => {
+      if (frame && frame.contentWindow) frame.contentWindow.postMessage({ "x-tiktok-player": true, type, value }, "*");
+    };
+    const setPaused = (v) => item.classList.toggle("is-paused", v);
+    const setMuted = (v) => { muted = v; snd.classList.toggle("is-muted", v); };
+
+    function mount() {
+      if (frame) return;
+      frame = document.createElement("iframe");
+      frame.allow = "autoplay; encrypted-media; fullscreen";
+      frame.title = "Video TikTok";
+      frame.src = src;
+      box.append(frame);
+      playerByWin.set(frame.contentWindow, ctl);
+      everPlayed = false;
+      setPaused(false);
+      clearTimeout(timer);
+      // kalau 4 detik belum jalan (autoplay diblokir / lambat), tampilkan segitiga supaya bisa diketuk
+      timer = setTimeout(() => { if (frame && !everPlayed) setPaused(true); }, 4000);
+    }
+    function unmount() {
+      clearTimeout(timer);
+      if (!frame) return;
+      playerByWin.delete(frame.contentWindow);
+      frame.remove();
+      frame = null;
+      setPaused(false);
+    }
+    function onMessage(d) {
+      if (d.type === "onPlayerReady") post("unMute");
+      else if (d.type === "onStateChange") {
+        if (d.value === 1) { everPlayed = true; setPaused(false); }
+        else if (d.value === 2) setPaused(true);
+      } else if (d.type === "onMute") setMuted(d.value === true || d.value === 1);
+      else if (d.type === "onPlayerError") setPaused(true);
+    }
+
+    tap.addEventListener("click", () => {
+      if (!frame) { mount(); return; }
+      if (item.classList.contains("is-paused")) {
+        if (everPlayed) { post("play"); setPaused(false); }
+        else { unmount(); mount(); } // autoplay sempat diblokir: muat ulang saat ada sentuhan (diizinkan browser)
+      } else {
+        post("pause");
+        setPaused(true);
+      }
+    });
+    snd.addEventListener("click", () => {
+      if (muted) { post("unMute"); setMuted(false); } else { post("mute"); setMuted(true); }
+    });
+
+    const ctl = { mount, unmount, onMessage };
+    return ctl;
+  }
+
+  function feedRail(p) {
+    const rail = mk("div", "feed__side");
+    const av = mk("div", "feed__avatar");
+    if (navLogoImg) av.append(navLogoImg.cloneNode()); else av.textContent = "X";
+    rail.append(av);
+    [["like", "i-heart", p.likes], ["cmt", "i-comment", p.comments], ["save", "i-bookmark", p.saves]].forEach(([k, ic, v]) => {
+      if (!hasNum(v)) return;
+      const d = mk("div", "feed__stat feed__stat--" + k);
+      d.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' + ic + '"/></svg>';
+      d.append(mk("span", "", fmtNum(v)));
+      rail.append(d);
+    });
+    return rail;
+  }
+
+  function feedInfo(p) {
+    const info = mk("div", "feed__info");
+    if (p.title) info.append(mk("h3", "feed__title", p.title));
+    const meta = mk("div", "feed__meta");
+    [["i-play", p.views], ["i-share", p.shares]].forEach(([ic, v]) => {
+      if (!hasNum(v)) return;
+      const sp = mk("span");
+      sp.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' + ic + '"/></svg>';
+      sp.append(fmtNum(v));
+      meta.append(sp);
+    });
+    if (meta.children.length) info.append(meta);
+    if ((p.alight || "").trim() || (p.xml || "").trim()) info.append(pickButton(p));
+    return info;
+  }
+
   function feedItem(p, io) {
     const item = mk("section", "feed__item");
     const box = mk("div", "feed__video");
@@ -1949,39 +2217,36 @@ const CONFIG = {
     const tt = (p.tiktok || "").trim();
     if (tt) {
       (p.tiktok_id ? Promise.resolve(p.tiktok_id) : getTikTokId(tt)).then((id) => {
-        if (id) { box.dataset.src = "https://www.tiktok.com/embed/v2/" + id; io.observe(box); }
-        else box.replaceWith(watchTile(tt));
+        if (!id) { box.replaceWith(watchTile(tt)); return; }
+        item._ctl = makePlayer(item, box, id);
+        io.observe(item);
       });
     }
-    const info = mk("div", "feed__info");
-    if (p.title) info.append(mk("h3", "feed__title", p.title));
-    if ((p.alight || "").trim() || (p.xml || "").trim()) info.append(pickButton(p));
-    item.append(info);
+    item.append(feedRail(p), feedInfo(p));
     return item;
+  }
+
+  function stopFeed() {
+    $$("#feedList .feed__item").forEach((i) => { if (i._ctl) i._ctl.unmount(); });
   }
 
   async function loadFeed() {
     const status = $("#feedStatus"), list = $("#feedList");
+    stopFeed();
     list.replaceChildren();
     status.textContent = "Memuat...";
     const items = await fetchPresets();
     if (!items) { status.textContent = "Gagal memuat preset."; return; }
     if (!items.length) { status.textContent = "Belum ada preset."; return; }
     status.textContent = "";
-    // Iframe baru dimuat saat videonya hampir kelihatan, supaya hemat kuota.
+    // Hanya video yang sedang terlihat (60% layar) yang dimuat dan diputar otomatis.
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (!e.isIntersecting || !e.target.dataset.src) return;
-        const f = document.createElement("iframe");
-        f.src = e.target.dataset.src;
-        f.allow = "encrypted-media; fullscreen";
-        f.allowFullscreen = true;
-        f.title = "Video TikTok";
-        e.target.append(f);
-        delete e.target.dataset.src;
-        io.unobserve(e.target);
+        const c = e.target._ctl;
+        if (!c) return;
+        if (e.intersectionRatio >= 0.6) c.mount(); else c.unmount();
       });
-    }, { root: list, rootMargin: "100% 0px" });
+    }, { root: list, threshold: [0, 0.6, 1] });
     items.forEach((p) => list.append(feedItem(p, io)));
     list.scrollTop = feedStart * list.clientHeight; // mulai dari video yang diketuk
     feedStart = 0;
@@ -2000,6 +2265,14 @@ const CONFIG = {
       <label>Link TikTok<input type="url" name="tiktok" placeholder="https://vt.tiktok.com/..." required></label>
       <label>Link Alight Motion (tombol 5MB)<input type="url" name="alight" required></label>
       <label>Link Google Drive (tombol XML)<input type="url" name="xml" required></label>
+      <p class="ad-hint">Angka dari video TikTok-nya (boleh kosong). Isi sesuai angka asli di TikTok.</p>
+      <div class="ad-row">
+        <label>Views<input type="number" name="views" min="0" inputmode="numeric"></label>
+        <label>Suka<input type="number" name="likes" min="0" inputmode="numeric"></label>
+        <label>Komentar<input type="number" name="comments" min="0" inputmode="numeric"></label>
+        <label>Disimpan<input type="number" name="saves" min="0" inputmode="numeric"></label>
+        <label>Dibagikan<input type="number" name="shares" min="0" inputmode="numeric"></label>
+      </div>
       <button class="btn btn--primary btn--block" type="submit">SIMPAN PRESET</button>
       <button class="btn btn--ghost btn--block" type="button" id="logoutBtn">Keluar</button>
     </form>
@@ -2050,10 +2323,15 @@ const CONFIG = {
       btn.disabled = true; btn.textContent = "MENYIMPAN...";
       try {
         const tid = await getTikTokId(url);
-        const { error } = await sb.from("presets").insert({
+        const stats = {};
+        ["views", "likes", "comments", "saves", "shares"].forEach((k) => {
+          const v = String(f.get(k) || "").trim();
+          if (v !== "") stats[k] = Math.max(0, parseInt(v, 10) || 0); // hanya kolom yang diisi
+        });
+        const { error } = await sb.from("presets").insert(Object.assign({
           title: String(f.get("title")).trim() || null, tiktok_url: url, tiktok_id: tid,
           alight_url: String(f.get("alight")).trim(), xml_url: String(f.get("xml")).trim()
-        });
+        }, stats));
         if (error) throw error;
         form.reset();
         toast(tid ? "Preset tersimpan." : "Tersimpan. Video tampil sebagai tombol (ID tidak terbaca).");
@@ -2097,6 +2375,7 @@ const CONFIG = {
     }
     if (name === "preset") loadPresets();
     if (name === "admin") renderAdmin();
+    if (name !== "feed") stopFeed();
     if (name === "feed") loadFeed();
     if (name === "store") renderStore(arg);
     const locked = name === "feed"; // feed memenuhi layar: kunci scroll halaman di belakangnya
@@ -2153,27 +2432,61 @@ const CONFIG = {
   const storeAppCount = (st) => (st.groups || []).reduce((n, g) => n + g.items.length, 0);
   const storeHost = (st) => st.url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
+  // Cari file logo sebuah aplikasi: pakai CONFIG.appLogos kalau ada, kalau tidak tebak dari namanya (contoh "Canva" -> canva.png)
+  function appLogoSrc(name) {
+    const map = CONFIG.appLogos || {};
+    if (map[name]) return map[name];
+    const key = name.toLowerCase().replace(/\b(premium|pro|vip|ae)\b/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return key ? key + ".png" : "";
+  }
+
   function renderCatalog() {
     const box = $("#catalog");
     if (!box) return;
     (CONFIG.stores || []).forEach((st) => {
-      const card = mk("article", "card");
-      const logo = mk("div", "card__logo");
-      logo.dataset.logo = st.id;
-      logo.setAttribute("aria-hidden", "true");
-      logo.innerHTML = '<svg class="icon"><use href="#i-grid"/></svg>';
-      card.append(logo, mk("h4", "card__title", st.name));
-      const info = mk("div", "card__price");
       const apps = (st.groups || []).flatMap((g) => g.items);
-      const rest = apps.length - 4;
-      info.append(
-        mk("p", "price", storeHost(st)),
-        mk("p", "price price--contact", apps.length + " APLIKASI"),
-        mk("p", "card__preview", apps.slice(0, 4).join(" · ") + (rest > 0 ? " +" + rest + " lainnya" : ""))
-      );
-      const btn = mk("a", "btn btn--primary btn--block", "LIHAT APLIKASI");
+      const shown = (st.preview && st.preview.length ? st.preview : apps).slice(0, 4);
+      const rest = apps.length - shown.length;
+
+      const card = mk("article", "cat-card");
+      card.dataset.app = st.id;
+      card.style.setProperty("--fd", "-" + (Math.random() * 3.8).toFixed(2) + "s");
+
+      const logo = mk("div", "cat-logo", st.name.trim().charAt(0).toUpperCase());
+      logo.setAttribute("aria-hidden", "true");
+      const logoSrc = ((CONFIG.logos || {})[st.id] || "").trim();
+      if (logoSrc) {
+        loadImage(logoSrc, (img) => {
+          logo.classList.add("has-img");
+          logo.replaceChildren(img);
+          card.style.setProperty("--bg-logo", 'url("' + img.src.replace(/"/g, "%22") + '")'); // latar blur dari logo yang sama
+          card.classList.add("has-bg");
+        });
+      }
+
+      const info = mk("div", "cat-info");
+      info.append(mk("h4", "cat-name", st.name));
+      const dom = mk("div", "cat-domain");
+      dom.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>';
+      dom.append(mk("span", "", storeHost(st)));
+      info.append(dom, mk("span", "cat-chip", apps.length + " APLIKASI"));
+
+      const row = mk("div", "cat-apps");
+      shown.forEach((name) => {
+        const a = mk("span", "cat-app", name.trim().charAt(0).toUpperCase());
+        a.title = name;
+        loadImage(appLogoSrc(name), (img) => { a.classList.add("has-img"); a.replaceChildren(img); }, ["png", "webp", "jpg"]);
+        row.append(a);
+      });
+      if (rest > 0) row.append(mk("span", "cat-more", "+" + rest));
+      info.append(row);
+
+      const btn = mk("a", "btn btn--primary btn--block");
       btn.href = "#toko-" + st.id;
-      card.append(info, btn);
+      btn.innerHTML = 'Lihat Aplikasi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
+
+      card.append(logo, info, btn);
+      card.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = "toko-" + st.id; });
       box.append(card);
     });
   }
@@ -2229,7 +2542,7 @@ const CONFIG = {
     });
     $("#stSearch").value = "";
     filterStore();
-        }
+  }
 
   /* ----- Hiasan: bintang naik, kilatan kartu, ikon mengambang ----- */
   function decorate() {
@@ -2249,7 +2562,7 @@ const CONFIG = {
         layer.append(st);
       }
     }
-    $$(".card, .banner").forEach((el) => {
+    $$(".card, .banner, .cat-card").forEach((el) => {
       const sh = document.createElement("i");
       sh.className = "shine";
       sh.setAttribute("aria-hidden", "true");
