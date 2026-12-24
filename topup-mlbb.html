@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up Mobile Legends | XveerStore</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071521;--panel:#0B1F2E;--cyan:#00E5FF;--soft:#73F4FF;--text:#F4FAFC;--muted:#91A8B5;--line:rgba(115,244,255,.18);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(600px 320px at 80% 0,rgba(0,229,255,.14),transparent),var(--bg);color:var(--text);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+header,main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.back{width:100%;color:var(--soft)}
+.logo{width:48px;height:48px;border-radius:12px;object-fit:cover}
+h1{margin:0;font-size:22px;font-weight:800}header p{margin:0;color:var(--muted)}
+h2{margin:0 0 12px;font-size:17px}
+section{background:rgba(11,31,46,.85);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;color:var(--muted);font-size:13px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button{font:inherit;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--cyan);color:var(--bg);font-weight:800}
+.btn:not(:disabled):hover{box-shadow:0 0 22px rgba(0,229,255,.45)}
+.btn.loading::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;border:2px solid var(--bg);border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted)}
+.tabs .on{color:var(--cyan);border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
+.item{text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.item b{display:block}.item small{display:block;color:var(--muted)}.item span{color:var(--soft);font-weight:700}
+.item.sel{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.35)}
+.msg{margin:8px 0 0;font-size:13px}.ok{color:var(--soft)}.err{color:#ff8f9c}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-word}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back">Kembali</a>
+  <img src="logo.jpg" alt="XveerStore" class="logo">
+  <div><h1>Mobile Legends</h1><p>Top up diamond di XveerStore</p></div>
+</header>
+<main>
+<form id="form" novalidate>
+  <section>
+    <h2>Data akun</h2>
+    <label for="uid">User ID</label>
+    <input id="uid" inputmode="numeric" placeholder="Contoh: 123456789">
+    <label for="zone">Zone ID</label>
+    <input id="zone" inputmode="numeric" placeholder="Contoh: 1234 (angka dalam kurung)">
+    <button type="button" id="check" class="btn">Cek Nickname</button>
+    <p id="account" class="msg" role="status"></p>
+    <label for="wa">Nomor WhatsApp</label>
+    <input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+    <p id="waMsg" class="msg"></p>
+  </section>
+  <section>
+    <h2>Pilih diamond</h2>
+    <div class="tabs">
+      <button type="button" data-tab="reg" class="on">Reguler</button>
+      <button type="button" data-tab="first">First Top Up</button>
+    </div>
+    <div id="products" class="grid"></div>
+  </section>
+  <section>
+    <h2>Ringkasan pesanan</h2>
+    <dl id="summary"></dl>
+    <button id="order" class="btn" disabled>LANJUTKAN PEMESANAN</button>
+    <p id="orderMsg" class="msg" role="status"></p>
+  </section>
+</form>
+</main>
+<script>
+// [kode, diamond, rincian, harga, tersedia]  -> false = habis
+window.MLBB_PRODUCTS = [
+  ["MLBB_3", 3, "3 + 0", 2751, true],
+  ["MLBB_5", 5, "5 + 0", 2751, true],
+  ["MLBB_10", 10, "9 + 1", 4496, true],
+  ["MLBB_12", 12, "11 + 1", 5065, true],
+  ["MLBB_14", 14, "13 + 1", 6241, true],
+  ["MLBB_15", 15, "15 + 0", 6241, true],
+  ["MLBB_17", 17, "11 + 6", 6810, true],
+  ["MLBB_18", 18, "17 + 1", 7305, true],
+  ["MLBB_19", 19, "17 + 2", 7305, true],
+  ["MLBB_20", 20, "20 + 0", 7987, true],
+  ["MLBB_22", 22, "21 + 1", 8556, true],
+  ["MLBB_28", 28, "25 + 3", 10340, true],
+  ["MLBB_30", 30, "28 + 2", 11476, true],
+  ["MLBB_33", 33, "30 + 3", 12085, true],
+  ["MLBB_RU_35", 35, "32 + 3", 13072, true],
+  ["MLBB_36", 36, "33 + 3", 13185, true],
+  ["MLBB_42", 42, "39 + 3", 13861, true],
+  ["MLBB_44", 44, "40 + 4", 13827, true],
+  ["MLBB_45", 45, "41 + 4", 15187, true],
+  ["MLBB_46", 46, "42 + 4", 15679, true],
+  ["MLBB_50", 50, "46 + 4", 16896, true],
+  ["MLBB_54", 54, "50 + 4", 17317, true],
+  ["MLBB_56", 56, "51 + 5", 17886, true],
+  ["MLBB_59", 59, "53 + 6", 18477, true],
+  ["MLBB_64", 64, "58 + 6", 20222, true],
+  ["MLBB_66", 66, "61 + 5", 21376, true],
+  ["MLBB_67", 67, "61 + 6", 21924, true],
+  ["MLBB_71", 71, "64 + 7", 22535, true],
+  ["MLBB_74", 74, "67 + 7", 23711, true],
+  ["MLBB_78", 78, "70 + 8", 24775, true],
+  ["MLBB_80", 80, "73 + 7", 26005, true],
+  ["MLBB_83", 83, "75 + 8", 26366, true],
+  ["MLBB_85", 85, "77 + 8", 26366, true],
+  ["MLBB_88", 88, "80 + 8", 27643, true],
+  ["MLBB_89", 89, "81 + 8", 28111, true],
+  ["MLBB_92", 92, "83 + 9", 29555, true],
+  ["MLBB_98", 98, "90 + 8", 31149, true],
+  ["MLBB_100", 100, "92 + 8", 31618, true],
+  ["MLBB_110", 110, "100 + 10", 35208, true],
+  ["MLBB_112", 112, "102 + 10", 35777, true],
+  ["MLBB_113", 113, "103 + 10", 35799, true],
+  ["MLBB_116", 116, "105 + 11", 36993, true],
+  ["MLBB_128", 128, "117 + 11", 40448, true],
+  ["MLBB_129", 129, "117 + 12", 40199, true],
+  ["MLBB_148", 148, "134 + 14", 46762, true],
+  ["MLBB_172", 172, "156 + 16", 54264, true],
+  ["MLBB_176", 176, "160 + 16", 55422, true],
+  ["MLBB_222", 222, "200 + 22", 70190, true],
+  ["MLBB_240", 240, "217 + 23", 75098, true],
+  ["MLBB_257", 257, "233 + 24", 81104, true],
+  ["MLBB_276", 276, "251 + 25", 87012, true],
+  ["MLBB_277", 277, "251 + 26", 87012, true],
+  ["MLBB_284", 284, "257 + 27", 88764, true],
+  ["MLBB_296", 296, "256 + 40", 92160, true],
+  ["MLBB_300", 300, "261 + 39", 93905, true],
+  ["MLBB_305", 305, "265 + 40", 95650, true],
+  ["MLBB_344", 344, "314 + 30", 107720, true],
+  ["MLBB_370", 370, "333 + 37", 115860, true],
+  ["MLBB_384", 384, "336 + 48", 119790, true],
+  ["MLBB_406", 406, "367 + 39", 127340, true],
+  ["MLBB_408", 408, "367 + 41", 126581, true],
+  ["MLBB_429", 429, "387 + 42", 134325, true],
+  ["MLBB_514", 514, "467 + 47", 160486, true],
+  ["MLBB_518", 518, "467 + 51", 161762, true],
+  ["MLBB_554", 554, "500 + 54", 172749, true],
+  ["MLBB_568", 568, "503 + 65", 172749, true],
+  ["MLBB_600", 600, "542 + 58", 183828, true],
+  ["MLBB_659", 659, "586 + 73", 202293, true],
+  ["MLBB_702", 702, "625 + 77", 214664, true],
+  ["MLBB_706", 706, "628 + 78", 216659, true],
+  ["MLBB_716", 716, "637 + 79", 220148, true],
+  ["MLBB_750", 750, "668 + 82", 229518, true],
+  ["MLBB_790", 790, "703 + 87", 242911, true],
+  ["MLBB_874", 874, "779 + 95", 264880, true],
+  ["MLBB_875", 875, "774 + 101", 264880, true],
+  ["MLBB_878", 878, "777 + 101", 266624, true],
+  ["MLBB_963", 963, "854 + 109", 292510, true],
+  ["MLBB_966", 966, "836 + 130", 294423, true],
+  ["MLBB_1045", 1045, "928 + 117", 317589, true],
+  ["MLBB_1048", 1048, "937 + 111", 318865, true],
+  ["MLBB_1050", 1050, "933 + 117", 319334, true],
+  ["MLBB_1136", 1136, "1006 + 130", 345469, true],
+  ["MLBB_1358", 1358, "1206 + 152", 415526, true],
+  ["MLBB_1412", 1412, "1258 + 154", 432245, true],
+  ["MLBB_1506", 1506, "1339 + 167", 457810, true],
+  ["MLBB_1669", 1669, "1482 + 187", 508184, true],
+  ["MLBB_1704", 1704, "1509 + 195", 518190, true],
+  ["MLBB_2010", 2010, "1708 + 302", 576067, true],
+  ["MLBB_2195", 2195, "1860 + 355", 634068, true],
+  ["MLBB_2380", 2380, "2031 + 349", 692013, true],
+  ["MLBB_2539", 2539, "2185 + 354", 741321, true],
+  ["MLBB_2578", 2578, "2211 + 367", 748962, true],
+  ["MLBB_2855", 2855, "2461 + 394", 836031, true],
+  ["MLBB_2901", 2901, "2498 + 403", 846994, true],
+  ["MLBB_3423", 3423, "2967 + 456", 1008896, true],
+  ["MLBB_3688", 3688, "3202 + 486", 1089075, true],
+  ["MLBB_3738", 3738, "3247 + 491", 1102878, true],
+  ["MLBB_4020", 4020, "3416 + 604", 1152106, true],
+  ["MLBB_4830", 4830, "4003 + 827", 1382764, true],
+  ["MLBB_4958", 4958, "4120 + 838", 1423223, true],
+  ["MLBB_5532", 5532, "4628 + 904", 1601573, true],
+  ["MLBB_6238", 6238, "5312 + 926", 1791447, true],
+  ["MLBB_6840", 6840, "5711 + 1129", 1956844, true],
+  ["MLBB_8040", 8040, "6832 + 1208", 2301881, true],
+  ["MLBB_10050", 10050, "8540 + 1510", 2877344, true],
+  ["MLBB_21330", 21330, "17720 + 3610", 6128366, true],
+  ["MLBB_27864", 27864, "23232 + 4632", 8010753, true],
+  ["MLBB_FT50", 100, "50 + 50", 17508, true],
+  ["MLBB_FT150", 300, "150 + 150", 52219, true],
+  ["MLBB_FT250", 500, "250 + 250", 87543, true],
+  ["MLBB_FT500", 1000, "500 + 500", 174918, true],
+];
+</script>
+<script>
+(() => {
+"use strict";
+const BASE = "https://jqrlqivrqxhilywekzlg.supabase.co/functions/v1/";
+const KEY = "sb_publishable_NRY5l8vkcaDA7EPoutxD4Q_ZnteMAIU"; // kunci publik, sama dengan index.html
+
+// Upload file ini SETELAH create-order yang baru di-deploy.
+const ORDER_ENABLED = true;
+const orderPayload = s => ({
+  game_name: "Mobile Legends", game_user_id: s.uid, game_zone: s.zone,
+  diamond_amount: s.product[1], total_amount: s.product[3],
+  customer_wa: s.wa, product_code: s.product[0]
+});
+
+const $ = id => document.getElementById(id);
+const state = { account: null, product: null, busy: false, ticket: 0 };
+const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+const validId = () => /^\d{5,12}$/.test($("uid").value) && /^\d{1,6}$/.test($("zone").value);
+const wa = () => $("wa").value.replace(/[\s-]/g, "").replace(/^(\+?62|0)/, "62");
+const validWa = () => /^628\d{7,11}$/.test(wa());
+const msg = (id, text, ok) => { $(id).textContent = text; $(id).className = "msg " + (ok ? "ok" : "err"); };
+
+async function call(name, body) {
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const res = await fetch(BASE + name, { method: "POST", signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.success !== false && !data.error, status: res.status, data };
+  } finally { clearTimeout(t); }
+}
+
+function render() {
+  const a = state.account, p = state.product;
+  const rows = [["Game", "Mobile Legends"], ["User ID", $("uid").value], ["Zone ID", $("zone").value],
+    ["Nickname", a && a.nick], ["Negara/Region", a && a.region], ["WhatsApp", validWa() && wa()],
+    ["Diamond", p && p[1]], ["Total", p && rupiah(p[3])]];
+  $("summary").replaceChildren(...rows.flatMap(([k, v]) => ["dt", "dd"].map((tag, i) => {
+    const el = document.createElement(tag); el.textContent = i ? v || "-" : k; return el;
+  })));
+  $("check").disabled = state.busy || !validId();
+  $("order").disabled = state.busy || !ORDER_ENABLED || !a || !p || !validWa();
+  if (!ORDER_ENABLED) msg("orderMsg", "Pemesanan online belum diaktifkan.");
+}
+
+function products(tab) {
+  $("products").replaceChildren(...window.MLBB_PRODUCTS
+    .filter(p => p[0].startsWith("MLBB_FT") === (tab === "first"))
+    .map(p => {
+      const b = document.createElement("button");
+      b.type = "button"; b.disabled = !p[4];
+      b.className = "item" + (state.product === p ? " sel" : "");
+      b.innerHTML = `<b>${p[1]} Diamond</b><small>${p[2]}${p[0].includes("_RU_") ? ", khusus Russia" : ""}</small><span>${p[4] ? rupiah(p[3]) : "Habis"}</span>`;
+      b.onclick = () => { state.product = p; products(tab); render(); };
+      return b;
+    }));
+}
+
+["uid", "zone"].forEach(id => $(id).addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "");
+  state.account = null; state.ticket++;
+  msg("account", e.target.value && !validId() ? "User ID 5-12 angka, Zone ID 1-6 angka." : "");
+  render();
+}));
+$("wa").addEventListener("input", () => {
+  msg("waMsg", $("wa").value && !validWa() ? "Gunakan nomor Indonesia, contoh 081234567890." : "");
+  render();
+});
+
+$("check").onclick = async () => {
+  if (state.busy || !validId()) return;
+  const ticket = ++state.ticket;
+  state.busy = true; state.account = null; $("check").classList.add("loading"); render();
+  msg("account", "Mengecek akun...", true);
+  try {
+    const r = await call("check-game", { game: "mobile-legends", user_id: $("uid").value, zone_id: $("zone").value });
+    if (ticket !== state.ticket) return; // ID sudah diganti
+    const d = r.data.data || r.data;
+    const nick = d.nickname || d.username || d.name;
+    if (r.ok && nick) {
+      state.account = { nick, region: d.country || d.region || "Tidak tersedia" };
+      msg("account", `Akun ditemukan: ${nick} (${state.account.region})`, true);
+    } else {
+      msg("account", r.data.message ? r.data.message : r.ok ? "Akun tidak ditemukan. Periksa User ID dan Zone ID." : `Pengecekan gagal (kode ${r.status}). Coba lagi.`);
+    }
+  } catch (e) {
+    msg("account", "Gagal terhubung ke server. Periksa internet lalu coba lagi.");
+  } finally {
+    state.busy = false; $("check").classList.remove("loading"); render();
+  }
+};
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if ($("order").disabled || !validId()) return;
+  state.busy = true; $("order").classList.add("loading"); render();
+  let done = false;
+  try {
+    const r = await call("create-order", orderPayload({ uid: $("uid").value, zone: $("zone").value, wa: wa(), product: state.product }));
+    done = r.ok;
+    msg("orderMsg", r.ok ? `Pesanan terkirim. Invoice: ${r.data.invoice_no}. ` : r.data.error || `Pesanan gagal (kode ${r.status}).`, r.ok);
+    if (r.ok) {
+      const a = document.createElement("a");
+      a.href = "https://wa.me/6285286739124?text=" + encodeURIComponent("Halo Minveer, saya mau bayar invoice " + r.data.invoice_no);
+      a.textContent = "Lanjut bayar lewat WhatsApp admin"; a.style.color = "var(--cyan)";
+      $("orderMsg").append(a);
+    }
+  } catch (err) {
+    msg("orderMsg", "Koneksi terputus. Tanyakan admin dulu sebelum memesan ulang agar tidak dobel.");
+  }
+  $("order").classList.remove("loading");
+  if (done) { $("order").disabled = true; return; } // cegah pesanan dobel
+  state.busy = false; $("order").disabled = false;
+};
+
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  products(b.dataset.tab);
+});
+products("reg"); render();
+})();
+</script>
+</body>
+</html>
