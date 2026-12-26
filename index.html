@@ -1104,6 +1104,29 @@ html[data-theme="dark"] .cat-app { background: rgba(255, 255, 255, .09); border-
 html[data-theme="dark"] .cat-app.has-img { background: transparent; }
 html[data-theme="dark"] .cat-more, html[data-theme="dark"] .cat-chip { background: rgba(214, 58, 74, .25); color: #FFB3BB; }
 
+/* ---------- Banner Top Up Mobile Legends (biru royal x emas) ---------- */
+.banner--topup {
+  background: radial-gradient(520px 240px at 100% 0%, rgba(255, 209, 102, .24), transparent 60%),
+    linear-gradient(135deg, #1646B8 0%, #0B1F46 60%, #07142E 100%);
+  box-shadow: 0 18px 40px rgba(7, 20, 46, .35), inset 0 0 0 1px rgba(255, 209, 102, .28);
+}
+.banner--topup .banner__title { color: #FFD166; }
+@media (max-width: 699px) { /* lebih ringkas di HP supaya katalog toko tidak terdorong terlalu jauh */
+  .banner--topup { gap: 10px; padding: 16px 18px; }
+  .banner--topup .banner__title { font-size: 18px; }
+  .banner--topup .banner__sub { margin-top: 2px; font-size: 12.5px; }
+  .banner--topup .banner__btn { padding: 11px 18px; }
+}
+.btn--gold {
+  background: linear-gradient(135deg, #FFD166 0%, #F5D98B 50%, #E9B949 100%); color: #07142E;
+  box-shadow: 0 8px 20px rgba(255, 209, 102, .3), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+@media (hover: hover) { .btn--gold:hover { filter: brightness(1.06); } }
+html[data-theme="dark"] .banner--topup {
+  background: radial-gradient(520px 240px at 100% 0%, rgba(255, 209, 102, .24), transparent 60%),
+    linear-gradient(135deg, #1646B8 0%, #0B1F46 60%, #07142E 100%);
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 95;
@@ -1244,6 +1267,7 @@ html[data-theme="dark"] .cat-more, html[data-theme="dark"] .cat-chip { backgroun
         <li><a href="#" data-scroll="body"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a></li>
         <li><a href="#katalog" data-scroll="#katalog"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>App Premium</a></li>
         <li><a href="#preset"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Kumpulan Preset</a></li>
+        <li><a href="topup-mlbb.html"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Top Up Mobile Legends</a></li>
         <li><a href="#faq"><svg class="icon" aria-hidden="true"><use href="#i-faq"/></svg>FAQ</a></li>
         <li><a href="#kenapa" data-scroll="#kenapa"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Kenapa XveerStore?</a></li>
         <li><a href="#" data-link="admin"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Tanyaveer!</a></li>
@@ -1289,6 +1313,19 @@ html[data-theme="dark"] .cat-more, html[data-theme="dark"] .cat-chip { backgroun
             <p class="banner__sub">Lihat video preview, lalu langsung ambil preset dan XML-nya.</p>
           </div>
           <a class="btn btn--white banner__btn" href="#preset">LIHAT PRESET</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Top Up Mobile Legends (halaman terpisah: topup-mlbb.html) -->
+    <section class="banner-section banner-section--top" aria-labelledby="topup-cta-title">
+      <div class="container">
+        <div class="banner banner--topup" data-reveal>
+          <div class="banner__text">
+            <h2 id="topup-cta-title" class="banner__title">Top Up Mobile Legends (MLBB)</h2>
+            <p class="banner__sub">Isi diamond lewat XVEER PEDIA. Masukkan ID akun, pilih diamond, bayar dengan QRIS.</p>
+          </div>
+          <a class="btn btn--gold banner__btn" href="topup-mlbb.html">TOP UP SEKARANG</a>
         </div>
       </div>
     </section>
