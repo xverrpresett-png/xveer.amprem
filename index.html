@@ -1127,6 +1127,18 @@ html[data-theme="dark"] .banner--topup {
     linear-gradient(135deg, #1646B8 0%, #0B1F46 60%, #07142E 100%);
 }
 
+/* ---------- Banner Top Up Free Fire (dark grey x gold x cream) ---------- */
+.banner--ff, html[data-theme="dark"] .banner--ff {
+  background: radial-gradient(520px 240px at 100% 0%, rgba(255, 201, 40, .24), transparent 60%), #252525;
+  box-shadow: 0 18px 40px rgba(37, 37, 37, .35), inset 0 0 0 1px rgba(255, 201, 40, .4);
+}
+.banner--topup.banner--ff .banner__title { color: #FFC928; }
+.banner--ff .banner__sub { color: #F5EBD5; }
+.banner--ff .btn--gold { background: #FFC928; color: #252525; }
+.banner__head { display: flex; align-items: center; gap: 12px; }
+.game-ico { position: relative; width: 56px; height: 56px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 14px; border: 2px solid rgba(255, 209, 102, .6); background: rgba(255, 255, 255, .08); color: #F5EBD5; font-size: 14px; font-weight: 800; }
+.game-ico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 95;
@@ -1268,6 +1280,7 @@ html[data-theme="dark"] .banner--topup {
         <li><a href="#katalog" data-scroll="#katalog"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>App Premium</a></li>
         <li><a href="#preset"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Kumpulan Preset</a></li>
         <li><a href="topup-mlbb.html"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Top Up Mobile Legends</a></li>
+        <li><a href="topup-ff.html"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Top Up Free Fire</a></li>
         <li><a href="#faq"><svg class="icon" aria-hidden="true"><use href="#i-faq"/></svg>FAQ</a></li>
         <li><a href="#kenapa" data-scroll="#kenapa"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>Kenapa XveerStore?</a></li>
         <li><a href="#" data-link="admin"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Tanyaveer!</a></li>
@@ -1321,11 +1334,32 @@ html[data-theme="dark"] .banner--topup {
     <section class="banner-section banner-section--top" aria-labelledby="topup-cta-title">
       <div class="container">
         <div class="banner banner--topup" data-reveal>
-          <div class="banner__text">
-            <h2 id="topup-cta-title" class="banner__title">Top Up Mobile Legends (MLBB)</h2>
-            <p class="banner__sub">Isi diamond lewat XVEER PEDIA. Masukkan ID akun, pilih diamond, bayar dengan QRIS.</p>
+          <div class="banner__text banner__head">
+            <!-- Ikon game: images/mlbb.jpg -->
+            <span class="game-ico" aria-hidden="true">ML<img src="images/mlbb.jpg" alt="" onerror="this.remove()"></span>
+            <div>
+              <h2 id="topup-cta-title" class="banner__title">Top Up Mobile Legends (MLBB)</h2>
+              <p class="banner__sub">Isi diamond lewat XVEER PEDIA. Masukkan ID akun, pilih diamond, bayar dengan QRIS.</p>
+            </div>
           </div>
           <a class="btn btn--gold banner__btn" href="topup-mlbb.html">TOP UP SEKARANG</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Top Up Free Fire (halaman terpisah: topup-ff.html) -->
+    <section class="banner-section banner-section--top" aria-labelledby="topup-ff-title">
+      <div class="container">
+        <div class="banner banner--topup banner--ff" data-reveal>
+          <div class="banner__text banner__head">
+            <!-- Ikon game: images/ff.jpg -->
+            <span class="game-ico" aria-hidden="true">FF<img src="images/ff.jpg" alt="" onerror="this.remove()"></span>
+            <div>
+              <h2 id="topup-ff-title" class="banner__title">Top Up Free Fire</h2>
+              <p class="banner__sub">Diamond, Membership, dan BP Card. Masukkan User ID, pilih produk, bayar dengan QRIS.</p>
+            </div>
+          </div>
+          <a class="btn btn--gold banner__btn" href="topup-ff.html">TOP UP SEKARANG</a>
         </div>
       </div>
     </section>
