@@ -322,7 +322,7 @@ a.btn-gold { display: block; width: 100%; margin-bottom: 8px; text-align: center
       <span class="game__logo" aria-hidden="true"><span>ML</span><img src="images/mlbb.jpg" alt="" onerror="this.remove()"></span>
       <div><h1>Mobile Legends</h1><p>Moonton</p></div>
     </section>
-    <ul class="perks"><li>⚡ Cek akun otomatis</li><li>▣ Bayar QRIS</li><li>✓ Diverifikasi admin</li></ul>
+    <ul class="perks"><li>▣ Bayar QRIS</li><li>✓ Diverifikasi admin</li></ul>
 
     <!-- ===================== FORM PEMESANAN ===================== -->
     <div id="formView" class="view">
@@ -355,19 +355,6 @@ a.btn-gold { display: block; width: 100%; margin-bottom: 8px; text-align: center
             <input id="zid" class="input" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Zone ID">
           </div>
         </div>
-        <div id="acc" class="acc" data-state="idle" aria-live="polite">
-          <span class="acc__icon" id="accIcon">?</span>
-          <div>
-            <div id="accTitle" class="acc__title">Isi User ID dan Zone ID. Akun diperiksa otomatis.</div>
-            <div id="accSub" class="acc__sub" hidden></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="blocked" class="blocked" hidden role="alert">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 id="blockTitle"></h2><div id="blockText"></div>
-        <button id="blockRetry" class="btn-ghost" type="button">Coba lagi</button>
       </section>
 
       <section id="nominal" class="card" aria-labelledby="s2">
@@ -390,8 +377,6 @@ a.btn-gold { display: block; width: 100%; margin-bottom: 8px; text-align: center
         <dl class="sum">
           <div><dt>User ID</dt><dd id="sUid">-</dd></div>
           <div><dt>Zone ID</dt><dd id="sZid">-</dd></div>
-          <div><dt>Nickname</dt><dd id="sNick">-</dd></div>
-          <div><dt>Negara / Region</dt><dd id="sRegion">-</dd></div>
           <div><dt>WhatsApp</dt><dd id="sWa">-</dd></div>
           <div><dt>Diamond</dt><dd id="sItem">-</dd></div>
           <div class="total"><dt>Total pembayaran</dt><dd id="sTotal">-</dd></div>
@@ -495,12 +480,12 @@ a.btn-gold { display: block; width: 100%; margin-bottom: 8px; text-align: center
    XVEER PEDIA - Top Up Mobile Legends
    1) CONFIG    : alamat backend dan pengaturan umum
    2) PRODUCTS  : daftar diamond. EDIT DI SINI untuk menambah nominal dan harga
-   3) Logic     : cek akun otomatis, pilihan diamond, buat pesanan, QRIS
+   3) Logic     : pilihan diamond, buat pesanan, QRIS
    ========================================================================== */
 
 /* ---------- 1) CONFIG ---------- */
 const CONFIG = {
-  // Backend Supabase (Edge Functions check-game dan create-order)
+  // Backend Supabase (Edge Function create-order)
   apiBase: "https://jqrlqivrqxhilywekzlg.supabase.co/functions/v1",
 
   // Opsional: kunci "publishable" (aman di frontend). Kalau diisi, dikirim sebagai header "apikey".
@@ -510,12 +495,10 @@ const CONFIG = {
   // Hanya untuk login Google (aman di frontend)
   publishableKey: "sb_publishable_NRY5l8vkcaDA7EPoutxD4Q_ZnteMAIU",
 
-  game: "mobile-legends",      // nilai "game" untuk check-game
   gameName: "Mobile Legends",  // nama game untuk create-order
 
   adminWhatsApp: "6285286739124",     // nomor admin untuk kirim bukti bayar (format 62...)
-  qrisEndpoint: "qris-url",           // Edge Function pembuat signed URL (bucket private)
-  debounceMs: 700                     // jeda sebelum akun dicek otomatis
+  qrisEndpoint: "qris-url"            // Edge Function pembuat signed URL (bucket private)
 };
 
 /* ---------- 2) PRODUCTS (dari Price List Diamond MLBB) ----------
@@ -660,15 +643,14 @@ const PRODUCTS = [
 
   const ui = {
     uid: $("#uid"), zid: $("#zid"), wa: $("#wa"), waHint: $("#waHint"),
-    acc: $("#acc"), accIcon: $("#accIcon"), accTitle: $("#accTitle"), accSub: $("#accSub"),
     cats: $("#cats"), items: $("#items"),
-    sUid: $("#sUid"), sZid: $("#sZid"), sNick: $("#sNick"), sRegion: $("#sRegion"), sWa: $("#sWa"), sItem: $("#sItem"), sTotal: $("#sTotal"),
+    sUid: $("#sUid"), sZid: $("#sZid"), sWa: $("#sWa"), sItem: $("#sItem"), sTotal: $("#sTotal"),
     btn: $("#orderBtn"), label: $("#orderLabel"), hint: $("#orderHint"), err: $("#orderErr"),
     formView: $("#formView"), payView: $("#payView"),
     toast: $("#toast")
   };
 
-  const state = { catId: PRODUCTS[0].id, item: null, verified: null, creating: false, order: null };
+  const state = { catId: PRODUCTS[0].id, item: null, creating: false, order: null };
 
   /* ----- util ----- */
   let toastTimer;
@@ -685,9 +667,6 @@ const PRODUCTS = [
     else if (d.startsWith("8")) d = "62" + d;
     return /^62\d{8,13}$/.test(d) ? d : null;
   }
-
-  const idsReady = () => /^\d{5,12}$/.test(ui.uid.value) && /^\d{3,6}$/.test(ui.zid.value);
-  const idsKey = () => ui.uid.value + "|" + ui.zid.value;
 
   /* ----- produk ----- */
   const currentCat = () => PRODUCTS.find((c) => c.id === state.catId) || PRODUCTS[0];
@@ -738,119 +717,14 @@ const PRODUCTS = [
     });
   }
 
-  /* ----- cek akun otomatis (debounce 700 ms, tanpa tombol) ----- */
-  const NICK_KEYS = ["nickname", "nick_name", "nick", "username", "user_name", "name", "ign", "player_name", "playerName"];
-  const REGION_KEYS = ["country", "region", "country_code", "countryCode", "country_name", "countryName", "negara", "region_code"];
-  function pickString(objs, keys) {
-    for (const o of objs) for (const k of keys) if (typeof o[k] === "string" && o[k].trim()) return o[k].trim();
-    return null;
-  }
-  // Membaca balasan check-game secara toleran. Valid hanya jika HTTP 2xx, tidak ada tanda gagal, dan nickname ada.
-  function parseCheck(body, httpOk) {
-    const root = body && typeof body === "object" ? body : {};
-    const inner = root.data && typeof root.data === "object" ? root.data : null;
-    const objs = [root, inner, root.result, inner && inner.data].filter((x) => x && typeof x === "object");
-    const failed = root.success === false || root.ok === false || root.status === false || root.valid === false ||
-      Boolean(root.error) || (typeof root.status === "string" && /error|fail|invalid/i.test(root.status));
-    const nickname = pickString(objs, NICK_KEYS);
-    const region = pickString(objs, REGION_KEYS);
-    return { ok: httpOk && !failed && !!nickname, nickname, region };
-  }
-
-  function setAcc(stateName, title, sub) {
-    ui.acc.dataset.state = stateName;
-    ui.accTitle.textContent = title;
-    ui.accSub.textContent = sub || "";
-    ui.accSub.hidden = !sub;
-    ui.accIcon.replaceChildren();
-    if (stateName === "checking") ui.accIcon.append(mk("span", "spin"));
-    else ui.accIcon.textContent = stateName === "ok" ? "\u2713" : stateName === "error" ? "!" : "?";
-  }
-
-  const isID = (r) => /^(id|idn)$|indonesia/i.test(r);
-  function setBlock(kind) {
-    $("#nominal").hidden = !!kind;
-    const box = $("#blocked"), foreign = kind === "foreign";
-    box.hidden = !foreign && kind !== "failed";
-    if (kind && state.item) { state.item = null; renderItems(); }
-    $("#blockTitle").textContent = foreign ? "Mohon Maaf!" : "Region belum terverifikasi";
-    const lines = foreign ? [
-      "Saat ini XVEER PEDIA hanya melayani top up Mobile Legends untuk akun dengan region Indonesia.",
-      "Akun kamu terdeteksi menggunakan region di luar Indonesia. Oleh karena itu, layanan top up belum dapat tersedia untuk akun ini.",
-      "Terima kasih atas pengertiannya."
-    ] : ["Region akun belum berhasil diverifikasi. Periksa User ID dan Zone ID, lalu silakan coba kembali."];
-    $("#blockText").replaceChildren(...lines.map((t) => mk("p", "", t)));
-    $("#blockRetry").hidden = foreign;
-  }
-
-  let checkTimer = null, checkCtl = null, checkSeq = 0;
-
-  function onIdsChange() {
-    clearTimeout(checkTimer);
-    if (checkCtl) checkCtl.abort();
-    checkSeq++;                       // hasil pengecekan sebelumnya otomatis dianggap kedaluwarsa
-    state.verified = null;            // ID berubah: hapus verifikasi lama
-    if (!idsReady()) {
-      setBlock("");
-      setAcc("idle", "Isi User ID dan Zone ID. Akun diperiksa otomatis.");
-    } else {
-      setBlock("checking");
-      setAcc("checking", "Memeriksa akun...");
-      checkTimer = setTimeout(runCheck, CONFIG.debounceMs);
-    }
-    updateSummary();
-  }
-
-  async function runCheck() {
-    if (!idsReady()) return;
-    const seq = ++checkSeq;
-    const key = idsKey();
-    setAcc("checking", "Memeriksa akun...");
-    checkCtl = new AbortController();
-    const headers = { "Content-Type": "application/json" };
-    if (CONFIG.supabaseKey) headers.apikey = CONFIG.supabaseKey;
-    try {
-      const res = await fetch(CONFIG.apiBase + "/check-game", {
-        method: "POST", headers, signal: checkCtl.signal,
-        body: JSON.stringify({ game: CONFIG.game, user_id: ui.uid.value, zone_id: ui.zid.value })
-      });
-      const body = await res.json().catch(() => null);
-      if (seq !== checkSeq || key !== idsKey()) return;
-      const out = parseCheck(body, res.ok);
-      if (out.ok && out.region && !isID(out.region)) {
-        state.verified = null;
-        setAcc("error", out.nickname, "Region: " + out.region);
-        setBlock("foreign");
-      } else if (out.ok && out.region) {
-        setBlock("");
-        state.verified = { key, nickname: out.nickname, region: out.region || "-" };
-        setAcc("ok", out.nickname, "Region: " + state.verified.region);
-      } else {
-        state.verified = null;
-        setAcc("error", "Akun tidak ditemukan. Periksa User ID dan Zone ID.");
-        setBlock("failed");
-      }
-    } catch (e) {
-      if (e && e.name === "AbortError") return;
-      if (seq !== checkSeq) return;
-      state.verified = null;
-      setAcc("error", "Gagal memeriksa akun. Periksa koneksi, lalu coba lagi.");
-      setBlock("failed");
-    }
-    updateSummary();
-  }
-
   /* ----- ringkasan & tombol ----- */
-  const verifiedNow = () => !!(state.verified && idsReady() && state.verified.key === idsKey());
+  const idsReady = () => /^\d{5,12}$/.test(ui.uid.value) && /^\d{3,6}$/.test(ui.zid.value);
 
   function updateSummary() {
-    const ok = verifiedNow();
     const wa = normalizeWa(ui.wa.value);
     const it = currentItem();
     ui.sUid.textContent = ui.uid.value || "-";
     ui.sZid.textContent = ui.zid.value || "-";
-    ui.sNick.textContent = ok ? state.verified.nickname : "-";
-    ui.sRegion.textContent = ok ? state.verified.region : "-";
     ui.sWa.textContent = wa ? "+" + wa : "-";
     ui.sItem.textContent = it ? itemName(it) + (it.ft ? " · First Top Up" : "") + " (" + it.code + ")" : "-";
     $("#barName").textContent = it ? itemName(it) + (it.ft ? " · First Top Up" : "") : "Belum ada item produk yang dipilih.";
@@ -859,7 +733,6 @@ const PRODUCTS = [
 
     const missing = [];
     if (!idsReady()) missing.push("User ID dan Zone ID");
-    else if (!ok) missing.push("verifikasi akun");
     if (!wa) missing.push("nomor WhatsApp");
     if (!it) missing.push("pilihan diamond");
     // belum login: tombol tetap bisa ditekan supaya muncul peringatan
@@ -879,7 +752,7 @@ const PRODUCTS = [
     if (!(await session())) return $("#needLogin").showModal();
     const it = currentItem();
     const wa = normalizeWa(ui.wa.value);
-    if (!verifiedNow() || !it || !wa) return;  // tombol seharusnya sudah nonaktif; ini penjaga kedua
+    if (!idsReady() || !it || !wa) return;  // validasi dasar data pesanan
 
     state.creating = true;
     ui.btn.disabled = true;
@@ -900,7 +773,7 @@ const PRODUCTS = [
       if (!res.ok || !data || data.ok !== true || !data.invoice_no) {
         throw new Error((data && data.error) || "Gagal membuat pesanan. Coba lagi.");
       }
-      state.order = { invoice: String(data.invoice_no), total: it.price, nickname: state.verified.nickname, uid: ui.uid.value, zid: ui.zid.value, product: itemName(it) + (it.ft ? " · First Top Up" : "") + " (" + it.code + ")" };
+      state.order = { invoice: String(data.invoice_no), total: it.price, nickname: "-", uid: ui.uid.value, zid: ui.zid.value, product: itemName(it) + (it.ft ? " · First Top Up" : "") + " (" + it.code + ")" };
       remember(state.order.invoice, String(data.token || ""), state.order.product);
       showPayment();               // QRIS baru muncul di sini, setelah backend berhasil
     } catch (e) {
@@ -1092,7 +965,7 @@ const PRODUCTS = [
   }
   function orderCard(o, token) {
     const card = mk("div", "card ord");
-    card.append(mk("b", "", o.diamond_amount + " Diamonds"), mk("span", "", when(o.created_at)), mk("span", "", ORD[o.order_status] || o.order_status));
+    card.append(mk("b", "", o.diamond_amount === 1 ? o.game_name : o.diamond_amount + " Diamonds"), mk("span", "", o.game_name || ""), mk("span", "", when(o.created_at)), mk("span", "", ORD[o.order_status] || o.order_status));
     addOpen(card, o.invoice_no, token);
     return card;
   }
@@ -1213,16 +1086,12 @@ const PRODUCTS = [
     showPayment();
   });
   $("#toReceipt").addEventListener("click", () => auth ? openReceipt({ invoice_no: auth.invoice, token: auth.token }) : toast("Bukti belum tersedia"));
-  $("#blockRetry").addEventListener("click", () => onIdsChange());
 
   /* ----- event ----- */
   [ui.uid, ui.zid].forEach((inp) => {
     inp.addEventListener("input", () => {
       inp.value = inp.value.replace(/\D/g, "");
-      onIdsChange();
-    });
-    inp.addEventListener("blur", () => { // kalau pengecekan sempat gagal, coba lagi saat kolom ditinggalkan
-      if (ui.acc.dataset.state === "error" && idsReady() && !state.verified) runCheck();
+      updateSummary();
     });
   });
   ui.wa.addEventListener("input", () => {
@@ -1245,7 +1114,7 @@ const PRODUCTS = [
     sessionStorage.removeItem("xv_login");
     if (back) {
       ui.uid.value = back.uid; ui.zid.value = back.zid; ui.wa.value = back.wa;
-      if (back.uid) onIdsChange();
+      if (back.uid) updateSummary();
       showTab(back.from);
     }
   } catch (e) {}
