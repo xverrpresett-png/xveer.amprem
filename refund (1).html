@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund - XveerStore</title>
+<style>
+  :root { color-scheme: dark; --bg:#0B0D12; --card:#171E2B; --line:#303B4D; --gold:#F5C451; --text:#FFF3CC; --muted:#AAB3C2; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px 16px; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:440px; margin:0 auto; }
+  a { color:var(--gold); }
+  form { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  h1 { font-size:24px; margin:16px 0 8px; color:var(--gold); }
+  label { display:block; margin:14px 0 6px; font-weight:700; font-size:14px; }
+  input, select, button { width:100%; padding:13px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
+  button { margin-top:20px; border:0; background:var(--gold); color:#0B0D12; font-weight:800; }
+  button:disabled { opacity:.5; }
+  p { color:var(--muted); font-size:14px; }
+  #msg { color:var(--text); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← XveerStore</a>
+  <h1>Refund Pesanan</h1>
+  <p>Untuk akun yang bukan server Indonesia. Refund ke <b>DANA tanpa potongan</b>, selain DANA dipotong admin <b>Rp1.000</b>.</p>
+  <form id="f">
+    <label for="invoice_no">Nomor invoice</label>
+    <input id="invoice_no" required autocapitalize="characters" placeholder="XV-000000-00000">
+    <label for="wa">Nomor WhatsApp saat memesan</label>
+    <input id="wa" required inputmode="numeric" placeholder="62xxxxxxxxxxx">
+    <label for="method">E-wallet / bank</label>
+    <select id="method" required>
+      <option value="">Pilih tujuan</option>
+      <option>DANA</option><option>GoPay</option><option>OVO</option><option>ShopeePay</option>
+      <option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option>
+      <option>SeaBank</option><option>Bank Jago</option>
+    </select>
+    <label for="account_number">Nomor e-wallet / rekening</label>
+    <input id="account_number" required inputmode="numeric">
+    <label for="account_name">Nama pemilik</label>
+    <input id="account_name" required>
+    <button id="btn">AJUKAN REFUND</button>
+    <p id="msg" role="status"></p>
+  </form>
+</main>
+<script>
+  const API = "https://jqrlqivrqxhilywekzlg.supabase.co/functions/v1/refund";
+  const $ = (id) => document.getElementById(id);
+  const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  $("invoice_no").value = new URLSearchParams(location.search).get("invoice") || "";
+
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = {};
+    for (const k of ["invoice_no", "wa", "method", "account_number", "account_name"]) body[k] = $(k).value.trim();
+    $("btn").disabled = true;
+    $("msg").textContent = "Mengirim...";
+    try {
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Gagal mengirim.");
+      $("msg").textContent = "Pengajuan terkirim. Dana yang ditransfer: " + rupiah(data.amount) + ". Tunggu admin memprosesnya.";
+    } catch (err) {
+      $("msg").textContent = err instanceof TypeError ? "Koneksi gagal. Coba lagi." : err.message;
+      $("btn").disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
