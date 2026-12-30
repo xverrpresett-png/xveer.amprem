@@ -1317,6 +1317,13 @@ html[data-theme="dark"] .banner--topup {
   </header>
 
   <main id="top">
+    <section class="banner-section banner-section--top" aria-labelledby="market-title">
+      <div class="container"><div class="banner">
+        <div class="banner__text"><h2 id="market-title" class="banner__title">Marketplace Akun</h2><p class="banner__sub">Temukan akun game impianmu di sini.</p></div>
+        <a class="btn btn--white banner__btn" href="marketplace.html">LIHAT AKUN</a>
+      </div></div>
+    </section>
+
     <!-- Banner menuju halaman Preset -->
     <section class="banner-section banner-section--top" aria-labelledby="preset-cta-title">
       <div class="container">
@@ -1602,6 +1609,7 @@ html[data-theme="dark"] .banner--topup {
   <nav id="bottomNav" class="bnav" aria-label="Menu bawah">
     <a class="bnav__item is-active" href="#" data-tab="home" data-scroll="body"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
     <a class="bnav__item" href="#preset" data-tab="preset"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span>Preset</span></a>
+    <a class="bnav__item" href="marketplace.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Jual Beli Akun</span></a>
     <a class="bnav__item" href="#faq" data-tab="faq"><svg class="icon" aria-hidden="true"><use href="#i-faq"/></svg><span>FAQ</span></a>
   </nav>
 
@@ -2425,7 +2433,9 @@ const CONFIG = {
       });
       return;
     }
-    body.innerHTML = ADD_HTML;
+    const { data: isAdmin } = await sb.rpc("is_admin");
+    if (isAdmin === false) { body.innerHTML = '<p>Akun ini bukan admin. <a href="marketplace.html#seller">Buka dashboard seller</a></p>'; return; }
+    body.innerHTML = ADD_HTML + '<p><a class="btn btn--ghost btn--block" href="marketplace.html#seller">ADMIN MARKETPLACE</a></p>';
     renderRespForm();
     loadAdminList();
     $("#logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); renderAdmin(); });
